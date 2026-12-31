@@ -5,7 +5,20 @@
 <title>Mithilika</title>
 <meta name="claude:search" content="Mithilika, a daily production tracker for Mithila paintings. Add paintings in batches, mark Sketch, Color, Border and Finished, and see what is pending at each stage. Has a dashboard with a stage pipeline, a searchable list with bulk updates, daily, weekly and monthly reports, targets and backups. Warm ivory workspace with a deep maroon sidebar and fine fish and lotus line art. Also: art studio tracker, craft work log.">
 <meta name="description" content="Mithilika: Mithila Painting Tracker. Track every painting from sketch to finished.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mithilika">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no,date=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/launch-390x844.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/launch-393x852.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/launch-402x874.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/launch-430x932.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/launch-440x956.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237A2E2E'/%3E%3Cg fill='none' stroke='%23FBEBD3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 16c4.5-7 12-7 16.5 0-4.5 7-12 7-16.5 0zM22 16l5-4.5v9zM12.5 11.8q2.8 4.2 0 8.4'/%3E%3C/g%3E%3Ccircle cx='9.5' cy='14.9' r='1.2' fill='%23FBEBD3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,16 +51,20 @@
  --t-label:600 .75rem/1.4 var(--sans);--ls-label:.08em;
  --t-cap:400 .8125rem/1.45 var(--sans);--t-cap2:400 .75rem/1.45 var(--sans);
  --t-input:400 1rem/1.4 var(--sans);
- --t-id:500 .8125rem/1.4 var(--mono);
+ --t-id:500 .8125rem/1.4 var(--mono);--t-code:400 1rem/1.5 var(--mono);
  --r:18px;--sh:0 1px 2px rgba(59,29,22,.05),0 4px 16px -4px rgba(59,29,22,.08);--sh2:0 2px 4px rgba(59,29,22,.06),0 16px 32px -10px rgba(59,29,22,.18);
- --foot:104px}
+ /* phone edges: notch, home bar. --dock is how high the bottom bar floats */
+ --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+ --dock:max(12px,calc(var(--sab) - 8px));--foot:calc(var(--dock) + 92px)}
 /* fallbacks measured to take the same room as the web fonts, so nothing shifts while they load */
 @font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans");font-weight:400 500;size-adjust:107.2%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}
 @font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Liberation Sans Bold");font-weight:600 700;size-adjust:101.7%;ascent-override:95.3%;descent-override:23.7%;line-gap-override:0%}
 @font-face{font-family:"Fraunces Fallback";src:local("Times New Roman Bold"),local("Liberation Serif Bold");font-weight:600;size-adjust:93.1%;ascent-override:105%;descent-override:27.4%;line-gap-override:0%}
 .s0{--s:var(--sketch)}.s1{--s:var(--color)}.s2{--s:var(--border)}.s3{--s:var(--fin)}.s9{--s:#6E5C4E}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;z-index:19;inset:0 0 auto;height:var(--sat);background:var(--bg)} /* keeps the clock readable while the page scrolls under it */
+button,label,summary,nav,.head,.tile,.pill{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h2{line-height:1.4}
@@ -65,7 +82,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 *{font-variant-numeric:tabular-nums lining-nums!important} /* wins over the font shorthand, so digits never jump */
 em,i{font-style:normal}b{font-weight:var(--w-semi)}
 body{font:var(--t-body)}
-button{font:var(--t-btn)}input{font:var(--t-input)}textarea,.info .id{font:var(--t-id)}
+button{font:var(--t-btn)}input{font:var(--t-input)}textarea{font:var(--t-code)}.info .id{font:var(--t-id)}
 h1{font:var(--t-h1);letter-spacing:var(--ls-h1)}
 h2,.upd .nm{font:var(--t-h3)}
 #dt,.empty h2,.strip .hd h2,.node>b,.pend li>b,.tile,.stepr button,.stepr input{font:var(--t-h2);letter-spacing:var(--ls-h2)}
@@ -88,13 +105,13 @@ nav button{font:var(--t-nav2)}
 /* ---------- shell ---------- */
 .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#9C3D2E,var(--pri));color:var(--cream);display:grid;place-content:center;flex:none;box-shadow:inset 0 0 0 1px rgba(251,235,211,.18)}
 .mark svg{width:30px;height:30px;stroke-width:1.7}
-.shell{max-width:1328px;margin:0 auto;padding:0 16px var(--foot)}
+.shell{max-width:1328px;margin:0 auto;padding:var(--sat) calc(16px + var(--sar)) var(--foot) calc(16px + var(--sal))}
 .side{display:contents}.side>:not(nav){display:none}
-nav{position:fixed;z-index:20;left:12px;right:80px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:60px;max-width:440px;margin-inline:auto;background:linear-gradient(120deg,var(--side1),var(--side2));border-radius:20px;box-shadow:0 10px 30px -6px rgba(46,26,18,.5);display:grid;grid-template-columns:repeat(4,1fr);padding:6px}
+nav{position:fixed;z-index:20;left:calc(12px + var(--sal));right:calc(80px + var(--sar));bottom:var(--dock);height:60px;max-width:440px;margin-inline:auto;background:linear-gradient(120deg,var(--side1),var(--side2));border-radius:20px;box-shadow:0 10px 30px -6px rgba(46,26,18,.5);display:grid;grid-template-columns:repeat(4,1fr);padding:6px}
 nav button{border:0;background:none;border-radius:14px;display:grid;place-content:center;justify-items:center;gap:2px;color:var(--sand);padding:0;transition:background .18s,color .18s}
 nav button[aria-current]{background:rgba(251,235,211,.14);color:#fff}
 nav button[aria-current] svg{color:#F4B860}
-.fab{position:fixed;z-index:20;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border:0;border-radius:20px;background:var(--pri);color:#fff;display:grid;place-content:center;box-shadow:0 10px 26px -6px rgba(122,46,46,.6)}
+.fab{position:fixed;z-index:20;right:calc(12px + var(--sar));bottom:var(--dock);width:60px;height:60px;border:0;border-radius:20px;background:var(--pri);color:#fff;display:grid;place-content:center;box-shadow:0 10px 26px -6px rgba(122,46,46,.6)}
 .fab svg{width:26px;height:26px;stroke-width:2.2}
 .top{display:flex;align-items:center;gap:12px;padding:16px 0}
 .top .ti{flex:1}
@@ -176,7 +193,7 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 .tgt{display:grid;gap:8px}.tgt p{display:flex;justify-content:space-between;gap:8px}
 
 /* ---------- paintings ---------- */
-.tools{position:sticky;top:0;z-index:10;background:var(--bg);margin:0 -16px;padding:8px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line)}
+.tools{position:sticky;top:var(--sat);z-index:10;background:var(--bg);margin:0 -16px;padding:8px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line)}
 .tools .btn{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}#chips .chip{flex:none}
@@ -187,7 +204,8 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 input[type=text],input[type=search],input[type=date],textarea{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:8px 14px;transition:border-color .15s,box-shadow .15s}
 input:not([type=checkbox]):focus-visible,textarea:focus-visible{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px rgba(122,46,46,.22)}
 input::placeholder,textarea::placeholder{color:#7D6B5D}
-input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}input[type=search]{-webkit-appearance:none;appearance:none}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
 textarea{min-height:110px}
 #pl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .lhead{display:flex;align-items:center;gap:4px;padding-right:4px}.lhead .when{margin-left:auto}
@@ -217,7 +235,7 @@ textarea{min-height:110px}
 .go svg{width:16px;height:16px;stroke-width:2.6}
 .go.ok{box-shadow:0 0 0 3px color-mix(in srgb,var(--s) 25%,#fff)}
 .go.ok svg path{stroke-dasharray:24;animation:draw .32s ease-out}@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
-.bulk{position:fixed;z-index:21;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:680px;background:var(--side2);color:#fff;border-radius:18px;box-shadow:0 18px 44px -8px rgba(46,26,18,.55);padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;animation:in .2s ease-out}
+.bulk{position:fixed;z-index:21;left:calc(12px + var(--sal));right:calc(12px + var(--sar));bottom:calc(var(--dock) + 72px);margin:auto;max-width:680px;background:var(--side2);color:#fff;border-radius:18px;box-shadow:0 18px 44px -8px rgba(46,26,18,.55);padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;animation:in .2s ease-out}
 .bulk .sum{flex:1 1 100%;padding-left:4px}.bulk .sum small{color:var(--sand)}
 .bulk button{border:0;border-radius:12px;min-height:44px;padding:0 14px;background:rgba(251,235,211,.12);white-space:nowrap}
 .bulk .main{flex:1;background:#fff;color:var(--pri);display:inline-flex;align-items:center;justify-content:center;gap:6px}.bulk .main:disabled{opacity:.5}
@@ -267,10 +285,14 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--pri)
 .danger{background:var(--redbg);border-color:#F1CFCA;box-shadow:none}.danger .ic{--s:var(--red)}.danger .btn{background:#fff;border-color:#E3AFA9}
 
 /* ---------- sheets and messages ---------- */
-dialog{border:0;padding:0;color:inherit;background:var(--card);width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+/* The dialog is a clear frame laid over whatever the keyboard leaves visible (--vt, --vh are set in the script); the sheet sits at its foot. */
+dialog{position:fixed;inset:var(--vt,0px) 0 auto;border:0;padding:0;margin:0;color:inherit;background:none;width:100%;max-width:none;height:var(--vh,100dvh);max-height:none;overflow:hidden;outline:0}
+dialog[open]{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 dialog::backdrop{background:rgba(46,26,18,.5)}
-dialog[open]{animation:in .2s ease-out}
-#sheet{padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#sheet{width:100%;max-height:calc(100% - max(12px,var(--sat)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:24px 24px 0 0;padding:18px calc(20px + var(--sar)) max(20px,calc(var(--sab) + 8px)) calc(20px + var(--sal));display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#sheet:has(.foot){padding-bottom:0}
+dialog[open] #sheet{animation:up .28s cubic-bezier(.2,.8,.2,1)}dialog[open]::backdrop{animation:fade .2s ease-out}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
 .x{border:0;background:none;width:44px;height:44px;display:grid;place-content:center;margin-right:-8px;border-radius:12px}
 .stepr{display:grid;grid-template-columns:48px 58px 48px;align-items:center}
 .stepr button{height:48px;border:1px solid var(--line2);background:var(--soft);line-height:1;border-radius:12px}
@@ -281,24 +303,28 @@ dialog[open]{animation:in .2s ease-out}
 .upd .all{border:0;background:none;padding:0;min-height:44px;color:var(--ink2);text-align:left}.upd .all u{color:var(--pri);text-underline-offset:3px}
 .upd p{grid-column:1/3}
 .err{color:var(--red)}.err:empty{display:none}
-.foot{position:sticky;bottom:0;background:var(--card);padding-top:4px}
+.foot{position:sticky;bottom:0;z-index:1;background:var(--card);padding:8px 0 max(16px,var(--sab))}
 .stg{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,148px);gap:10px;align-items:center;min-height:56px}
 .stg .m{width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-content:center;color:#fff}.stg .m.y{background:var(--s);border-color:var(--s)}.stg .m svg{width:14px;height:14px;stroke-width:3}
-#toast{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;pointer-events:none}
-body.picking #toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+#toast{position:fixed;z-index:30;left:calc(12px + var(--sal));right:calc(12px + var(--sar));bottom:calc(var(--dock) + 72px);display:grid;justify-items:center;pointer-events:none}
+body.picking #toast{bottom:calc(var(--dock) + 188px)}
 #toast div{pointer-events:auto;background:var(--side2);color:#fff;border-radius:16px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:12px;min-height:54px;max-width:560px;box-shadow:var(--sh2);animation:in .2s ease-out}
 #toast div:not(:has(button)){padding-right:18px}
 #toast button{flex:none;border:0;background:rgba(251,235,211,.16);border-radius:10px;min-height:44px;padding:0 16px}
 
+/* ---------- keyboard open: the bars step aside so the field has the room ---------- */
+body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom:16px}
+
 /* ---------- wider screens ---------- */
 @media(max-width:959px){
+ body.kb nav,body.kb .fab,body.kb #bulk{visibility:hidden}html:has(dialog[open]){overflow:hidden}
  .top{display:grid;grid-template:"m t t b" auto "m d s b" auto/40px auto minmax(0,1fr) auto;gap:2px 10px}
  .top .ti,.top .sub{display:contents}.top .mark{grid-area:m}h1{grid-area:t}#tdate{grid-area:d;color:var(--ink2);white-space:nowrap}.stat{grid-area:s;overflow:hidden;white-space:nowrap}.top .btn{grid-area:b}
 }
 @media(max-width:699px){
  .bulk .sum{flex:1 1 60%}.bulk #bx{order:1}.bulk .main,.bulk #bdt,.bulk .del{order:2}.bulk .main{flex:1 0 auto}
  .tp{display:none}.info>span{white-space:normal}.info .mute{white-space:nowrap;display:inline-block}
- body.picking{--foot:230px}.shell{padding-bottom:var(--foot)}
+ body.picking{--foot:calc(var(--dock) + 218px)}.shell{padding-bottom:var(--foot)}
  .stack thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
  .stack tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 16px 10px;border:1px solid var(--line);border-radius:14px;padding:6px 12px 10px;background:#fff}
  .stack td{border:0;padding:2px 0;text-align:left}
@@ -308,7 +334,8 @@ body.picking #toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 }
 @media(min-width:700px){
  .btns .btn{flex:0 0 auto}
- dialog{width:520px;margin:auto;border-radius:22px}#sheet{padding:22px 26px 24px}
+ dialog[open]{justify-content:center}#sheet{width:520px;max-height:calc(100% - 24px);border-radius:22px;padding:22px 26px 24px}.foot{padding-bottom:22px}
+ dialog[open] #sheet{animation:in .2s ease-out}
  .hero{padding:32px 32px 38px;grid-template-columns:minmax(0,1fr) auto}.hero .btns{grid-column:1}.hero .ring{grid-row:1/3;grid-column:2;width:172px;height:172px}
  .kpis{gap:16px}.kpi{padding:20px;grid-template-columns:auto minmax(0,1fr);column-gap:14px}.kpi .ic{display:grid;grid-row:1/4}
  .four{grid-template-columns:repeat(4,minmax(0,1fr))}.mini{flex-direction:column;align-items:flex-start}
@@ -317,7 +344,7 @@ body.picking #toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
  #chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
  .row{grid-template-columns:44px 48px minmax(0,1fr) auto auto;padding:8px 14px 8px 4px;gap:0 14px}.tile{width:48px;height:48px}
  .row>.go{grid-column:5}.meta{grid-row:1;grid-column:4;gap:16px}.meta time{width:58px;text-align:right}.meta .pill{width:96px;text-align:center}.go{min-width:104px}
- .bulk .sum{flex:1 1 auto}.bulk .main{flex:none}body.picking #toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+ .bulk .sum{flex:1 1 auto}.bulk .main{flex:none}body.picking #toast{bottom:calc(var(--dock) + 148px)}
 }
 @media(min-width:960px){
  :root{--foot:48px}body.picking{--foot:130px}
@@ -336,7 +363,7 @@ body.picking #toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
  .side .btn{background:var(--cream);border-color:var(--cream);color:var(--pri);flex:none;margin-top:-12px}
  .side .motif{margin:0 -16px;flex:none}
  .fab,.top>.mark{display:none}
- .shell{padding:0 32px var(--foot);width:100%}
+ .shell{padding:var(--sat) 32px var(--foot);width:100%}
  .top{padding:24px 0 20px;gap:16px}
  .gs{display:block;width:min(280px,16vw)}body[data-v=paintings] .gs{display:none}
  .top .btn,body[data-v=dashboard] .top .btn{display:inline-flex;width:auto;padding:0 18px}.top .btn span{display:inline}
@@ -350,6 +377,7 @@ body.picking #toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
  .bulk{left:272px;bottom:24px}#toast{left:272px;bottom:24px}body.picking #toast{bottom:104px}
 }
 @media(max-width:379px){#tdate,.stat{font:var(--t-cap2)}.meta{grid-column:2/-1}}
+@media(hover:none){button:active:not(:disabled){transform:scale(.97);opacity:.85}}
 @media(hover:hover){
  .btn:hover{background:var(--soft)}.btn.pri:hover{background:var(--pri2)}.btn.red:hover{background:#94201A}.hero .btn:hover{background:rgba(255,255,255,.18)}.hero .btn.pri:hover{background:var(--cream)}.side .btn:hover{background:#fff}
  .x:hover,.chip[aria-pressed=false]:hover{background:var(--soft)}nav button:not([aria-current]):hover{background:rgba(251,235,211,.07);color:#fff}
@@ -378,7 +406,7 @@ body.picking #toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
  <header class="top">
   <span class="mark" data-logo></span>
   <div class="ti"><h1 id="ttl"></h1><div class="sub"><span id="tdate"></span></div></div>
-  <label class="gs sea"><span class="sr">Search all paintings</span><input type="search" id="gq" placeholder="Search paintings" autocomplete="off"></label>
+  <label class="gs sea"><span class="sr">Search all paintings</span><input type="search" id="gq" placeholder="Search paintings" autocomplete="off" enterkeyhint="search"></label>
   <span class="stat" id="stat" role="status"></span>
   <button class="btn pri" id="tb-upd" data-a="upd" aria-label="Update work"></button>
  </header>
@@ -659,7 +687,7 @@ function matches(){
 }
 function paints(){
  if(!live().length)return emptyAll();
- return `<div class="tools"><label class="sea"><span class="sr">Search paintings</span>${IC.search}<input type="search" id="q" placeholder="Search ID, name or size" value="${esc(q)}" autocomplete="off"></label><button class="btn pri" id="b-add" data-a="add">${IC.plus}Add paintings</button>
+ return `<div class="tools"><label class="sea"><span class="sr">Search paintings</span>${IC.search}<input type="search" id="q" placeholder="Search ID, name or size" value="${esc(q)}" autocomplete="off" autocorrect="off" enterkeyhint="search"></label><button class="btn pri" id="b-add" data-a="add">${IC.plus}Add paintings</button>
  <div class="chips" id="chips" role="group" aria-label="Filter by stage"></div></div><section id="pl" aria-label="Paintings"></section>`;
 }
 let vis=[];
@@ -728,7 +756,7 @@ function reports(){
 function settings(){
  const t=S().set.t,hd=(ic,n,c='m')=>`<div class="shd"><span class="ic ${c}">${ic}</span><h2>${n}</h2></div>`;
  return `<div class="cols eq"><div>
- <section class="card">${hd(IC.target,'Finished targets','s3')}<p class="mute">Optional. Leave a box empty and it stays off the dashboard.</p><div class="fr">${['Daily','Weekly','Monthly'].map((n,i)=>`<label class="f">${n}<input type="text" inputmode="numeric" maxlength="5" id="t${i}" data-t1="${i}" value="${t[i]||''}" placeholder="None" autocomplete="off"></label>`).join('')}</div></section>
+ <section class="card">${hd(IC.target,'Finished targets','s3')}<p class="mute">Optional. Leave a box empty and it stays off the dashboard.</p><div class="fr">${['Daily','Weekly','Monthly'].map((n,i)=>`<label class="f">${n}<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="5" id="t${i}" data-t1="${i}" value="${t[i]||''}" placeholder="None" autocomplete="off"></label>`).join('')}</div></section>
  <section class="card">${hd(IC.save,'Backup')}${demo?'<p>Backup, import and reset work on your own data. Clear the demo data first.</p><div class="btns"><button class="btn" id="cd2" data-a="demoOff">Clear demo data</button></div>':`<p class="mute" id="where">${whereText()}</p><div class="btns"><button class="btn pri" id="ex" data-a="exp">Export backup</button><button class="btn" id="im" data-a="imp">Import backup</button></div><p class="small mute">${real.set.bk?'Last backup '+fmt(real.set.bk,1):'No backup exported yet'}</p>
  <details><summary>Import by pasting backup text</summary><label class="sr" for="pt">Backup text</label><textarea id="pt" placeholder="Paste the full backup text"></textarea><div class="btns" style="margin-top:10px"><button class="btn" id="pi" data-a="paste">Import this text</button></div></details>`}</section></div><div>
  <section class="card">${hd(IC.file,'Report file','s0')}<p class="mute">Daily counts, running totals and pending, ready for Excel or Google Sheets.</p><div class="btns"><button class="btn" id="cs" data-a="csv"${live().length?'':' disabled'}>Export report (CSV)</button></div></section>
@@ -738,13 +766,13 @@ function settings(){
 
 /* ---------- sheets ---------- */
 const dlg=$('dlg');
-function openSheet(s){sheet=s;drawSheet();if(!dlg.open)dlg.showModal();dlg.scrollTop=0;const f=$('sheet').querySelector('[data-first]');(f||$('dt')).focus()}
+function openSheet(s){sheet=s;drawSheet();if(!dlg.open)dlg.showModal();$('sheet').scrollTop=0;const f=$('sheet').querySelector('[data-first]');(f||$('dt')).focus()}
 function closeSheet(){sheet=null;if(dlg.open)dlg.close()}
 dlg.addEventListener('close',()=>{if(!dlg.open)sheet=null});
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeSheet()});
 const shead=t=>`<div class="head" style="flex-wrap:nowrap"><h2 id="dt" tabindex="-1" style="outline:0">${t}</h2><button class="x" id="sx" data-a="close" aria-label="Close">${IC.x}</button></div>`;
 const dateRow=(d,lab)=>{const T=today(),Y=add(T,-1);return `<div class="tgt"><span class="lbl">${lab}</span><div class="chips"><button class="chip" id="sd0" data-a="sd" data-d="" aria-pressed="${d===T}">Today</button><button class="chip" id="sd1" data-a="sd" data-d="${Y}" aria-pressed="${d===Y}">Yesterday</button><div style="flex:1 1 150px"><label class="sr" for="sdate">Other date</label><input type="date" id="sdate" value="${d}" min="2000-01-01" max="${T}"></div></div></div>`};
-const stepper=(id,v,max,lab,k)=>`<div class="stepr"><button id="${id}m" data-a="inc" data-k="${k}" data-by="-1" aria-label="One less ${lab}"${v<=0?' disabled':''}>−</button><input type="text" inputmode="numeric" id="${id}" data-q="${k}" value="${v||''}" placeholder="0" aria-label="${lab}" autocomplete="off"><button id="${id}p" data-a="inc" data-k="${k}" data-by="1" aria-label="One more ${lab}"${v>=max?' disabled':''}>+</button></div>`;
+const stepper=(id,v,max,lab,k)=>`<div class="stepr"><button id="${id}m" data-a="inc" data-k="${k}" data-by="-1" aria-label="One less ${lab}"${v<=0?' disabled':''}>−</button><input type="text" inputmode="numeric" enterkeyhint="done" id="${id}" data-q="${k}" value="${v||''}" placeholder="0" aria-label="${lab}" autocomplete="off"><button id="${id}p" data-a="inc" data-k="${k}" data-by="1" aria-label="One more ${lab}"${v>=max?' disabled':''}>+</button></div>`;
 function ids(ns){ns=[...ns].sort((a,b)=>a-b);const o=[];for(let i=0;i<ns.length;){let j=i;while(ns[j+1]===ns[j]+1)j++;o.push(j-i>1?ID(ns[i])+' to '+ID(ns[j]):ns.slice(i,j+1).map(ID).join(', '));i=j+1}return o.length>4?o.slice(0,4).join(', ')+' and more':o.join(', ')}
 /* counts by quantity: oldest waiting paintings go first */
 function plan(qty,D){
@@ -763,8 +791,8 @@ function drawSheet(){
   const n=nextNo(),D=s.date||today(),opts=k=>[...new Set(live().map(p=>p[k]).filter(Boolean))].slice(-30).map(v=>`<option value="${esc(v)}">`).join('');
   h=shead('Add paintings')+`<div class="upd" style="border:0;padding:0"><span class="nm">How many?</span>${stepper('aq',s.q,500,'paintings to add','q')}</div>
   <div class="chips">${[1,5,10,20].map(v=>`<button class="chip" id="aq${v}" data-a="setq" data-v="${v}" aria-pressed="${s.q===v}">${v}</button>`).join('')}</div>
-  <label class="f">Name or theme <input type="text" id="an" data-f1="name" maxlength="80" list="ln" value="${esc(s.name)}" placeholder="Optional, e.g. Fish pair" autocomplete="off"></label>
-  <label class="f">Size <input type="text" id="as" data-f1="size" maxlength="40" list="ls" value="${esc(s.size)}" placeholder="Optional, e.g. 11 x 15 in" autocomplete="off"></label><datalist id="ln">${opts('name')}</datalist><datalist id="ls">${opts('size')}</datalist>
+  <label class="f">Name or theme <input type="text" enterkeyhint="done" id="an" data-f1="name" maxlength="80" list="ln" value="${esc(s.name)}" placeholder="Optional, e.g. Fish pair" autocomplete="off"></label>
+  <label class="f">Size <input type="text" enterkeyhint="done" id="as" data-f1="size" maxlength="40" list="ls" value="${esc(s.size)}" placeholder="Optional, e.g. 11 x 15 in" autocomplete="off"></label><datalist id="ln">${opts('name')}</datalist><datalist id="ls">${opts('size')}</datalist>
   ${dateRow(D,'Start date')}<p class="err" role="alert">${esc(s.err||'')}</p>
   <div class="foot"><button class="btn pri" style="width:100%" id="ago" data-a="addGo"${s.q?'':' disabled'}>${s.q?`Add ${ID(n)}${s.q>1?' to '+ID(n+s.q-1):''}`:'Add'}</button></div>`;
  }
@@ -778,15 +806,47 @@ function drawSheet(){
   const p=S().items[s.n];if(!p||p.x)return closeSheet();const c=cnt(p),T=today();
   h=shead(ID(p.n))+`<div>${STAGE.map((g,i)=>`<div class="stg s${i}"><span class="m${i<c?' y':''}">${i<c?IC.ck:''}</span><span><b>${g}</b>${i===c-1?`<br><button class="link small" style="min-height:32px;padding:0" id="und" data-a="undo1">Undo ${g}</button>`:''}</span>${i<c?`<span><label class="sr" for="sg${i}">${g} date</label><input type="date" id="sg${i}" data-sg="${i}" value="${p.d[i]}" min="${i?p.d[i-1]:'2000-01-01'}" max="${p.d[i+1]||T}"></span>`:i===c?`<button class="go s${i}" id="o-go" data-a="mark1">${IC.ck}Done</button>`:'<span></span>'}</div>`).join('')}</div>
   <p class="err" role="alert" id="oerr">${esc(s.err||'')}</p>
-  <form id="ef" class="or" style="display:grid;gap:14px"><label class="f">Name or theme<input type="text" id="en" maxlength="80" value="${esc(s.name)}" data-f1="name" autocomplete="off"></label><div class="fr" style="grid-template-columns:1fr 1fr"><label class="f">Size<input type="text" id="es" maxlength="40" value="${esc(s.size)}" data-f1="size" autocomplete="off"></label><label class="f">Start date<input type="date" id="ed" value="${s.start}" data-f1="start" min="2000-01-01" max="${p.d[0]||T}"></label></div>
-  <div class="btns"><button class="btn redl" type="button" id="odel" data-a="del1">Delete</button><button class="btn pri" style="flex:1" id="osv">Save details</button></div></form>`;
+  <form id="ef" class="or" style="display:grid;gap:14px"><label class="f">Name or theme<input type="text" enterkeyhint="done" id="en" maxlength="80" value="${esc(s.name)}" data-f1="name" autocomplete="off"></label><div class="fr" style="grid-template-columns:1fr 1fr"><label class="f">Size<input type="text" enterkeyhint="done" id="es" maxlength="40" value="${esc(s.size)}" data-f1="size" autocomplete="off"></label><label class="f">Start date<input type="date" id="ed" value="${s.start}" data-f1="start" min="2000-01-01" max="${p.d[0]||T}"></label></div>
+  <div class="btns foot"><button class="btn redl" type="button" id="odel" data-a="del1">Delete</button><button class="btn pri" style="flex:1" id="osv">Save details</button></div></form>`;
  }
  if(s.t==='date')h=shead('Mark work done on')+dateRow(markD||today(),'Used for every stage you mark in this list')+`<button class="btn pri" id="ddone" data-a="close">Done</button>`;
  if(s.t==='ask')h=shead(s.h)+`<p>${s.b}</p><div class="btns">${s.alt?`<button class="btn pri" data-first id="aalt" data-a="exp">${s.alt}</button>`:''}<button class="btn" id="ano" data-a="close"${s.alt?'':' data-first'}>Cancel</button><button class="btn ${s.red?'red':'pri'}" id="ayes" data-a="yes">${s.y}</button></div>`;
  if(s.t==='text')h=shead(s.h)+`<p>${s.b}</p><textarea id="tx" readonly aria-label="File contents">${esc(s.data)}</textarea><button class="btn pri" id="cp" data-a="copy">Copy text</button>`;
- keep(()=>$('sheet').innerHTML=h);
+ const el=$('sheet');if(dlg.open&&el.dataset.t===s.t){const t=document.createElement('div');t.innerHTML=h;keep(()=>morph(el,t))}else{el.innerHTML=h;el.dataset.t=s.t}
+}
+/* update the open sheet in place: replacing the field being typed in makes a phone keyboard drop or flicker */
+function morph(a,b){
+ let x=a.firstChild;
+ for(const y of [...b.childNodes]){
+  if(!x||x.nodeName!==y.nodeName||x.id!==y.id){a.insertBefore(y,x);continue}
+  if(x.nodeType===3){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue}
+  else{
+   for(const t of [...x.attributes])if(!y.hasAttribute(t.name))x.removeAttribute(t.name);
+   for(const t of y.attributes)if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value);
+   if(x.nodeName==='INPUT'){if(x.value!==y.value)x.value=y.value}else morph(x,y);
+  }
+  x=x.nextSibling;
+ }
+ while(x){const n=x.nextSibling;x.remove();x=n}
 }
 const ask=o=>openSheet({t:'ask',...o});
+
+/* ---------- phone keyboard ---------- */
+/* iOS slides the keyboard over the page without telling the layout. Follow the visible area instead. */
+const vv=window.visualViewport,root=document.documentElement;
+const typing=()=>{const a=document.activeElement;return a&&!a.readOnly&&a.matches('textarea,input:not([type=checkbox],[type=file],[type=date])')?a:null};
+function reveal(){const a=typing(),sh=$('sheet');if(!a||!dlg.open||!sh.contains(a))return;
+ const f=a.getBoundingClientRect(),b=sh.getBoundingClientRect(),low=b.bottom-(sh.querySelector('.foot')?.offsetHeight||0)-12,top=f.top-34;
+ if(f.bottom>low)sh.scrollTop+=Math.min(f.bottom-low,top-b.top);else if(top<b.top)sh.scrollTop-=b.top-top}
+function fit(){
+ if(vv.scale>1.05){root.style.removeProperty('--vt');root.style.removeProperty('--vh');return}
+ root.style.setProperty('--vt',Math.max(0,vv.offsetTop)+'px');root.style.setProperty('--vh',vv.height+'px');
+ const had=document.body.classList.contains('kb'),kb=!!typing()&&root.clientHeight-vv.height>120;
+ document.body.classList.toggle('kb',kb);
+ if(kb)reveal();else if(had)scrollTo(scrollX,scrollY); // iOS can leave the page nudged up after the keyboard goes
+}
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);
+ document.addEventListener('focusin',()=>setTimeout(fit,60));document.addEventListener('focusout',()=>setTimeout(fit,60));fit()}
 
 /* ---------- toast ---------- */
 let tt=0,tfn=null;
@@ -813,7 +873,10 @@ function parse(txt){
 }
 async function save(filename,data,what){
  if(dl){try{await dl.save({filename,data});toast(what+' saved');return true}catch(e){if(e?.code==='declined'){toast(what+' was not saved');return false}if(e?.code==='rate_limited'){toast('A save is already open. Try again in a moment.');return false}}}
- else if(!window.claude?.use){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(what+' saved');return true}
+ else if(!window.claude?.use){
+  if(navigator.standalone){const f=new File([data],filename,{type:filename.endsWith('.csv')?'text/csv':'application/json'}); // installed on iPhone: a download has nowhere to go, so offer Save to Files
+   if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});toast(what+' saved');return true}catch(e){if(e?.name==='AbortError'){toast(what+' was not saved');return false}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(what+' saved');return true}
  openSheet({t:'text',h:'Copy '+what.toLowerCase(),b:'This view cannot save files. Copy the text and keep it in a note or an email to yourself.',data});return null;
 }
 function tryImport(txt){
@@ -898,6 +961,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const p=structuredClon
  if(!okDate(st)||st>hi){sheet.err='Start date must be on or before '+fmt(hi)+'.';drawSheet();return}
  Object.assign(p,{name:sheet.name.trim(),size:sheet.size.trim(),start:st});const u=put([p]);closeSheet();draw();toast(ID(p.n)+' saved',()=>{u();draw()})});
 document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&(e.target.type==='search'||e.target.dataset?.t1!==undefined))e.target.blur(); // puts the phone keyboard away
  if(e.key==='Enter'&&e.target.closest?.('#sheet')&&e.target.matches('input[type=text]')&&sheet?.t!=='one'){e.preventDefault();({add:A.addGo,upd:A.updGo}[sheet?.t]||(()=>{}))()}
  if(e.target.getAttribute?.('role')==='tab'&&/Arrow(Left|Right)/.test(e.key)){const k=['d','w','m'],i=(k.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3;tab=k[i];draw();$('tab-'+tab).focus()}
 });
@@ -920,6 +984,8 @@ function start(s){
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({V,filter,q,tab,repD,markD,sel:[...sel],sheet:sheet&&['add','upd'].includes(sheet.t)?{...sheet}:null}));
 hot?.ready?hot.ready(start):start(hot?.data);
+/* opens without internet once visited; only on the website, not inside Claude */
+if(!window.claude&&top===self&&location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
