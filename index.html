@@ -506,6 +506,7 @@ const blankPaper=()=>({set:{l:30,w:22,rate:0,u:0},log:{},hid:false,dirty:false})
 const okPaper=o=>o&&o.set&&o.log&&+o.set.l>0&&+o.set.w>0;
 let paper=lsGet(PKEY);if(!okPaper(paper))paper=blankPaper();
 let dpaper=demo?lsGet(PDKEY):null;
+if(okPaper(dpaper)&&dpaper.set.u===1&&Object.values(dpaper.log).every(e=>e.u===1))dpaper=null; // untouched sample stock: make it again
 const PP=()=>demo?(okPaper(dpaper)?dpaper:dpaper=demoPaper(demo)):paper;
 const stock=()=>Object.values(PP().log).filter(e=>!e.x).sort((a,b)=>b.date.localeCompare(a.date)||b.u-a.u);
 function paperSaved(){ver++;if(demo)lsSet(PDKEY,PP());else{paper.dirty=true;lsSet(PKEY,paper)}sync()}
@@ -534,6 +535,7 @@ function mergePaper(o){
 const ISO=[[33.11,46.81],[23.39,33.11],[16.54,23.39],[11.69,16.54],[8.27,11.69],[5.83,8.27],[4.13,5.83]];
 function readSize(t){
  t=String(t||'').trim().toLowerCase().replace(/[×*]/g,'x').replace(/\s+/g,' ');let m;
+ if(m=/^(.+), ([1-9]\d{0,3}) per sheet$/.exec(t)){const z=readSize(m[1]);return z?.l?{...z,p:+m[2]}:null}
  if(/^full( (size|paper|sheet))?$/.test(t))return{p:1};
  if((m=/^(\d{1,4}) ?-? ?(?:pieces?|pcs?)(?: size)?$/.exec(t)||/^1 ?\/ ?(\d{1,4})(?: (?:paper|sheet))?$/.exec(t))&&+m[1])return{p:+m[1]};
  if(m=/^a([0-6])(?: size)?$/.exec(t))return{l:ISO[m[1]][0],w:ISO[m[1]][1]};
@@ -542,8 +544,15 @@ function readSize(t){
  if(m=new RegExp(`^${N} ?(?:cm)? ?(?:x|by) ?${N} ?cm\\.?$`).exec(t))return+m[1]&&+m[2]?{l:+m[1]/2.54,w:+m[2]/2.54}:null;
  return null;
 }
-/* share of one full sheet, 0 = size not known */
-const frac=t=>{const z=readSize(t);return!z?0:z.p?1/z.p:z.l*z.w/(PP().set.l*PP().set.w)};
+/* whole pieces one sheet gives in a straight cut, leftover strips not counted: 7 x 2.45 from 30 x 22 is 4 x 8 = 32.
+ Long side runs along the long side of the sheet, whichever way round it was typed; turned only when that gives far more (15 x 22 = 2). */
+function cut(l,w,S=PP().set){
+ const X=Math.max(S.l,S.w),Y=Math.min(S.l,S.w),L=Math.max(l,w),W=Math.min(l,w),k=(a,b)=>Math.floor(a/b+EPS),A=[k(X,L),k(Y,W)],B=[k(X,W),k(Y,L)];
+ const [a,b]=B[0]*B[1]>=1.5*A[0]*A[1]?B:A;return{n:a*b,a,b};
+}
+/* share of one full sheet, 0 = size not known. A piece bigger than the sheet falls back to its area. */
+const share=(z,S)=>!z?0:1/(z.p||cut(z.l,z.w,S).n||S.l*S.w/(z.l*z.w));
+const frac=t=>share(readSize(t),PP().set);
 let pmemo={};
 function money(){
  const k=ver+(demo?'d':'r');if(pmemo.k===k)return pmemo.v;
@@ -795,7 +804,7 @@ function plist(){
  $('chips').innerHTML=tabs.map(([k,n])=>`<button class="chip" id="f-${k}" data-a="filt" data-f="${k}" aria-pressed="${k===filter}">${n} <b class="num">${f(k).length}</b></button>`).join('');
  $('pl').innerHTML=!vis.length?`<div class="card empty">${emptyArt}<h2>${q?'Nothing matches your search':'Nothing here right now'}</h2><button class="btn" id="showall" data-a="showAll">Show all paintings</button></div>`:
  `<div class="lhead"><label class="ck"><input type="checkbox" id="sa" data-a="selAll"${open.length&&open.every(p=>sel.has(p.n))?' checked':''}><span class="sr">Select all shown</span></label><span class="small mute">${sel.size?sel.size+' selected':'Select all '+vis.length}</span><button class="chip when${markD?' d':''}" id="wd" data-a="pickD">Date: ${markD?fmt(D):'Today'}</button></div>`+
- vis.slice(0,shown).map(p=>{const c=cnt(p),id=ID(p.n),nm=[p.name,p.size].filter(Boolean),fr=frac(p.size);return `<div class="row${sel.has(p.n)?' on':''}"><label class="ck"><input type="checkbox" id="c${p.n}" data-a="sel" data-n1="${p.n}"${sel.has(p.n)?' checked':''}><span class="sr">Select ${id}</span></label>${tile(p)}
+ vis.slice(0,shown).map(p=>{const c=cnt(p),id=ID(p.n),nm=[p.name,p.size.replace(/, \d+ per sheet$/,'')].filter(Boolean),fr=frac(p.size);return `<div class="row${sel.has(p.n)?' on':''}"><label class="ck"><input type="checkbox" id="c${p.n}" data-a="sel" data-n1="${p.n}"${sel.has(p.n)?' checked':''}><span class="sr">Select ${id}</span></label>${tile(p)}
  <button class="info" id="i${p.n}" data-a="open" data-n1="${p.n}"><span class="id">${id}</span><span>${nm.length?`<em>${esc(nm[0])}</em>${nm[1]?` <span class="mute">${esc(nm[1])}</span>`:''}`:'<em class="none">No name</em>'} <span class="mute">${fr?part(fr)+' paper':p.size?'(size not counted)':'No size'}</span></span></button>
  <div class="meta"><span class="acts2"><button id="e${p.n}" data-a="open" data-n1="${p.n}" aria-label="Edit ${id}">${IC.edit}</button><button class="del" id="x${p.n}" data-a="del1" data-n1="${p.n}" aria-label="Delete ${id}">${IC.bin}</button></span><span class="pill s${c?c-1:9}">${DONE[c]}</span><button class="prog" id="s${p.n}" aria-label="Stages of ${id}: ${STAGE.map((g,i)=>g+' '+(i<c?fmt(p.d[i]):'not done')).join(', ')}">${[0,1,2,3].map(i=>`<i class="s${i}${i<c?' y':''}"></i>`).join('')}<span class="tip">${STAGE.map((g,i)=>`<span>${g}<u>${i<c?fmt(p.d[i]):'not yet'}</u></span>`).join('')}</span></button><time>${fmt(c?p.d[c-1]:p.start)}</time></div>
  ${c<4?`<button class="go s${c}" id="g${p.n}" data-a="mark" data-n1="${p.n}" aria-label="Mark ${id} ${STAGE[c]} done">${IC.ck}${STAGE[c]==='Finished'?'Finish':STAGE[c]}</button>`:'<span class="go" style="visibility:hidden" aria-hidden="true"></span>'}</div>`}).join('')+
@@ -858,7 +867,7 @@ function settings(){
  ${L.length?`<div><span class="lbl">Stock history</span><ul class="hist">${L.slice(0,histAll?1e9:5).map(e=>`<li><button class="hrow" id="h-${e.id}" data-a="stkEdit" data-id="${e.id}"><b>+${q2(e.q)}</b><span>${fmt(e.date,1)}${e.note?`<small>${esc(e.note)}</small>`:''}</span></button><button class="x" data-a="stkEdit" data-id="${e.id}" aria-label="Edit stock of ${fmt(e.date,1)}">${IC.edit}</button><button class="x" id="hx-${e.id}" data-a="stkDel" data-id="${e.id}" aria-label="Delete stock of ${fmt(e.date,1)}">${IC.bin}</button></li>`).join('')}</ul>${L.length>5&&!histAll?`<button class="link small" id="h-all" data-a="histAll">Show all ${L.length} entries</button>`:''}</div>`:''}</section></div><div>
  <section class="card">${hd(IC.rupee,'Price','s3')}<label class="f">Price per full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-pp="rate" value="${P.rate||''}" placeholder="e.g. 1200" autocomplete="off"></label>
  <p class="small mute">Only finished paintings count. Changing the price updates every value, past months too.</p><p>${m.finN===1?'1 finished painting':m.finN+' finished paintings'} = ${q2(m.fin)} full sheets${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p></section>
- <section class="card">${hd(IC.set,'Full sheet size','s0')}<div class="fr two"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shl" data-pp="l" value="${P.l}" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shw" data-pp="w" value="${P.w}" autocomplete="off"></label></div><p class="small mute">Sizes written in inches are compared with this sheet. Piece sizes (2, 8, 32) stay the same.</p></section></div></div>
+ <section class="card">${hd(IC.set,'Full sheet size','s0')}<div class="fr two"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shl" data-pp="l" value="${P.l}" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shw" data-pp="w" value="${P.w}" autocomplete="off"></label></div><p class="small mute">For sizes in inches, the app works out how many whole pieces this sheet gives. Piece sizes (2, 8, 32) stay the same.</p></section></div></div>
  <h2 class="sech">Targets, backup and data</h2><div class="cols eq"><div>
  <section class="card">${hd(IC.target,'Finished targets','s3')}<p class="mute">Optional. Leave a box empty and it stays off the dashboard.</p><div class="fr">${['Daily','Weekly','Monthly'].map((n,i)=>`<label class="f">${n}<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="5" id="t${i}" data-t1="${i}" value="${t[i]||''}" placeholder="None" autocomplete="off"></label>`).join('')}</div></section>
  <section class="card">${hd(IC.save,'Backup')}${demo?'<p>Backup, import and reset work on your own data. Clear the demo data first.</p><div class="btns"><button class="btn" id="cd2" data-a="demoOff">Clear demo data</button></div>':`<p class="mute" id="where">${whereText()}</p><div class="btns"><button class="btn pri" id="ex" data-a="exp">Export backup</button><button class="btn" id="im" data-a="imp">Import backup</button></div><p class="small mute">${real.set.bk?'Last backup '+fmt(real.set.bk,1):'No backup exported yet'}</p>
@@ -891,13 +900,14 @@ function plan(qty,D){
 }
 /* ---------- size entry ----------
  The size is saved as words in the painting ("32-piece size", "15 × 11 in"), so it reads well everywhere and older backups still work. */
-const szInit=t=>{const z=readSize(t);return{osz:z||t?t:'',tch:false,sm:z?.l?'i':'p',pc:z?.p?String(z.p):'',il:z?.l?String(+z.l.toFixed(2)):'',iw:z?.l?String(+z.w.toFixed(2)):''}};
-const szTyped=s=>s.sm==='p'?(+s.pc>=1?+s.pc===1?'Full sheet':+s.pc+'-piece size':''):+s.il>0&&+s.iw>0?`${+s.il} × ${+s.iw} in`:'';
+const szInit=t=>{const z=readSize(t);return{osz:z||t?t:'',tch:false,sm:z?.l?'i':'p',pc:z?.p&&!z.l?String(z.p):'',ip:z?.p&&z.l?String(z.p):'',il:z?.l?String(+z.l.toFixed(2)):'',iw:z?.l?String(+z.w.toFixed(2)):''}};
+const szTyped=s=>s.sm==='p'?(+s.pc>=1?+s.pc===1?'Full sheet':+s.pc+'-piece size':''):+s.il>0&&+s.iw>0?`${+s.il} × ${+s.iw} in${+s.ip&&+s.ip!==cut(+s.il,+s.iw).n?`, ${+s.ip} per sheet`:''}`:'';
 const szOf=s=>s.tch?szTyped(s):s.osz||'';
+const szCut=s=>{if(!(+s.il>0&&+s.iw>0))return'';const c=cut(+s.il,+s.iw);return `<label class="f">1 full sheet se kitne piece<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="4" id="szn" data-z="ip" value="${esc(s.ip||c.n||'')}" autocomplete="off"></label><p class="small mute">${c.n?`Straight cut: ${c.a} × ${c.b} = ${c.n} piece. Alag kaatte ho to number badal do.`:'Yeh size full sheet se bada hai.'}</p>`};
 const szEd=s=>`<div class="szed" role="group" aria-labelledby="szh"><div class="head"><span class="lbl" id="szh">Size</span>${s.osz&&!readSize(s.osz)&&!s.tch?`<span class="small mute">Now: ${esc(s.osz)}</span>`:''}</div>
  <div class="seg two"><button type="button" id="szmp" data-a="szm" data-m="p" aria-pressed="${s.sm==='p'}">Pieces per sheet</button><button type="button" id="szmi" data-a="szm" data-m="i" aria-pressed="${s.sm==='i'}">Inches</button></div>
  ${s.sm==='p'?`<div class="pcs" id="szp">${[1,2,4,8,16,32].map(v=>`<button type="button" class="chip" id="sz${v}" data-a="szp" data-v="${v}" aria-pressed="${+s.pc===v}">${v===1?'Full':v}</button>`).join('')}</div><label class="f">Or any number of pieces<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="4" id="szc" data-z="pc" value="${esc(s.pc)}" placeholder="e.g. 12" autocomplete="off"></label>`
- :`<div class="fr two" id="szi"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="szl" data-z="il" value="${esc(s.il)}" placeholder="e.g. 15" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="szw" data-z="iw" value="${esc(s.iw)}" placeholder="e.g. 11" autocomplete="off"></label></div>`}</div>`;
+ :`<div class="fr two" id="szi"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="szl" data-z="il" value="${esc(s.il)}" placeholder="e.g. 15" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="szw" data-z="iw" value="${esc(s.iw)}" placeholder="e.g. 11" autocomplete="off"></label></div>${szCut(s)}`}</div>`;
 /* q paintings of this size, taking the place of 'was' sheets already counted */
 function calc(s,q,was,one){
  const f=frac(szOf(s)),m=money(),need=q*f-was,left=m.left-need;
@@ -1053,7 +1063,7 @@ function makeDemo(){
 
 /* sample stock and price that suit the sample paintings; never mixed with the real ones */
 function demoPaper(o){
- const P=blankPaper(),T=today(),L=Object.values(o.items).filter(p=>!p.x),used=L.reduce((a,p)=>{const z=readSize(p.size);return a+(z?z.p?1/z.p:z.l*z.w/660:0)},0),a=Math.ceil(used*.6/5)*5,b=Math.ceil((used+7-a)/5)*5;
+ const P=blankPaper(),T=today(),L=Object.values(o.items).filter(p=>!p.x),used=L.reduce((a,p)=>a+share(readSize(p.size),P.set),0),a=Math.ceil(used*.6/5)*5,b=Math.ceil((used+7-a)/5)*5;
  P.set={l:30,w:22,rate:1200,u:1};[[a,-72,'First lot'],[b,-20,'Second lot']].forEach(([q,d,note],i)=>P.log['demo'+i]={id:'demo'+i,q,date:add(T,d),note,x:0,u:1});return P;
 }
 
@@ -1115,7 +1125,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(t.id==='q'){q=t.value;shown=60;plist()}
  else if(t.id==='gq'){q=t.value;t.value='';filter='all';goto('paintings');const e=$('q');if(e){e.focus();e.setSelectionRange(q.length,q.length)}}
  else if(d.q!==undefined){const v=Math.min(9999,parseInt(t.value.replace(/\D/g,''))||0);if(d.q==='q')sheet.q=Math.min(500,v);else sheet.q[d.q]=v;drawSheet()}
- else if(d.z&&sheet){sheet[d.z]=d.z==='pc'?t.value.replace(/\D/g,''):t.value.replace(',','.').replace(/[^\d.]/g,'');if(d.z!=='sq')sheet.tch=true;drawSheet()}
+ else if(d.z&&sheet){if(d.z==='il'||d.z==='iw')sheet.ip='';sheet[d.z]=d.z==='pc'||d.z==='ip'?t.value.replace(/\D/g,''):t.value.replace(',','.').replace(/[^\d.]/g,'');if(d.z!=='sq')sheet.tch=true;drawSheet()}
  else if(d.pp)t.value=t.value.replace(/,/g,'').replace(/[^\d.]/g,'');
  else if(d.f1&&sheet)sheet[d.f1]=t.value;
  else if(d.t1!==undefined)t.value=t.value.replace(/\D/g,'');
