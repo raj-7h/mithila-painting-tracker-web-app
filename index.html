@@ -90,7 +90,7 @@ h2,.upd .nm{font:var(--t-h3)}
 .big,.ring b{font:var(--t-kpi);letter-spacing:var(--ls-h1)}.mini b{font:var(--t-h1);letter-spacing:var(--ls-h1)}
 .lbl,th,.logo small{font:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase}
 .pp,.pill,.chip b,.pl2 b,.col .pl b,.stack td::before{font:var(--t-label)}
-.small,.sub,#tdate,.stat,.dpill,.dpill button,.trk time,.pl2,.tip,.mini div span,.hrow small,.zs small,.tri dt,td small,td .date small,.bulk .sum small{font:var(--t-cap)}
+.small,.sub,#tdate,.stat,.dpill,.dpill button,.trk time,.pl2,.tip,.mini div span,.hrow small,.zs small,.tri small,.tri dt,td small,td .date small,.bulk .sum small{font:var(--t-cap)}
 .logo i,.ring span,.grid span,.col small{font:var(--t-cap2)}
 .calc,.note p,.earn span,.amt,.tgt p,td,.upd .all,.side .chipp{font:var(--t-small)}
 .ev{font:var(--t-btn)}.hrow,.zs li,.earn span,.chip,.lbar .all,.info em,.pend .lab,.node>span:not(.pp,.c),td .date,#toast div{font:var(--t-cell)}
@@ -201,7 +201,7 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 .card.total{background:linear-gradient(155deg,#E9F4EC,#FBFDF9 70%);border-color:#D3E5D8}.card.cost{background:linear-gradient(155deg,#FDF4E0,#FFFDF8 70%)}.card.paper{background:linear-gradient(155deg,#F9ECE8,#FFFDFB 70%)}.card.paper.low{background:linear-gradient(155deg,#FCEFD2,#FFFDF8 75%)}
 .bar.meter{height:10px;border-radius:5px;background:#F0E2DA;margin-bottom:6px}.meter i{border-radius:5px;background:linear-gradient(90deg,var(--pri),var(--acc))}.low .meter i{background:var(--acc)}.neg .meter{background:#F3C9C3}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid var(--line);padding:10px 0}.tri>div{padding:0 12px}.tri>div:first-child{padding-left:0}.tri>div+div{border-left:1px solid var(--line)}.tri dt{color:var(--ink2)}.tri dd{margin:0}
-.zs{list-style:none;margin:8px 0 0;padding:0;display:grid}.zs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(64px,auto);gap:12px;align-items:center;padding:6px 0;border-top:1px solid #D3E5D8}.zs li>:nth-child(n+2){text-align:right}.zs small{display:block;color:var(--ink2)}.zs.wide{margin:0}.zs.wide li{padding:10px 0;gap:2px 12px;grid-template-columns:minmax(0,1fr) auto}.zs.wide li>:last-child{grid-column:1/-1;text-align:left}.none.big{color:var(--ink2)}
+.zs{list-style:none;margin:8px 0 0;padding:0;display:grid}.zs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(64px,auto);gap:12px;align-items:center;padding:6px 0;border-top:1px solid #D3E5D8}.zs li>:nth-child(n+2){text-align:right}.tri small{color:var(--ink2);display:block}.zs small{display:block;color:var(--ink2)}.zs.wide{margin:0}.zs.wide li{padding:10px 0;gap:2px 12px;grid-template-columns:minmax(0,1fr) auto}.zs.wide li>:last-child{grid-column:1/-1;text-align:left}.none.big{color:var(--ink2)}
 .amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0;color:var(--ink2)}.amt b{color:var(--ink)}.low .amt b,.warnt{color:var(--ambt)}
 
 /* ---------- paintings ---------- */
@@ -228,7 +228,7 @@ textarea{min-height:110px}
 .ck{width:44px;height:48px;display:grid;place-content:center;cursor:pointer}.row>.ck{grid-area:c;margin-right:-10px;height:100%}
 .ck input{width:20px;height:20px;margin:0;accent-color:var(--pri);cursor:pointer}
 .tile{grid-area:t;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--s) 12%,#fff);color:var(--s);display:grid;place-content:center}.tile.sold{--s:var(--pri)}
-.tile svg{width:30px;height:30px;stroke-width:1.4}
+.tile svg{width:22px;height:22px}
 .info{grid-area:i;border:0;background:none;text-align:left;padding:2px 0;min-height:44px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:2px}
 .idl{display:flex;align-items:center;gap:8px}.id{color:var(--ink2)}.info .none{color:var(--ink2)}
 .info em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -474,7 +474,7 @@ const ID=n=>'MP-'+String(n).padStart(3,'0');
 const plural=(n,w='painting')=>n+' '+w+(n===1?'':'s');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const I=(p)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const IC={dash:I('<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/>'),list:I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-4 2.5 3 1.5-2 2 3"/>'),rep:I('<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>'),set:I('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),ck:I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),x:I('<path d="M6 6l12 12M18 6L6 18"/>'),r:I('<path d="M9 5l7 7-7 7"/>'),l:I('<path d="M15 5l-7 7 7 7"/>'),plus:I('<path d="M12 5v14M5 12h14"/>'),
+const IC={dash:I('<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/>'),list:I('<path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>'),rep:I('<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>'),set:I('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),ck:I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),x:I('<path d="M6 6l12 12M18 6L6 18"/>'),r:I('<path d="M9 5l7 7-7 7"/>'),l:I('<path d="M15 5l-7 7 7 7"/>'),plus:I('<path d="M12 5v14M5 12h14"/>'),
  s0:I('<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19 4 20zM13.5 7l3.5 3.5"/>'),s1:I('<path d="M12 4a8 8 0 1 0 0 16c1.5 0 2-1 1.5-2-.7-1.5.3-2.5 1.7-2.5H17a3 3 0 0 0 3-3C20 7.5 16.5 4 12 4z"/><path d="M8 12h.01M10 8h.01M14.5 8h.01"/>'),s2:I('<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4 4l4 4M20 4l-4 4M4 20l4-4M20 20l-4-4"/>'),s3:I('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/>'),
  search:I('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>'),clock:I('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),arr:I('<path d="M5 12h14M13 6l6 6-6 6"/>'),edit:I('<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19 4 20z"/>'),bin:I('<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/>'),sheet:I('<path d="M5 4h14v16H5zM5 12h14M12 4v16"/>'),rupee:I('<path d="M7 5h10M7 9.5h10M7 5h3.5a4.5 4.5 0 0 1 0 9H7l7 6"/>'),target:I('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>'),save:I('<path d="M12 4v10M8 10.5l4 4 4-4M5 16v3.5h14V16"/>'),file:I('<path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12h5M10 16h5"/>')};
 
@@ -485,9 +485,8 @@ const line=p=>`<svg class="art" viewBox="0 0 32 32" aria-hidden="true">${p}</svg
 document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=line(FISH));
 const MOTIF=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 6"><path d="M0 .5H28M0 5.5H28" stroke="#D9A25A" stroke-width=".7"/><path d="M3 3q4-3.6 8 0-4 3.6-8 0zM11 3l3-1.6v3.2z" fill="#D9A25A"/><path d="M21 1.3l1.7 1.7-1.7 1.7-1.7-1.7z" fill="#C4573F"/></svg>')}")`;
 $('sb-add').innerHTML=IC.plus+'Add paintings';$('fab').innerHTML=IC.plus+'<span>Add</span>';$('tb-upd').innerHTML=IC.ck+'<span>Update work</span>';document.querySelector('.gs').prepend(document.createRange().createContextualFragment(IC.search));
-/* a painting's tile: one framed picture for all, in the colour of its stage */
-const ART='<rect x="5" y="5" width="22" height="22" rx="2.5"/><rect x="9" y="9" width="14" height="14" rx="1"/><path d="M9 20.5l4.5-5 3.5 3.8 2-2 4 4"/><circle cx="18.8" cy="13" r="1.4"/>';
-const tile=(p,c)=>`<span class="tile ${sold(p)?'sold':'s'+Math.min(c,3)}" aria-hidden="true">${line(ART)}</span>`;
+/* a painting's tile: one brush for all, in the colour of its stage */
+const tile=(p,c)=>`<span class="tile ${sold(p)?'sold':'s'+Math.min(c,3)}" aria-hidden="true">${IC.list}</span>`;
 
 /* ---------- data ----------
  A painting: {n, name, size, start, d:[sketch,color,border,finished], u}. d holds dates in order, '' = not done.
@@ -780,7 +779,7 @@ function paperCard(){
  <div class="shd"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><span class="lbl">Paper stock remaining</span><button class="x" id="p-set" data-a="toPaper" aria-label="Edit paper stock, cost and selling price">${IC.edit}</button></div>
  <p class="amt"><b class="big" id="pleft">${q2(m.left)}</b> sheets</p>
  <div><div class="bar meter" role="img" aria-label="${q2(m.left)} of ${shs(m.fed)} left"><i style="width:${m.fed?Math.max(0,Math.min(100,m.left/m.fed*100)):0}%"></i></div><p class="small ${why&&any?'warnt':'mute'}" id="pwhy">${why||`${q2(m.left)} of ${shs(m.fed)} left`}</p></div>
- <dl class="tri">${[['Added','padd',m.fed],['Used','pused',m.used],['Given','pgiven',m.given]].map(([l,i,v])=>`<div><dt>${l}</dt><dd id="${i}">${q2(v)}</dd></div>`).join('')}</dl><p class="small mute">Given means full sheets you gave to someone else.</p>
+ <dl class="tri">${[['Added','padd',m.fed],['Used','pused',m.used],['Given','pgiven',m.given]].map(([l,i,v])=>`<div><dt>${l}</dt><dd id="${i}">${q2(v)}</dd>${l==='Given'&&m.given&&m.avg?`<small id="pgcost">${rs(m.given*m.avg)}</small>`:''}</div>`).join('')}</dl><p class="small mute">Given means full sheets you gave to someone else.${m.given&&!m.avg?' <button class="link small" id="p-cost" data-a="cost">Add paper cost to see the amount</button>':m.given?` At ${rs(m.avg)} per sheet.`:''}</p>
  <div class="btns same"><button class="btn pri" id="b-stk" data-a="stk">${IC.plus}Add stock</button><button class="btn" id="b-give" data-a="give">${IC.arr}Give paper</button></div></section>
  <section class="card total lift" id="total" aria-label="Total complete"><div class="shd"><span class="ic s3">${IC.rupee}</span><span class="lbl">Total complete</span></div>
  <p class="amt">${P.rate?`<b class="big" id="pval">${whole(m.fin*P.rate)}</b>`:'<b class="big none">No rate set</b>'}</p>
