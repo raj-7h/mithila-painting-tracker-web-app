@@ -31,7 +31,7 @@
  --pri:#7A2E2E;--pri2:#662626;--acc:#D97706;
  --side1:#3B1D16;--side2:#2E1A12;--cream:#F7EFE3;--sand:#CDB39D;
  --sketch:#4A5D8A;--color:#B45309;--border:#9C3D2E;--fin:#2F7D4F;
- --amb:#FCEFD2;--ambl:#E8B75C;--ambt:#734600;--red:#B3261E;--redbg:#FDF1EF;
+ --amb:#FCEFD2;--ambl:#E8B75C;--ambt:#734600;--red:#B3261E;--redbg:#FDF1EF;--edge:#AF8282;--edge2:#D9BFBA;
  /* type: two families, one scale. Nothing outside this block names a size, weight or family. */
  --serif:Fraunces,"Fraunces Fallback",Georgia,"Noto Sans Devanagari",serif;
  --sans:Inter,"Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
@@ -52,17 +52,17 @@
  --t-cap:400 .8125rem/1.45 var(--sans);--t-cap2:400 .75rem/1.45 var(--sans);
  --t-input:400 1rem/1.4 var(--sans);
  --t-id:500 .8125rem/1.4 var(--mono);--t-code:400 1rem/1.5 var(--mono);
- --r:18px;--sh:0 1px 2px rgba(59,29,22,.05),0 4px 16px -4px rgba(59,29,22,.08);--sh2:0 2px 4px rgba(59,29,22,.06),0 16px 32px -10px rgba(59,29,22,.18);
+ --r:20px;--btn:14px;--sh:0 1px 2px rgba(59,29,22,.05),0 4px 16px -4px rgba(59,29,22,.08);--sh2:0 2px 4px rgba(59,29,22,.06),0 16px 32px -10px rgba(59,29,22,.18);
  /* phone edges: notch, home bar. --dock is how high the bottom bar floats */
  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
- --dock:max(12px,calc(var(--sab) - 8px));--foot:calc(var(--dock) + 92px)}
+ --dock:max(12px,calc(var(--sab) - 8px));--foot:calc(var(--dock) + 108px);--c:42px}
 /* fallbacks measured to take the same room as the web fonts, so nothing shifts while they load */
 @font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans");font-weight:400 500;size-adjust:107.2%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}
 @font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Liberation Sans Bold");font-weight:600 700;size-adjust:101.7%;ascent-override:95.3%;descent-override:23.7%;line-gap-override:0%}
 @font-face{font-family:"Fraunces Fallback";src:local("Times New Roman Bold"),local("Liberation Serif Bold");font-weight:600;size-adjust:93.1%;ascent-override:105%;descent-override:27.4%;line-gap-override:0%}
 .s0{--s:var(--sketch)}.s1{--s:var(--color)}.s2{--s:var(--border)}.s3{--s:var(--fin)}.s9{--s:#6E5C4E}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);-webkit-tap-highlight-color:transparent}
+html{scroll-padding:80px 0 calc(var(--foot) + 8px);-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;z-index:19;inset:0 0 auto;height:var(--sat);background:var(--bg)} /* keeps the clock readable while the page scrolls under it */
 button,label,summary,nav,.head,.tile,.pill{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);overflow-x:clip}
@@ -85,16 +85,16 @@ body{font:var(--t-body)}
 button{font:var(--t-btn)}input{font:var(--t-input)}textarea{font:var(--t-code)}.info .id{font:var(--t-id)}
 h1{font:var(--t-h1);letter-spacing:var(--ls-h1)}
 h2,.upd .nm{font:var(--t-h3)}
-#dt,.sech,.trio dd,.empty h2,.strip .hd h2,.node>b,.pend li>b,.tile,.stepr button,.stepr input{font:var(--t-h2);letter-spacing:var(--ls-h2)}
+#dt,.sech,.trio dd,.tri dd,.empty h2,.strip .hd h2,.node>b,.pend li>b,.tile,.stepr button,.stepr input{font:var(--t-h2);letter-spacing:var(--ls-h2)}
 .logo b{font:var(--t-logo)}.hero h2{font:var(--t-hero)}.hero .hp b{font:var(--t-display)}
 .big,.ring b{font:var(--t-kpi);letter-spacing:var(--ls-h1)}.mini b{font:var(--t-h1);letter-spacing:var(--ls-h1)}
 .lbl,th,.logo small{font:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase}
 .pp,.pill,.chip b,.col .pl b,.stack td::before{font:var(--t-label)}
-.small,.sub,#tdate,.stat,.dpill,.dpill button,.meta time,.tip,.mini div span,.hrow small,td small,td .date small,.bulk .sum small{font:var(--t-cap)}
+.small,.sub,#tdate,.stat,.dpill,.dpill button,.meta time,.tip,.mini div span,.hrow small,.tri dt,td small,td .date small,.bulk .sum small{font:var(--t-cap)}
 .logo i,.ring span,.grid span,.col small{font:var(--t-cap2)}
 .calc,.note p,.earn span,.amt,.tgt p,td,.upd .all,.side .chipp{font:var(--t-small)}
 .hrow,.earn span,.chip,.info>span:last-child,.pend .lab,.node>span:not(.pp,.c),td .date,#toast div{font:var(--t-cell)}
-.go,.soldamt,.bulk button,.seg button,.pend button,.link,details summary,label.f,.chipp b,#toast button{font:var(--t-btn2)}
+.soldamt,details summary,label.f,.chipp b{font:var(--t-btn2)}.go,.bulk button,.seg button,.pend button,.link,#toast button{font:var(--t-btn)}
 nav button{font:var(--t-nav2)}
 .dpill button,.stat.warn,.upd .all u,.col.now small,.col.sel small,.info em{font-weight:var(--w-semi)}
 .err{font-weight:var(--w-med)}.info .mute,.info .none,td .z{font-weight:var(--w-reg)}
@@ -132,14 +132,14 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 /* ---------- shared pieces ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between}
-.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
-.btn:active,.go:active{transform:scale(.98)}
-.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn.redl{color:var(--red)}
-.btn:disabled{opacity:.45;cursor:default}
-.btns{display:flex;flex-wrap:wrap;gap:8px}.btns .btn{flex:1 1 auto}
-.link{border:0;background:none;min-height:44px;padding:0 4px;color:var(--pri);text-decoration:underline;text-underline-offset:3px}
+/* buttons: primary = filled maroon, one per card; plain .btn = secondary; .link = small text action; .red = delete and reset only */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--btn);border:1.5px solid var(--edge);background:var(--card);color:var(--pri);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s,transform .1s}
+.btn:active,.go:active{transform:scale(.98)}.btn:active{background:var(--soft)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 1px 2px rgba(59,29,22,.2),0 6px 14px -6px rgba(122,46,46,.55)}.btn.pri:active{background:var(--pri2);box-shadow:none}
+.btn:is(.red,.redl){background:#FBE9E6;border-color:#E3AFA9;color:var(--red)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.btns .btn{flex:1 1 auto}.btns.same .btn{flex:1 1 0;padding-inline:10px}
+.link{border:0;background:none;min-height:44px;padding:0 4px;color:var(--pri);text-decoration:underline;text-underline-offset:3px}.link svg{width:16px;height:16px;flex:none}
 .pp{display:inline-block;background:var(--amb);color:var(--ambt);border-radius:99px;padding:2px 10px;line-height:1.5;white-space:nowrap}
 .pp.z{background:var(--soft);color:var(--ink2)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--s);flex:none;display:inline-block}
@@ -163,21 +163,22 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 .ring circle+circle{stroke:#F4B860;stroke-linecap:round;transition:stroke-dashoffset .6s ease-out}
 .ring span{color:#F6DDC8}
 .hero .btns{grid-column:1/-1}
-.hero .btn{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;padding-inline:12px}.hero .btn.pri{background:#fff;border-color:#fff;color:var(--pri)}
+.hero .btn{border-color:#F3DFC6;background:none;color:var(--cream);padding-inline:12px;box-shadow:none}.hero .btn.pri{background:#fff;border-color:#fff;color:var(--pri)}
 .motif{height:6px;background-size:28px 6px}
 .hero .motif{position:absolute;inset:auto 0 0}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{padding:14px;gap:8px}.kpi .ic{display:none}
+.kpi{padding:12px;gap:4px}.kpi .ic{width:32px;height:32px;border-radius:10px;margin-bottom:4px}.kpi .ic svg{width:18px;height:18px}.kpi>.small{white-space:nowrap}
+.k-p{background:linear-gradient(160deg,#FCEFD2,#FFFAEF);border-color:#F1DFB8}.k-f{background:linear-gradient(160deg,#E2F1E6,#F7FBF7);border-color:#CFE3D4}.k-n{background:linear-gradient(160deg,#F9ECE8,#FDF7F5);border-color:#EBD2CC}.kpi .ic{background:#fff}
 .cols,.cols>div{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
-.pipe{display:grid;grid-template-columns:repeat(4,56px);justify-content:space-between;position:relative}
+.pipe{display:grid;grid-template-columns:repeat(4,var(--c));justify-content:space-between;position:relative}
 .node{align-content:start;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;position:relative}
-.node .c{width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--s) 9%,#fff);border:2px solid var(--s);color:var(--s);display:grid;place-content:center;position:relative;z-index:1}
-.node .c svg{width:24px;height:24px}
-.node.hot .c{box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--ambl)}
-.node>b{margin-top:14px}
+.node .c{width:var(--c);height:var(--c);border-radius:50%;background:color-mix(in srgb,var(--s) 9%,#fff);border:2px solid var(--s);color:var(--s);display:grid;place-content:center;position:relative;z-index:1}
+.node .c svg{width:20px;height:20px}
+.node.hot .c{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ambl)}
+.node>b{margin-top:8px}
 .node>span{color:var(--ink2);width:max-content}
 .node .pp{margin-top:6px;color:var(--ambt);padding-inline:8px}
-.wire{position:absolute;top:27px;height:3px;background:var(--line);width:calc((100% - 56px)/3 - 56px)}
+.wire{position:absolute;top:calc(var(--c)/2 - 1.5px);height:3px;background:var(--line);width:calc((100% - var(--c))/3 - var(--c))}
 .wire i{display:block;height:100%;background:var(--s);opacity:.55;transition:width .4s}
 .wire .pp{position:absolute;left:50%;top:50%;translate:-50% -50%;border:2px solid var(--card);padding:1px 8px}
 .pend{list-style:none;margin:0;padding:0;display:grid;gap:4px}
@@ -194,16 +195,21 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 
 .note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;align-items:center;background:var(--amb);border-radius:16px;padding:12px 8px 14px 16px;color:var(--ambt)}
 .note .btn{grid-row:2;grid-column:1/-1;justify-self:start}.note .x{margin:0}
-.card.paper{padding:0;gap:0}.paper>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;padding:18px 16px;align-items:start}.paper>div+div{border-top:1px solid var(--line)}
-.paper>div>.btn,.pb{grid-column:1/-1;justify-self:start}.pb{display:flex;flex-wrap:wrap;gap:8px}.ex{margin-top:6px}
-.amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:4px 0;color:var(--ink2)}.amt b{color:var(--ink)}.low .amt b,.warnt{color:var(--ambt)}
+.duo,.three{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.duo .card{gap:14px}.duo .total{grid-template-rows:auto auto 1fr auto}.duo .shd .x,.three .shd .x{margin:-2px -8px -2px auto;color:var(--pri)}
+.three .btn{justify-self:stretch}.three .card{gap:10px;grid-template-rows:auto auto 1fr auto}
+.card.total{background:linear-gradient(155deg,#E9F4EC,#FBFDF9 70%);border-color:#D3E5D8}.card.cost{background:linear-gradient(155deg,#FDF4E0,#FFFDF8 70%)}.card.paper{background:linear-gradient(155deg,#F9ECE8,#FFFDFB 70%)}.card.paper.low{background:linear-gradient(155deg,#FCEFD2,#FFFDF8 75%)}
+.bar.meter{height:10px;border-radius:5px;background:#F0E2DA;margin-bottom:6px}.meter i{border-radius:5px;background:linear-gradient(90deg,var(--pri),var(--acc))}.low .meter i{background:var(--acc)}.neg .meter{background:#F3C9C3}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid var(--line);padding:10px 0}.tri>div{padding:0 12px}.tri>div:first-child{padding-left:0}.tri>div+div{border-left:1px solid var(--line)}.tri dt{color:var(--ink2)}.tri dd{margin:0}
+.ratel{display:inline-flex;align-items:center;gap:6px;padding:0}.none.big{color:var(--ink2)}
+.amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0;color:var(--ink2)}.amt b{color:var(--ink)}.low .amt b,.warnt{color:var(--ambt)}
 
 /* ---------- paintings ---------- */
 .tools{position:sticky;top:var(--sat);z-index:10;background:var(--bg);margin:0 -16px;padding:8px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line)}
 .tools .btn{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}#chips .chip{flex:none}
-.chip{min-height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card);padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s}
+.chip{min-height:44px;border-radius:99px;border:1px solid var(--edge2);background:var(--card);padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s}
 .chip b{background:var(--soft);border-radius:99px;padding:1px 8px;color:var(--ink2)}
 .chip[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}.chip[aria-pressed=true] b{background:rgba(255,255,255,.2);color:#fff}
 .chip.d{background:var(--amb);border-color:var(--ambl);color:var(--ambt)}
@@ -227,7 +233,7 @@ textarea{min-height:110px}
 .info .id{color:var(--ink2)}.info .none{color:var(--ink2)}
 .row>.go{grid-row:1;grid-column:4}
 .meta{grid-column:3/-1;grid-row:2;display:flex;align-items:center;gap:0 10px}
-.pill.sold{--s:var(--pri);background:var(--pri);color:#fff}.go.sell{background:var(--card);color:var(--pri);border:1px solid var(--line2);white-space:nowrap}
+.pill.sold{--s:var(--pri);background:var(--pri);color:#fff}.go.sell{--s:var(--pri);white-space:nowrap}
 .soldamt{grid-row:1;grid-column:4;min-width:92px;text-align:right;color:var(--pri)}
 .soldbox{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;gap:10px}.soldbox .btn{background:var(--card)}
 .pill{line-height:1.5;border-radius:99px;padding:3px 10px;background:color-mix(in srgb,var(--s) 6%,#fff);color:var(--s);white-space:nowrap}
@@ -240,7 +246,7 @@ textarea{min-height:110px}
 .tip span{display:flex;justify-content:space-between;gap:16px}.tip u{text-decoration:none;color:var(--sand)}
 :hover>.tip,:focus>.tip{opacity:1;visibility:visible}
 .acts2{display:none}
-.go{min-height:44px;min-width:92px;border-radius:12px;border:0;background:var(--s);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;transition:filter .15s,transform .1s}
+.go{min-height:44px;min-width:92px;border-radius:var(--btn);border:0;background:var(--s);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;transition:filter .15s,transform .1s}
 .go svg{width:16px;height:16px;stroke-width:2.6}
 .go.ok{box-shadow:0 0 0 3px color-mix(in srgb,var(--s) 25%,#fff)}
 .go.ok svg path{stroke-dasharray:24;animation:draw .32s ease-out}@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
@@ -292,14 +298,14 @@ label.f{display:grid;gap:6px}
 .sech{margin-top:4px}.cols+.sech{margin-top:16px}
 .trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}.trio>div{background:var(--soft);border-radius:12px;padding:10px 12px}.trio dd{margin:2px 0 0}.trio .low{background:var(--amb)}.trio .low *{color:var(--ambt)}
 .trio dt{letter-spacing:var(--ls-h1)}
-.hist{list-style:none;margin:4px 0 0;padding:0}.hist li{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;border-top:1px solid var(--line)}.hist .x{margin:0;color:var(--ink2)}
+.hist{list-style:none;margin:4px 0 0;padding:0}.hist li{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;border-top:1px solid var(--line);padding:6px 0}.hist li:first-child{border:0}.hist .hrow{flex:1 1 220px}.ha{display:flex;gap:16px;margin-left:auto}.ha .link{display:inline-flex;align-items:center;gap:6px;text-decoration:none}.ha .del{color:var(--red)}
 .hrow{border:0;background:none;padding:8px 0;min-height:48px;text-align:left;display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}.hrow small{display:block;color:var(--ink2);overflow-wrap:anywhere}
 .szed{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.seg.two{grid-template-columns:repeat(2,1fr)}.seg.two button{padding:0 8px}
 .pcs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.pcs .chip{padding:0}
 .calc{background:var(--soft);border-radius:12px;padding:12px 14px}.calc i{color:var(--mute)}.calc.low{background:var(--amb);color:var(--ambt)}.calc.none{color:var(--ink2)}
 .or{border-top:1px solid var(--line);padding-top:16px}
 details summary{min-height:44px;display:flex;align-items:center;color:var(--pri);cursor:pointer}
-.danger{background:var(--redbg);border-color:#F1CFCA;box-shadow:none}.danger .ic{--s:var(--red)}.danger .btn{background:#fff;border-color:#E3AFA9}
+.danger{background:var(--redbg);border-color:#F1CFCA;box-shadow:none}.danger .ic{--s:var(--red)}
 
 /* ---------- sheets and messages ---------- */
 /* The dialog is a clear frame laid over whatever the keyboard leaves visible (--vt, --vh are set in the script); the sheet sits at its foot. */
@@ -312,7 +318,7 @@ dialog[open] #sheet{animation:up .28s cubic-bezier(.2,.8,.2,1)}dialog[open]::bac
 @keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
 .x{border:0;background:none;width:44px;height:44px;display:grid;place-content:center;margin-right:-8px;border-radius:12px}
 .stepr{display:grid;grid-template-columns:48px 58px 48px;align-items:center}
-.stepr button{height:48px;border:1px solid var(--line2);background:var(--soft);line-height:1;border-radius:12px}
+.stepr button{height:48px;border:1.5px solid var(--edge);background:var(--card);color:var(--pri);line-height:1;border-radius:12px}
 .stepr button:disabled{opacity:.4}
 .stepr input{min-height:48px;border:0;background:none;text-align:center;padding:0}
 .upd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding-block:10px;border-top:1px solid var(--line)}
@@ -334,6 +340,7 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
 
 /* ---------- wider screens ---------- */
 @media(max-width:959px){
+ .shell::after{content:"";position:fixed;z-index:15;inset:auto 0 0;height:calc(var(--dock) + 92px);background:linear-gradient(transparent,var(--bg) 34%);pointer-events:none}body.kb .shell::after{display:none}
  body.kb nav,body.kb .fab,body.kb #bulk{visibility:hidden}html:has(dialog[open]){overflow:hidden}
  .top{display:grid;grid-template:"m t t b" auto "m d s b" auto/40px auto minmax(0,1fr) auto;gap:2px 10px}
  .top .ti,.top .sub{display:contents}.top .mark{grid-area:m}h1{grid-area:t}#tdate{grid-area:d;color:var(--ink2);white-space:nowrap}.stat{grid-area:s;overflow:hidden;white-space:nowrap}.top .btn{grid-area:b}
@@ -351,13 +358,13 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .stack td:not(:first-child,:last-child)::before{content:attr(data-l);display:block;color:var(--s)}
 }
 @media(min-width:700px){
- .paper{grid-template-columns:repeat(2,minmax(0,1fr))}.paper>div{padding:20px 24px}.paper>div+div{border-top:0;border-left:1px solid var(--line)}
+ .duo{grid-template-columns:repeat(2,minmax(0,1fr))}
  .note{grid-template-columns:minmax(0,1fr) auto auto}.note .btn{grid-row:1;grid-column:2}
  .btns .btn{flex:0 0 auto}
  dialog[open]{justify-content:center}#sheet{width:520px;max-height:calc(100% - 24px);border-radius:22px;padding:22px 26px 24px}.foot{padding-bottom:22px}
  dialog[open] #sheet{animation:in .2s ease-out}
  .hero{padding:32px 32px 38px;grid-template-columns:minmax(0,1fr) auto}.hero .btns{grid-column:1}.hero .ring{grid-row:1/3;grid-column:2;width:172px;height:172px}
- .kpis{gap:16px}.kpi{padding:20px;grid-template-columns:auto minmax(0,1fr);column-gap:14px}.kpi .ic{display:grid;grid-row:1/4}
+ .kpis{gap:16px}.kpi{padding:20px;grid-template-columns:auto minmax(0,1fr);column-gap:14px}.kpi .ic{width:40px;height:40px;border-radius:12px;margin:0;grid-row:1/4}.kpi .ic svg{width:22px;height:22px}
  .four{grid-template-columns:repeat(4,minmax(0,1fr))}.mini{flex-direction:column;align-items:flex-start}
  .strip{grid-template-columns:repeat(4,1fr) 1.35fr}.strip>.pe{grid-column:auto}
  .rbar{grid-template-columns:auto minmax(0,300px);justify-content:space-between}
@@ -388,7 +395,7 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .gs{display:block;width:min(280px,16vw)}body[data-v=paintings] .gs{display:none}
  .top .btn,body[data-v=dashboard] .top .btn{display:inline-flex;width:auto;padding:0 18px}.top .btn span{display:inline}
  .top .stat{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;white-space:nowrap}
- main{gap:20px}.card{padding:24px}.kpi{padding:20px}.hero .motif{display:none}.hero{padding-bottom:32px}
+ main,.duo,.three{gap:20px}.card{padding:24px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}:root{--c:52px}.kpi{padding:20px}.hero .motif{display:none}.hero{padding-bottom:32px}
  .cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}.cols>div{gap:20px}
  .cols.eq{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tools{margin:0;padding:8px 0 12px;grid-template-columns:minmax(0,1fr) auto}.tools .btn{display:inline-flex}.tools #chips{grid-column:1/-1}
@@ -397,22 +404,21 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .bulk{left:272px;bottom:24px}#toast{left:272px;bottom:24px}body.picking #toast{bottom:104px}
 }
 @media(max-width:379px){#tdate,.stat{font:var(--t-cap2)}.meta{grid-column:2/-1}}
-@media(min-width:1200px){.paper>div{grid-template-columns:auto minmax(0,1fr) auto}.paper>div>.btn,.pb{grid-column:3;align-self:center}.pb{display:grid}}
 @media(hover:none){button:active:not(:disabled){transform:scale(.97);opacity:.85}}
 @media(hover:hover){
- .btn:hover{background:var(--soft)}.btn.pri:hover{background:var(--pri2)}.btn.red:hover{background:#94201A}.hero .btn:hover{background:rgba(255,255,255,.18)}.hero .btn.pri:hover{background:var(--cream)}.side .btn:hover{background:#fff}
+ .btn:hover{background:#FBF3F1}.btn.pri:hover{background:var(--pri2)}.btn:is(.red,.redl):hover{background:#F7DAD5}.hero .btn:hover{background:rgba(255,255,255,.14)}.hero .btn.pri:hover{background:var(--cream)}.side .btn:hover{background:#fff}
  .x:hover,.chip[aria-pressed=false]:hover{background:var(--soft)}nav button:not([aria-current]):hover{background:rgba(251,235,211,.07);color:#fff}
  .go:hover{filter:brightness(.9)}.bulk button:hover{background:rgba(251,235,211,.22)}.bulk .main:hover{background:var(--cream)}
  .pend button:hover svg{transform:translateX(3px)}.col:hover .pl i{filter:brightness(.88)}
  tbody tr:hover td{background:#FCF7EE}
- .lift{transition:transform .18s,box-shadow .18s}.lift:hover,.row:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+ .card{transition:transform .18s,box-shadow .18s}.card:not(.empty,.danger):hover,.row:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
 }
 @media(min-width:700px) and (max-width:1199px){.info>span:last-child{white-space:normal}.tcard :is(th,td){padding-inline:10px}.tcard :is(th,td):first-child{padding-left:20px}.tcard :is(th,td):last-child{padding-right:20px}}
 @media(hover:hover) and (min-width:700px){
  .acts2{display:flex;opacity:0;transition:opacity .15s}.row:hover .acts2,.row:focus-within .acts2{opacity:1}
  .acts2 button{border:0;background:none;width:44px;height:44px;border-radius:10px;display:grid;place-content:center;color:var(--ink2)}.acts2 button:hover{background:var(--soft);color:var(--ink)}.acts2 .del:hover{background:var(--redbg);color:var(--red)}.acts2 svg{width:18px;height:18px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog[open]{animation:none!important;transition:none!important}.lift:hover,.row:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog[open]{animation:none!important;transition:none!important}.card:hover,.row:hover{transform:none!important}}
 </style>
 </head>
 <body>
@@ -578,6 +584,7 @@ const worth=f=>rs(f*PP().set.rate);
 const earned=(a,b)=>{let t=0;const D=money().val;for(const d in D)if(d>=a&&d<=b)t+=D[d];return PP().set.rate||t?rs(t):''};
 const sales=(a,b)=>{const o={n:0,a:0},D=money().sday;for(const d in D)if(d>=a&&d<=b){o.n+=D[d].n;o.a+=D[d].a}return o};
 const q2=v=>{const t=(Math.round(Math.abs(v)*100+EPS)/100).toFixed(2);return(v<0&&+t?'−':'')+t};
+const shs=(v,w='sheet')=>q2(v)+' '+w+(q2(Math.abs(v))==='1.00'?'':'s');
 const part=f=>{const n=1/f;return n>=1&&Math.abs(n-Math.round(n))<1e-4?(Math.round(n)===1?'1':'1/'+Math.round(n)):String(+f.toFixed(f<.1?4:3))};
 
 /* put(items): the only way paintings change. Returns a function that undoes it. */
@@ -760,12 +767,20 @@ const opened=()=>`<section class="card empty">${emptyArt}<p class="mute">Opening
 const emptyAll=()=>opening?opened():`<section class="card empty">${emptyArt}<h2>No paintings yet</h2><p class="mute">Add today's batch and Mithilika starts counting from there.</p><button class="btn pri" id="e-add" data-a="add">${IC.plus}Add your first batch</button><button class="link" id="e-demo" data-a="demoOn">See it with demo data</button></section>`;
 
 /* paintings whose size cannot be counted: offered once, then only mentioned in Settings and on the paper card */
-function sizeNote(){const n=money().none.length;return!n||PP().hid?'':`<section class="note" id="szn"><p><b>${plural(n)} ka size set nahi hai.</b> Size doge tabhi unka paper aur price count hoga. Stage aur dates nahi badlenge.</p><button class="btn pri" id="sza" data-a="asgAll">Set size</button><button class="x" id="szx" data-a="noteHide" aria-label="Hide this message">${IC.x}</button></section>`}
+function sizeNote(){const n=money().none.length;return!n||PP().hid?'':`<section class="note" id="szn"><p><b>${n===1?'1 painting has':n+' paintings have'} no size.</b> Set a size so their paper and value are counted. Stages and dates will not change.</p><button class="btn pri" id="sza" data-a="asgAll">Set size</button><button class="x" id="szx" data-a="noteHide" aria-label="Hide this message">${IC.x}</button></section>`}
 function paperCard(){
- const m=money(),P=PP().set,any=m.fed||m.used||m.given,neg=m.left<0,low=any&&m.left<LOW;
- const why=!any?'Add the sheets you have to start counting.':!m.fed?'No stock added yet. Add the sheets you bought.':neg?'Stock is below zero. Add the sheets you bought.':low?'Stock kam hai. Under 2 sheets left.':`${q2(m.fed)} added, ${q2(m.used)} used`;
- return `<section class="card paper lift" id="paper" aria-label="Paper stock and finished value"><div class="${low?'low':''}"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><div><span class="lbl">Paper stock bacha</span><p class="amt"><b class="big" id="pleft">${q2(m.left)}</b> sheet</p><p class="small ${low?'warnt':'mute'}" id="pwhy">${why}</p>${any?`<p class="small mute ex" id="pgiven">Paper given: <b>${q2(m.given)} sheet</b>${m.given&&m.avg?`, cost <b>${rs(m.given*m.avg)}</b>`:''}</p><p class="small mute" id="pcost">${m.paid?`Paper cost: <b>${rs(m.paid)}</b> paid, ${rs(m.avg)} per sheet`:'Paper cost: not added yet'}</p>`:''}</div><div class="pb"><button class="btn" id="b-stk" data-a="stk">${IC.plus}Add stock</button><button class="btn" id="b-give" data-a="give">Give paper</button></div></div>
- <div><span class="ic s3">${IC.rupee}</span><div><span class="lbl">Total complete</span><p class="amt"><span><b class="big" id="pfin">${m.finN}</b> ${m.finN===1?'painting':'paintings'}${P.rate?' <i aria-hidden="true">•</i>':''}</span>${P.rate?`<span><b class="big" id="pval">${worth(m.fin)}</b></span>`:''}</p><p class="small mute">${P.rate?`${m.soldN?`${m.finN-m.soldN} not sold yet, `:''}${rs(P.rate)} per full sheet`:'Set the price per full sheet to see the value.'}${m.finNo?`. ${m.finNo} without a size, not in the value.`:''}</p>${m.soldN?`<p class="small mute ex" id="psold">Sold so far: <b>${rs(m.sold)}</b>, ${plural(m.soldN)}</p>`:''}</div>${P.rate?'':'<button class="btn" id="b-rate" data-a="toRate">Set price</button>'}</div></section>`;
+ const m=money(),P=PP().set,any=m.fed||m.used||m.given,neg=m.left<0,low=any&&m.left<LOW,un=m.finN-m.soldN;
+ const why=!any?'Add the sheets you have to start counting.':!m.fed?'No stock added yet. Add the sheets you bought.':neg?'Stock is below zero. Add the sheets you bought.':low?'Stock is low. Under 2 sheets left.':'';
+ return `<div class="duo"><section class="card paper lift${low?' low':''}${neg?' neg':''}" id="paper" aria-label="Paper stock">
+ <div class="shd"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><span class="lbl">Paper stock remaining</span><button class="x" id="p-set" data-a="toPaper" aria-label="Edit paper stock, cost and rate">${IC.set}</button></div>
+ <p class="amt"><b class="big" id="pleft">${q2(m.left)}</b> sheets</p>
+ <div><div class="bar meter" role="img" aria-label="${q2(m.left)} of ${shs(m.fed)} left"><i style="width:${m.fed?Math.max(0,Math.min(100,m.left/m.fed*100)):0}%"></i></div><p class="small ${why&&any?'warnt':'mute'}" id="pwhy">${why||`${q2(m.left)} of ${shs(m.fed)} left`}</p></div>
+ <dl class="tri">${[['Added','padd',m.fed],['Used','pused',m.used],['Given','pgiven',m.given]].map(([l,i,v])=>`<div><dt>${l}</dt><dd id="${i}">${q2(v)}</dd></div>`).join('')}</dl><p class="small mute">Given means full sheets you gave to someone else.</p>
+ <div class="btns same"><button class="btn pri" id="b-stk" data-a="stk">${IC.plus}Add stock</button><button class="btn" id="b-give" data-a="give">${IC.arr}Give paper</button></div></section>
+ <section class="card total lift" id="total" aria-label="Total complete"><div class="shd"><span class="ic s3">${IC.rupee}</span><span class="lbl">Total complete</span></div>
+ <p class="amt">${P.rate?`<b class="big" id="pval">${worth(m.fin)}</b>`:'<b class="big none">No rate set</b>'}</p>
+ <div><p><b id="pfin">${m.finN}</b> finished ${m.finN===1?'painting':'paintings'}${m.soldN?`, ${un} not sold yet`:''}</p>${P.rate?`<button class="link ratel" id="b-rate" data-a="rate" aria-label="Edit painting rate, now ${rs(P.rate)} per full sheet">${rs(P.rate)} per full sheet${IC.edit}</button>`:'<p class="small mute">Set the painting rate to see the value.</p>'}${m.finNo?`<p class="small mute">${m.finNo} without a size, not in the value.</p>`:''}${m.soldN?`<p class="small mute" id="psold">Sold so far: <b>${rs(m.sold)}</b>, ${plural(m.soldN)}</p>`:''}</div>
+ ${!P.rate?`<div class="btns same"><button class="btn pri" id="b-rate" data-a="rate">${IC.rupee}Set painting rate</button></div>`:un?`<div class="btns same"><button class="btn pri" id="b-sold" data-a="sellAll">${IC.ck}Mark Sold</button></div>`:''}</section></div>`;
 }
 
 function dash(){
@@ -780,10 +795,10 @@ function dash(){
  return `${sizeNote()}<section class="hero"><div><h2>Today's work</h2><p class="small">${dayName(T)}, ${fmt(T,1)}</p><div class="hp">${N('hp',r.p)}<p>pending</p></div></div>
  <div class="ring" role="img" aria-label="${r.t[3]} of ${r.n} finished, ${pc} percent"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/>${pc?`<circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-pc}"/>`:''}</svg><b>${pc}%</b><span>${r.t[3]} of ${r.n}<br>finished</span></div>
  <div class="btns"><button class="btn pri" id="b-upd" data-a="upd">${IC.ck}Update work</button><button class="btn" id="b-add" data-a="add">${IC.plus}Add paintings</button></div><div class="motif" aria-hidden="true"></div></section>
- <section class="kpis" aria-label="Overall count">${[['p','Pending',r.p,'a',IC.clock,dp?`${dp>0?'+':'−'}${Math.abs(dp)} since yesterday`:'Same as yesterday'],['f','Finished',r.t[3],'s3',IC.s3,c[3]?`+${c[3]} finished today`:'None finished today'],['n','Total',r.n,'m',IC.list,ad?`+${ad} added today`:'None added today']].map(([k,l,v,cl,ic,d])=>`<div class="card kpi lift"><span class="ic ${cl}">${ic}</span><span class="lbl">${k==='p'?'<span class="tp">Total </span>':''}${l}</span>${N(k,v,'b','big')}<span class="small mute">${d}</span></div>`).join('')}</section>
+ <section class="kpis" aria-label="Overall count">${[['p','Pending',r.p,'a',IC.clock,dp?`${dp>0?'+':'−'}${Math.abs(dp)} today`:'No change'],['f','Finished',r.t[3],'s3',IC.s3,c[3]?`+${c[3]} today`:'None today'],['n','Total',r.n,'m',IC.list,ad?`+${ad} today`:'None today']].map(([k,l,v,cl,ic,d])=>`<div class="card kpi k-${k} lift"><span class="ic ${cl}">${ic}</span><span class="lbl">${k==='p'?'<span class="tp">Total </span>':''}${l}</span>${N(k,v,'b','big')}<span class="small mute">${d}</span></div>`).join('')}</section>
  ${paperCard()}
  <div class="cols"><div>
- <section class="card lift"><h2>Pipeline</h2><div class="pipe">${STAGE.map((s,i)=>`<div class="node s${i}${tops.includes(i)?' hot':''}"><span class="c">${IC['s'+i]}</span>${N('d'+i,r.t[i])}<span>${s}</span>${tops.includes(i)?`<span class="pp">${tops.length>1?'Most waiting':'Bottleneck'}</span>`:''}${!i&&r.w[0]?`<span class="small">${r.w[0]} to start</span>`:''}</div>`).join('')}${[1,2,3].map(i=>`<div class="wire s${i}" style="left:calc(56px + ${i-1}*(100% - 56px)/3)"><i style="width:${r.t[i-1]?r.t[i]/r.t[i-1]*100:0}%"></i><b class="pp${r.w[i]?'':' z'}"><span data-n="g${i}">${r.w[i]}</span><span class="sr"> waiting for ${PEND[i]}</span></b></div>`).join('')}</div>
+ <section class="card lift"><h2>Pipeline</h2><div class="pipe">${STAGE.map((s,i)=>`<div class="node s${i}${tops.includes(i)?' hot':''}"><span class="c">${IC['s'+i]}</span>${N('d'+i,r.t[i])}<span>${s}</span>${tops.includes(i)?`<span class="pp">${tops.length>1?'Most waiting':'Bottleneck'}</span>`:''}${!i&&r.w[0]?`<span class="small">${r.w[0]} to start</span>`:''}</div>`).join('')}${[1,2,3].map(i=>`<div class="wire s${i}" style="left:calc(var(--c) + ${i-1}*(100% - var(--c))/3)"><i style="width:${r.t[i-1]?r.t[i]/r.t[i-1]*100:0}%"></i><b class="pp${r.w[i]?'':' z'}"><span data-n="g${i}">${r.w[i]}</span><span class="sr"> waiting for ${PEND[i]}</span></b></div>`).join('')}</div>
  <p class="small mute">Numbers on the line are waiting for the next stage.</p></section>
  <section class="card lift"><h2>Done today</h2><div class="four">${STAGE.map((s,i)=>`<div class="mini s${i}"><span class="ic">${IC['s'+i]}</span><div>${N('t'+i,c[i])}<span>${['Sketched','Colored','Border','Finished'][i]}</span></div></div>`).join('')}</div></section>
  </div><div>
@@ -819,7 +834,7 @@ function plist(){
  $('pl').innerHTML=!vis.length?`<div class="card empty">${emptyArt}<h2>${q?'Nothing matches your search':'Nothing here right now'}</h2><button class="btn" id="showall" data-a="showAll">Show all paintings</button></div>`:
  `<div class="lhead"><label class="ck"><input type="checkbox" id="sa" data-a="selAll"${open.length&&open.every(p=>sel.has(p.n))?' checked':''}><span class="sr">Select all shown</span></label><span class="small mute">${sel.size?sel.size+' selected':'Select all '+vis.length}</span><button class="chip when${markD?' d':''}" id="wd" data-a="pickD">Date: ${markD?fmt(D):'Today'}</button></div>`+
  vis.slice(0,shown).map(p=>{const c=cnt(p),id=ID(p.n),nm=[p.name,p.size.replace(/, \d+ per sheet$/,'')].filter(Boolean),fr=frac(p.size);return `<div class="row${sel.has(p.n)?' on':''}"><label class="ck"><input type="checkbox" id="c${p.n}" data-a="sel" data-n1="${p.n}"${sel.has(p.n)?' checked':''}><span class="sr">Select ${id}</span></label>${tile(p)}
- <button class="info" id="i${p.n}" data-a="open" data-n1="${p.n}"><span class="id">${id}</span><span>${nm.length?`<em>${esc(nm[0])}</em>${nm[1]?` <span class="mute">${esc(nm[1])}</span>`:''}`:'<em class="none">No name</em>'} <span class="mute">${fr?part(fr)+' paper':p.size?'(size not counted)':'No size'}</span></span></button>
+ <button class="info" id="i${p.n}" data-a="open" data-n1="${p.n}"><span class="id">${id}</span><span>${nm.length?`<em>${esc(nm[0])}</em>${nm[1]?` <span class="mute">${esc(nm[1])}</span>`:''}`:'<em class="none">No name</em>'} <span class="mute">${fr?part(fr)+' sheet':p.size?'(size not counted)':'No size'}</span></span></button>
  <div class="meta"><span class="acts2"><button id="e${p.n}" data-a="open" data-n1="${p.n}" aria-label="Edit ${id}">${IC.edit}</button><button class="del" id="x${p.n}" data-a="del1" data-n1="${p.n}" aria-label="Delete ${id}">${IC.bin}</button></span>${sold(p)?'<span class="pill sold">Sold</span>':`<span class="pill s${c?c-1:9}">${DONE[c]}</span>`}<button class="prog" id="s${p.n}" aria-label="Stages of ${id}: ${STAGE.map((g,i)=>g+' '+(i<c?fmt(p.d[i]):'not done')).join(', ')}">${[0,1,2,3].map(i=>`<i class="s${i}${i<c?' y':''}"></i>`).join('')}<span class="tip">${STAGE.map((g,i)=>`<span>${g}<u>${i<c?fmt(p.d[i]):'not yet'}</u></span>`).join('')}</span></button><time>${fmt(p.sd||(c?p.d[c-1]:p.start))}</time></div>
  ${c<4?`<button class="go s${c}" id="g${p.n}" data-a="mark" data-n1="${p.n}" aria-label="Mark ${id} ${STAGE[c]} done">${IC.ck}${STAGE[c]==='Finished'?'Finish':STAGE[c]}</button>`:sold(p)?`<span class="soldamt"><span class="sr">Sold for </span>${rs(p.sa)}</span>`:`<button class="go sell" id="g${p.n}" data-a="sell1" data-n1="${p.n}" aria-label="Mark ${id} sold">Mark Sold</button>`}</div>`}).join('')+
  (vis.length>shown?`<button class="link" style="margin:8px auto" id="more" data-a="more">Show ${Math.min(60,vis.length-shown)} more of ${vis.length-shown}</button>`:'');
@@ -843,13 +858,13 @@ function mark(ns,D){
 }
 
 /* reports */
-const tbl=(rows,h,mon)=>`<table class="stack"><thead><tr><th scope="col">${h}</th>${STAGE.map((s,i)=>`<th scope="col">${s}</th>`).join('')}${mon?'<th scope="col">Finished value</th><th scope="col">Sold earning</th>':''}<th scope="col">Pending</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.l}</td>${r.c.map((v,i)=>`<td class="s${i}" data-l="${STAGE[i]}"><b class="${v?'':'z'}">${v}</b><small><span class="sr">total </span>${r.t[i]}</small>${i===3&&!mon&&r.v&&r.c[3]?`<small class="ev">${r.v}</small>`:''}</td>`).join('')}${mon?`<td class="earn" data-l="Finished value"><span>${r.v||'No price set'}</span></td><td class="earn so" data-l="Sold earning"><span>${rs(r.so.a)}${r.so.n?`<small>${r.so.n} sold</small>`:''}</span></td>`:''}<td><b class="pp${r.p?'':' z'}">${r.p}<span class="sr"> pending</span></b></td></tr>`).join('')}</tbody></table>`;
+const tbl=(rows,h,mon)=>`<table class="stack"><thead><tr><th scope="col">${h}</th>${STAGE.map((s,i)=>`<th scope="col">${s}</th>`).join('')}${mon?'<th scope="col">Finished value</th><th scope="col">Sold earning</th>':''}<th scope="col">Pending</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.l}</td>${r.c.map((v,i)=>`<td class="s${i}" data-l="${STAGE[i]}"><b class="${v?'':'z'}">${v}</b><small><span class="sr">total </span>${r.t[i]}</small>${i===3&&!mon&&r.v&&r.c[3]?`<small class="ev">${r.v}</small>`:''}</td>`).join('')}${mon?`<td class="earn" data-l="Finished value"><span>${r.v||'No rate set'}</span></td><td class="earn so" data-l="Sold earning"><span>${rs(r.so.a)}${r.so.n?`<small>${r.so.n} sold</small>`:''}</span></td>`:''}<td><b class="pp${r.p?'':' z'}">${r.p}<span class="sr"> pending</span></b></td></tr>`).join('')}</tbody></table>`;
 const chart=(b,lab)=>{const m=Math.max(1,...b.map(x=>x.v)),st=[1,2,5,10,20,25,50,100,200,500,1000,5000,1e5].find(s=>m/s<=4)||m,top=Math.ceil(m/st)*st;return `<div class="chart" role="group" aria-label="${lab}"><div class="grid" aria-hidden="true">${Array.from({length:top/st+1},(_,i)=>`<i style="bottom:${i*st/top*100}%"><span>${i*st}</span></i>`).join('')}</div>${b.map((x,i)=>{const e=x.d?'button':'div',h=x.v/top*100;return `<${e}${x.d?` id="ch${i}" data-a="day" data-d="${x.d}"`:' role="img" tabindex="0"'} class="col${x.on?' sel':''}${x.now?' now':''}" aria-label="${x.a}: ${x.v} finished"><span class="pl num"><i style="height:${x.v?Math.max(2,h):0}%"></i>${x.v?`<b style="bottom:${h}%">${x.v}</b>`:''}</span><small class="num">${x.l}</small><span class="tip">${x.a}<br><b>${x.v}</b> finished</span></${e}>`}).join('')}</div>`};
 const wk=p=>fmt(p.s)+' to '+fmt(p.e);
 const mo=(p,y)=>MON[+p.s.slice(5,7)-1]+(y?' '+p.s.slice(0,4):'');
 /* one period at a glance: done counts, totals after it, pending at its end */
 const strip=(t,sub,p,id,foot)=>`<section class="card strip"${id?` id="${id}"`:''}><div class="hd"><h2>${t}</h2>${sub}</div>${STAGE.map((s,i)=>`<div class="s${i} st"><span class="lbl"><span class="dot"></span>${s}</span><b class="big num${p.c[i]?'':' lo'}">${p.c[i]}</b><span class="small mute">Total <b class="num">${p.t[i]}</b></span>${i===3&&p.v?`<span class="small mute ev">Value ${p.v}</span>`:''}${i===3&&p.so?.n?`<span class="small mute">Sold ${p.so.n}, <b class="num">${rs(p.so.a)}</b></span>`:''}</div>`).join('')}<div class="pe"><span class="lbl">Pending</span><b class="big num">${p.p}</b><span class="small mute">${foot}</span></div></section>`;
-const soldCard=()=>{const m=money();return `<section class="card" id="soldcard"><div class="head"><h2>Sold earning</h2><span class="small mute">All time</span></div><dl class="trio"><div><dt class="lbl">Sold so far</dt><dd id="rsold">${rs(m.sold)}</dd><span class="small mute">${plural(m.soldN)}</span></div><div><dt class="lbl">Not sold yet</dt><dd id="runsold">${PP().set.rate?worth(m.fin):'No price'}</dd><span class="small mute">${plural(m.finN-m.soldN)}</span></div></dl></section>`};
+const soldCard=()=>{const m=money();return `<section class="card" id="soldcard"><div class="head"><h2>Sold earning</h2><span class="small mute">All time</span></div><dl class="trio"><div><dt class="lbl">Sold so far</dt><dd id="rsold">${rs(m.sold)}</dd><span class="small mute">${plural(m.soldN)}</span></div><div><dt class="lbl">Not sold yet</dt><dd id="runsold">${PP().set.rate?worth(m.fin):'No rate'}</dd><span class="small mute">${plural(m.finN-m.soldN)}</span></div></dl></section>`};
 function reports(){
  const tabs=`<div class="seg" role="tablist" aria-label="Report period">${[['d','Daily'],['w','Weekly'],['m','Monthly']].map(([k,n])=>`<button role="tab" id="tab-${k}" data-a="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>`;
  if(!live().length)return `<div class="rbar">${tabs}</div>`+emptyAll();
@@ -866,7 +881,7 @@ function reports(){
  const past=P.filter((p,i)=>i<2||p.e>=series().first),sub=p=>`<span class="small mute">${w?wk(p):mo(p,1)}</span>`;
  return `<div class="rbar">${tabs}</div>${strip(w?'This week':'This month',sub(P[0]),P[0],'','So far')}${strip(w?'Previous week':'Previous month',sub(P[1]),P[1],'',`At the end of the ${w?'week':'month'}`)}${w?'':soldCard()}
  <section class="card"><div class="head"><h2>Finished per ${w?'week':'month'}</h2><span class="small mute">${w?'Last 8 weeks, Monday to Sunday':'Last 6 months'}</span></div>${chart(bars.map((p,i)=>({v:p.c[3],now:i===bars.length-1,a:w?wk(p):mo(p,1),l:w?fmt(p.s).replace(/ (\w+).*/,'<br>$1'):mo(p)})),'Finished per period')}</section>
- <section class="card tcard"><div class="head"><h2>${w?'Week by week':'Month by month'}</h2>${note}</div>${tbl(past.map((p,i)=>({...p,l:L(p,i)})),w?'Week':'Month',!w)}${!w&&!PP().set.rate?'<button class="link" id="r-rate" data-a="toRate">Set the price per full sheet to see finished value</button>':''}</section>`;
+ <section class="card tcard"><div class="head"><h2>${w?'Week by week':'Month by month'}</h2>${note}</div>${tbl(past.map((p,i)=>({...p,l:L(p,i)})),w?'Week':'Month',!w)}${!w&&!PP().set.rate?'<button class="link" id="r-rate" data-a="rate">Set the painting rate to see finished value</button>':''}</section>`;
 }
 
 /* settings */
@@ -874,18 +889,20 @@ let histAll=false,giveAll=false;
 function settings(){
  const t=S().set.t,hd=(ic,n,c='m')=>`<div class="shd"><span class="ic ${c}">${ic}</span><h2>${n}</h2></div>`;
  const m=money(),P=PP().set,L=stock(),G=stock(1),neg=m.left<0;
- const rows=(L,all,g)=>`<ul class="hist">${L.slice(0,all?1e9:5).map(e=>{const w=(g?'paper given on ':'stock of ')+fmt(e.date,1),sub=[g?m.avg?'Cost '+rs(e.q*m.avg):'':e.c?`Paid ${rs(e.c)}, ${rs(e.c/e.q)} per sheet`:'No cost written',esc(e.note)].filter(Boolean).join('<br>');return `<li><button class="hrow" id="h-${e.id}" data-a="stkEdit" data-id="${e.id}"><b>${g?'−':'+'}${q2(e.q)}</b><span>${fmt(e.date,1)}${sub?`<small>${sub}</small>`:''}</span></button><button class="x" data-a="stkEdit" data-id="${e.id}" aria-label="Edit ${w}">${IC.edit}</button><button class="x" id="hx-${e.id}" data-a="stkDel" data-id="${e.id}" aria-label="Delete ${w}">${IC.bin}</button></li>`}).join('')}</ul>`;
- return `<h2 class="sech" id="pp">Paper &amp; Price</h2><div class="cols eq"><div>
- <section class="card">${hd(IC.sheet,'Paper stock')}<dl class="trio"><div><dt class="lbl">Total fed</dt><dd id="sfed">${q2(m.fed)}</dd></div><div><dt class="lbl">Used</dt><dd id="sused">${q2(m.used)}</dd></div><div><dt class="lbl">Given</dt><dd id="sgiven">${q2(m.given)}</dd></div><div class="${neg||((m.fed||m.used||m.given)&&m.left<LOW)?'low':''}"><dt class="lbl">Remaining</dt><dd id="sleft">${q2(m.left)}</dd></div></dl>
+ const rows=(L,all,g)=>`<ul class="hist">${L.slice(0,all?1e9:5).map(e=>{const w=(g?'paper given on ':'stock of ')+fmt(e.date,1),sub=[g?m.avg?'Cost '+rs(e.q*m.avg):'':e.c?`Paper cost ${rs(e.c)}, ${rs(e.c/e.q)} per sheet`:'Paper cost not added',esc(e.note)].filter(Boolean).join('<br>');return `<li><button class="hrow" id="h-${e.id}" data-a="stkEdit" data-id="${e.id}"><b>${g?'−':'+'}${q2(e.q)}<small>sheets</small></b><span>${fmt(e.date,1)}${sub?`<small>${sub}</small>`:''}</span></button><span class="ha"><button class="link" id="he-${e.id}" data-a="stkEdit" data-id="${e.id}" aria-label="Edit ${w}">${IC.edit}Edit</button><button class="link del" id="hx-${e.id}" data-a="stkDel" data-id="${e.id}" aria-label="Delete ${w}">${IC.bin}Delete</button></span></li>`}).join('')}</ul>`;
+ const un=m.finN-m.soldN;
+ return `<h2 class="sech" id="pp">Paper &amp; Price</h2><p class="mute">Three separate things. Changing one never changes the others.</p><section class="three" aria-label="Stock, paper cost and painting rate">
+ <div class="card paper${neg||((m.fed||m.used||m.given)&&m.left<LOW)?' low':''}"><div class="shd"><span class="ic m">${IC.sheet}</span><h2>Stock quantity</h2></div><p class="amt"><b class="big">${q2(m.left)}</b> sheets left</p><p class="small mute">How many full sheets you have.</p><button class="btn" id="s-qty" data-a="qty">${L.length?IC.edit+'Edit stock':IC.plus+'Add stock'}</button></div>
+ <div class="card cost"><div class="shd"><span class="ic a">${IC.file}</span><h2>Paper cost</h2></div><p class="amt"><b class="big${m.paid?'':' none'}">${m.paid?rs(m.paid):'Not added'}</b>${m.paid?' paid':''}</p><p class="small mute" id="spaid">What you paid to buy paper.${m.paid?` ${rs(m.avg)} per sheet.`:''}${m.noCost&&m.paid?` ${m.noCost===1?'1 stock entry has':m.noCost+' stock entries have'} no cost yet.`:''}</p><button class="btn" id="s-cost" data-a="cost"${L.length?'':' disabled'}>${IC.edit}${m.paid?'Edit':'Add'} paper cost</button></div>
+ <div class="card total"><div class="shd"><span class="ic s3">${IC.rupee}</span><h2>Painting rate (per full sheet)</h2></div><p class="amt"><b class="big${P.rate?'':' none'}" id="srate">${P.rate?rs(P.rate):'Not set'}</b></p><p class="small mute">What finished work is worth. ${un===1?'1 finished painting':un+' finished paintings'}${m.soldN?' not sold yet':''} = ${shs(m.fin,'full sheet')}${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p><button class="btn pri" id="s-rate" data-a="rate">${IC.edit}${P.rate?'Edit':'Set'} rate</button></div></section>
+ <div class="cols eq"><div>
+ <section class="card">${hd(IC.sheet,'Stock history')}<dl class="trio"><div><dt class="lbl">Total added</dt><dd id="sfed">${q2(m.fed)}</dd></div><div><dt class="lbl">Used</dt><dd id="sused">${q2(m.used)}</dd></div><div><dt class="lbl">Given</dt><dd id="sgiven">${q2(m.given)}</dd></div><div class="${neg||((m.fed||m.used||m.given)&&m.left<LOW)?'low':''}"><dt class="lbl">Remaining</dt><dd id="sleft">${q2(m.left)}</dd></div></dl>
  <p class="small mute">In full sheets. Used is worked out from the size of every painting, so it always matches your list.${neg?' <b>Below zero: add the sheets you bought.</b>':''}</p>
- ${L.length?`<p id="spaid">Paper cost: ${m.paid?`<b>${rs(m.paid)}</b> paid, ${rs(m.avg)} per sheet`:'not added yet'}${m.noCost?`<br><span class="small mute">${m.noCost===1?'1 stock entry has':m.noCost+' stock entries have'} no cost. Tap it to add the amount.</span>`:''}</p>`:''}
  ${m.none.length?`<p class="small">${plural(m.none.length)} without a size, not counted. <button class="link small" id="s-asg" data-a="asgAll">Set size</button></p>`:''}
  <div class="btns"><button class="btn pri" id="s-stk" data-a="stk">${IC.plus}Add stock</button></div>
- ${L.length?`<div><span class="lbl">Stock history</span>${rows(L,histAll)}${L.length>5&&!histAll?`<button class="link small" id="h-all" data-a="histAll">Show all ${L.length} entries</button>`:''}</div>`:''}</section>
- <section class="card">${hd(IC.arr,'Paper given','a')}<p>${m.given?`<b id="sgiven2">${q2(m.given)} sheets</b> given${m.avg?`, cost <b id="sgcost">${rs(m.given*m.avg)}</b>`:''}`:'Full sheets you give away. They are taken out of your stock.'}</p>${m.given&&!m.avg?'<p class="small mute">Write what you paid in a stock entry to see the cost.</p>':m.given?`<p class="small mute">Cost uses your average of ${rs(m.avg)} per sheet.</p>`:''}
- <div class="btns"><button class="btn" id="s-give" data-a="give">Give paper</button></div>${G.length?`<div><span class="lbl">Given history</span>${rows(G,giveAll,1)}${G.length>5&&!giveAll?`<button class="link small" id="g-all" data-a="giveAll">Show all ${G.length} entries</button>`:''}</div>`:''}</section></div><div>
- <section class="card">${hd(IC.rupee,'Painting price','s3')}<label class="f">Price per full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-pp="rate" value="${P.rate||''}" placeholder="e.g. 1200" autocomplete="off"></label>
- <p class="small mute">This is what finished work is worth, not what you pay for paper. Only finished paintings count. Changing the price updates everything not sold yet. Sold amounts never change.</p><p>${m.finN-m.soldN===1?'1 finished painting':m.finN-m.soldN+' finished paintings'}${m.soldN?' not sold yet':''} = ${q2(m.fin)} full sheets${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p>${m.soldN?`<p class="small mute">Sold so far: <b>${rs(m.sold)}</b>, ${plural(m.soldN)}</p>`:''}</section>
+ ${L.length?`<div>${rows(L,histAll)}${L.length>5&&!histAll?`<button class="link small" id="h-all" data-a="histAll">Show all ${L.length} entries</button>`:''}</div>`:''}</section></div><div>
+ <section class="card">${hd(IC.arr,'Paper given','a')}<p>${m.given?`<b id="sgiven2">${q2(m.given)} sheets</b> given${m.avg?`, cost <b id="sgcost">${rs(m.given*m.avg)}</b>`:''}`:'Full sheets you give away. They come out of your stock.'}</p>${m.given&&!m.avg?'<p class="small mute">Add your paper cost to see what this paper cost you.</p>':m.given?`<p class="small mute">Cost uses your average of ${rs(m.avg)} per sheet.</p>`:''}
+ <div class="btns"><button class="btn" id="s-give" data-a="give">${IC.arr}Give paper</button></div>${G.length?`<div><span class="lbl">Given history</span>${rows(G,giveAll,1)}${G.length>5&&!giveAll?`<button class="link small" id="g-all" data-a="giveAll">Show all ${G.length} entries</button>`:''}</div>`:''}</section>
  <section class="card">${hd(IC.set,'Full sheet size','s0')}<div class="fr two"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shl" data-pp="l" value="${P.l}" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shw" data-pp="w" value="${P.w}" autocomplete="off"></label></div><p class="small mute">For sizes in inches, the app works out how many whole pieces this sheet gives. Piece sizes (2, 8, 32) stay the same.</p></section></div></div>
  <h2 class="sech">Targets, backup and data</h2><div class="cols eq"><div>
  <section class="card">${hd(IC.target,'Finished targets','s3')}<p class="mute">Optional. Leave a box empty and it stays off the dashboard.</p><div class="fr">${['Daily','Weekly','Monthly'].map((n,i)=>`<label class="f">${n}<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="5" id="t${i}" data-t1="${i}" value="${t[i]||''}" placeholder="None" autocomplete="off"></label>`).join('')}</div></section>
@@ -893,7 +910,7 @@ function settings(){
  <details><summary>Import by pasting backup text</summary><label class="sr" for="pt">Backup text</label><textarea id="pt" placeholder="Paste the full backup text"></textarea><div class="btns" style="margin-top:10px"><button class="btn" id="pi" data-a="paste">Import this text</button></div></details>`}</section></div><div>
  <section class="card">${hd(IC.file,'Report file','s0')}<p class="mute">Ready for Excel or Google Sheets. The report has daily counts, totals, finished sizes and value. The painting list has each painting's size, paper, value and sale.</p><div class="btns"><button class="btn" id="cs" data-a="csv"${live().length?'':' disabled'}>Export report (CSV)</button><button class="btn" id="csp" data-a="csvList"${live().length?'':' disabled'}>Export painting list (CSV)</button></div></section>
  <section class="card">${hd(IC.rep,'Demo data','a')}<p class="mute">See how the reports look with ten weeks of sample work. It is kept apart from your own data.</p><div class="btns">${demo?'<button class="btn" id="cd3" data-a="demoOff">Clear demo data</button>':'<button class="btn" id="do" data-a="demoOn">Load demo data</button>'}</div></section>
- ${demo?'':`<section class="card danger">${hd(IC.bin,'Reset all data','')}<p>Removes every painting, date, target, stock entry and price. You will be offered a backup first.</p><div class="btns"><button class="btn redl" id="rs" data-a="reset">Reset all data</button></div></section>`}</div></div>`;
+ ${demo?'':`<section class="card danger">${hd(IC.bin,'Reset all data','')}<p>Removes every painting, date, target, stock entry and painting rate. You will be offered a backup first.</p><div class="btns"><button class="btn redl" id="rs" data-a="reset">Reset all data</button></div></section>`}</div></div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -922,7 +939,7 @@ function plan(qty,D){
 const szInit=t=>{const z=readSize(t);return{osz:z||t?t:'',tch:false,sm:z?.l?'i':'p',pc:z?.p&&!z.l?String(z.p):'',ip:z?.p&&z.l?String(z.p):'',il:z?.l?String(+z.l.toFixed(2)):'',iw:z?.l?String(+z.w.toFixed(2)):''}};
 const szTyped=s=>s.sm==='p'?(+s.pc>=1?+s.pc===1?'Full sheet':+s.pc+'-piece size':''):+s.il>0&&+s.iw>0?`${+s.il} × ${+s.iw} in${+s.ip&&+s.ip!==cut(+s.il,+s.iw).n?`, ${+s.ip} per sheet`:''}`:'';
 const szOf=s=>s.tch?szTyped(s):s.osz||'';
-const szCut=s=>{if(!(+s.il>0&&+s.iw>0))return'';const c=cut(+s.il,+s.iw);return `<label class="f">1 full sheet se kitne piece<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="4" id="szn" data-z="ip" value="${esc(s.ip||c.n||'')}" autocomplete="off"></label><p class="small mute">${c.n?`Straight cut: ${c.a} × ${c.b} = ${c.n} piece. Alag kaatte ho to number badal do.`:'Yeh size full sheet se bada hai.'}</p>`};
+const szCut=s=>{if(!(+s.il>0&&+s.iw>0))return'';const c=cut(+s.il,+s.iw);return `<label class="f">Pieces from 1 full sheet<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="4" id="szn" data-z="ip" value="${esc(s.ip||c.n||'')}" autocomplete="off"></label><p class="small mute">${c.n?`Straight cut: ${c.a} × ${c.b} = ${c.n} pieces. If you cut differently, change the number.`:'This size is bigger than a full sheet.'}</p>`};
 const szEd=s=>`<div class="szed" role="group" aria-labelledby="szh"><div class="head"><span class="lbl" id="szh">Size</span>${s.osz&&!readSize(s.osz)&&!s.tch?`<span class="small mute">Now: ${esc(s.osz)}</span>`:''}</div>
  <div class="seg two"><button type="button" id="szmp" data-a="szm" data-m="p" aria-pressed="${s.sm==='p'}">Pieces per sheet</button><button type="button" id="szmi" data-a="szm" data-m="i" aria-pressed="${s.sm==='i'}">Inches</button></div>
  ${s.sm==='p'?`<div class="pcs" id="szp">${[1,2,4,8,16,32].map(v=>`<button type="button" class="chip" id="sz${v}" data-a="szp" data-v="${v}" aria-pressed="${+s.pc===v}">${v===1?'Full':v}</button>`).join('')}</div><label class="f">Or any number of pieces<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="4" id="szc" data-z="pc" value="${esc(s.pc)}" placeholder="e.g. 12" autocomplete="off"></label>`
@@ -930,8 +947,8 @@ const szEd=s=>`<div class="szed" role="group" aria-labelledby="szh"><div class="
 /* q paintings of this size, taking the place of 'was' sheets already counted */
 function calc(s,q,was,one){
  const f=frac(szOf(s)),m=money(),need=q*f-was,left=m.left-need;
- if(!f)return `<p class="calc none" id="calc" aria-live="polite">${one||'Size'} abhi set nahi hai. Bina size ke paper aur price count nahi hoga.</p>`;
- return `<p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite">${[`${one?'Yeh':'Har'} painting = <b>${part(f)} paper</b>`,one?'':`${plural(q)} = <b>${q2(q*f)} full paper</b>`,was?'':`Stock se <b>${q2(need)} sheet</b> minus hoga`,`Stock bachega: <b>${q2(left)} sheet</b>`].filter(Boolean).map(x=>`<span>${x}</span>`).join(' <i aria-hidden="true">•</i> ')}${f>1+EPS?' <span>Yeh size full sheet se bada hai.</span>':''}</p>`;
+ if(!f)return `<p class="calc none" id="calc" aria-live="polite">${one||'Size'} is not set yet. Without a size, paper and value are not counted.</p>`;
+ return `<p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite">${[`${one?'This':'Each'} painting = <b>${part(f)} sheet</b>`,one?'':`${plural(q)} = <b>${shs(q*f,'full sheet')}</b>`,was?'':`Stock will reduce by <b>${shs(need)}</b>`,`Remaining stock: <b>${shs(left)}</b>`].filter(Boolean).map(x=>`<span>${x}</span>`).join(' <i aria-hidden="true">•</i> ')}${f>1+EPS?' <span>This size is bigger than a full sheet.</span>':''}</p>`;
 }
 /* what a sale would hold. Only finished paintings that are not sold yet can be sold, and only with a size */
 function saleOf(s){
@@ -961,32 +978,45 @@ function drawSheet(){
   h=shead(ID(p.n))+`<div>${STAGE.map((g,i)=>`<div class="stg s${i}"><span class="m${i<c?' y':''}">${i<c?IC.ck:''}</span><span><b>${g}</b>${i===c-1&&!sold(p)?`<br><button class="link small" style="min-height:32px;padding:0" id="und" data-a="undo1">Undo ${g}</button>`:''}</span>${i<c?`<span><label class="sr" for="sg${i}">${g} date</label><input type="date" id="sg${i}" data-sg="${i}" value="${p.d[i]}" min="${i?p.d[i-1]:'2000-01-01'}" max="${p.d[i+1]||i===3&&p.sd||T}"></span>`:i===c?`<button class="go s${i}" id="o-go" data-a="mark1">${IC.ck}Done</button>`:'<span></span>'}</div>`).join('')}</div>
   ${c<4?'':sold(p)?`<div class="soldbox" id="soldbox"><p><span class="pill sold">Sold</span> <b>${rs(p.sa)}</b> on ${fmt(p.sd,1)}${p.sb?`<br><span class="small mute">${esc(p.sb)}</span>`:''}</p><div class="btns"><button class="btn" type="button" id="sale" data-a="saleEdit">Edit sale</button><button class="btn" type="button" id="unsold" data-a="unsell1">Undo Sold</button></div></div>`:`<button class="btn pri" type="button" id="osell" data-a="sell1" data-n1="${p.n}">${IC.rupee}Mark Sold</button>`}
   <p class="err" role="alert" id="oerr">${esc(s.err||'')}</p>
-  <form id="ef" class="or" style="display:grid;gap:14px"><label class="f">Name or theme<input type="text" enterkeyhint="done" id="en" maxlength="80" value="${esc(s.name)}" data-f1="name" autocomplete="off"></label>${szEd(s)}${calc(s,1,frac(p.size),'Is painting ka size')}<div><label class="f">Start date<input type="date" id="ed" value="${s.start}" data-f1="start" min="2000-01-01" max="${p.d[0]||T}"></label></div>
+  <form id="ef" class="or" style="display:grid;gap:14px"><label class="f">Name or theme<input type="text" enterkeyhint="done" id="en" maxlength="80" value="${esc(s.name)}" data-f1="name" autocomplete="off"></label>${szEd(s)}${calc(s,1,frac(p.size),'The size of this painting')}<div><label class="f">Start date<input type="date" id="ed" value="${s.start}" data-f1="start" min="2000-01-01" max="${p.d[0]||T}"></label></div>
   <div class="btns foot"><button class="btn redl" type="button" id="odel" data-a="del1">Delete</button><button class="btn pri" style="flex:1" id="osv">Save details</button></div></form>`;
  }
  if(s.t==='asg'){
   const L=s.ns.map(n=>S().items[n]).filter(p=>p&&!p.x),was=L.reduce((a,p)=>a+frac(p.size),0),odd=[...new Set(L.filter(p=>p.size&&!frac(p.size)).map(p=>p.size))],t=szTyped(s),f=frac(t),left=money().left-L.length*f+was;
-  h=shead('Set size')+`<p><b>${plural(L.length)}</b> ka size ek saath set hoga. Stage aur dates nahi badlenge.${odd.length?` Abhi likha hai: ${esc(odd.slice(0,3).join(', '))}${odd.length>3?' …':''}.`:''}</p>${szEd({...s,osz:''})}
-  <p class="calc${f?left<-EPS?' low':'':' none'}" id="calc" aria-live="polite">${f?`<span>Har painting = <b>${part(f)} paper</b></span> <i aria-hidden="true">•</i> <span>${plural(L.length)} = <b>${q2(L.length*f)} full paper</b></span> <i aria-hidden="true">•</i> <span>Stock bachega: <b>${q2(left)} sheet</b></span>`:'Upar size chuno.'}</p>
+  h=shead('Set size')+`<p>Set one size for <b>${plural(L.length)}</b>. Stages and dates will not change.${odd.length?` Written now: ${esc(odd.slice(0,3).join(', '))}${odd.length>3?' …':''}.`:''}</p>${szEd({...s,osz:''})}
+  <p class="calc${f?left<-EPS?' low':'':' none'}" id="calc" aria-live="polite">${f?`<span>Each painting = <b>${part(f)} sheet</b></span> <i aria-hidden="true">•</i> <span>${plural(L.length)} = <b>${shs(L.length*f,'full sheet')}</b></span> <i aria-hidden="true">•</i> <span>Remaining stock: <b>${shs(left)}</b></span>`:'Choose a size above.'}</p>
   ${s.all?`<button class="link" style="justify-self:start" id="asgp" data-a="asgPick">Choose paintings one by one</button>`:''}
   <div class="foot"><button class="btn pri" style="width:100%" id="asgo" data-a="asgGo"${t?'':' disabled'}>${t?`Set ${t} for ${L.length}`:'Set size'}</button></div>`;
  }
+ if(s.t==='rate'){
+  const m=money(),v=+s.rv||0,un=m.finN-m.soldN;
+  h=shead('Painting rate')+`<label class="f">Painting rate per full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-z="rv" data-first value="${esc(s.rv)}" placeholder="e.g. 1200" autocomplete="off"></label>
+  <p class="calc" id="calc" aria-live="polite"><span>${plural(un)} finished and not sold = <b>${shs(m.fin,'full sheet')}</b></span> <i aria-hidden="true">•</i> <span>Value: <b>${rs(m.fin*v)}</b></span></p>
+  <p class="small mute">Stock and paper cost do not change. Paintings already sold keep their amount.</p>
+  <div class="foot"><button class="btn pri" style="width:100%" id="ratego" data-a="rateGo">Save rate</button></div>`;
+ }
+ if(s.t==='cost'){
+  const L=stock(),sum=L.reduce((a,e)=>a+(+(s.cs[e.id]??e.c)||0),0);
+  h=shead('Paper cost')+`<p class="mute">Write the total you paid for each stock entry. The number of sheets does not change.</p>${L.map(e=>`<label class="f">${shs(e.q)}, ${fmt(e.date,1)}${e.note?', '+esc(e.note):''}<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="ck-${e.id}" data-ck="${e.id}" value="${esc(s.cs[e.id]??(e.c||''))}" placeholder="Total paid in ₹" autocomplete="off"></label>`).join('')}
+  <p class="calc" id="calc" aria-live="polite">Total paper cost: <b>${rs(sum)}</b></p>
+  <div class="foot"><button class="btn pri" style="width:100%" id="costgo" data-a="costGo">Save paper cost</button></div>`;
+ }
  if(s.t==='sell'){
   const i=saleOf(s),D=s.date||today(),late=i.L.filter(p=>p.d[3]>D),ok=i.L.length&&!late.length&&(s.ed||PP().set.rate>0);
-  h=shead(s.ed?'Edit sale':'Mark Sold')+(i.L.length?`<p class="calc" id="calc" aria-live="polite"><span><b>${plural(i.L.length)}</b></span> <i aria-hidden="true">•</i> <span><b>${q2(i.f)} full paper</b></span> <i aria-hidden="true">•</i> <span><b>${rs(i.a)}</b></span>${s.ed?'':' <span>— Sold mark karein?</span>'}</p>`:'')+
-  (i.no.length?`<p class="calc low">${plural(i.no.length)} ka size set nahi hai, isliye amount nahi nikal sakta. ${i.L.length?'Yeh abhi sold nahi honge. ':''}<button class="link small" id="sellsz" data-a="sellSize">Set size</button></p>`:'')+
-  (s.ed||PP().set.rate?'':`<p class="calc low">Price per full sheet set nahi hai. Pehle price set karo. <button class="link small" id="sellrt" data-a="toRate">Set price</button></p>`)+
+  h=shead(s.ed?'Edit sale':'Mark Sold')+(i.L.length?`<p class="calc" id="calc" aria-live="polite"><span><b>${plural(i.L.length)}</b></span> <i aria-hidden="true">•</i> <span><b>${shs(i.f,'full sheet')}</b></span> <i aria-hidden="true">•</i> <span><b>${rs(i.a)}</b></span>${s.ed?'':' <span>— mark as sold?</span>'}</p>`:'')+
+  (i.no.length?`<p class="calc low">${i.no.length===1?'1 painting has':i.no.length+' paintings have'} no size, so the amount cannot be worked out. ${i.L.length?'They will not be marked sold now. ':''}<button class="link small" id="sellsz" data-a="sellSize">Set size</button></p>`:'')+
+  (s.ed||PP().set.rate?'':`<p class="calc low">The painting rate is not set. Set it first. <button class="link small" id="sellrt" data-a="rate">Set rate</button></p>`)+
   dateRow(D,'Sold on')+(late.length?`<p class="err" role="alert">${ID(late[0].n)} was finished on ${fmt(late[0].d[3])}. Pick that day or later.</p>`:'')+
   `<label class="f">Buyer or note<input type="text" enterkeyhint="done" id="sby" data-f1="by" maxlength="80" value="${esc(s.by)}" placeholder="Optional" autocomplete="off"></label>
-  <p class="small mute">${s.ed?'The amount stays as it was on the day of sale.':'Amount aaj ke price par fix ho jayega aur dashboard total se hat jayega. Paper stock nahi badlega.'}</p>
+  <p class="small mute">${s.ed?'The amount stays as it was on the day of sale.':"The amount is locked at today's rate and leaves the dashboard total. Paper stock does not change."}</p>
   <div class="foot"><button class="btn pri" style="width:100%" id="sellgo" data-a="sellGo"${ok?'':' disabled'}>${s.ed?'Save':'Mark Sold'}</button></div>`;
  }
  if(s.t==='stk'){
   const D=s.date||today(),q=+s.sq||0,old=s.id?PP().log[s.id]?.q||0:0,g=s.g,left=money().left+(g?old-q:q-old),paid=+s.sc||0;
-  h=shead(g?s.id?'Edit paper given':'Give paper':s.id?'Edit stock':'Add stock')+`<label class="f">How many full sheets?<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="8" id="sq" data-z="sq" value="${esc(s.sq)}" placeholder="e.g. 10" autocomplete="off"></label>
-  <div class="chips">${[1,5,10,20,50].map(v=>`<button class="chip" id="sq${v}" data-a="setsq" data-v="${v}" aria-pressed="${q===v}">${v}</button>`).join('')}</div>${g?'':`<label class="f">Total amount paid (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="sc" data-z="sc" value="${esc(s.sc)}" placeholder="Optional, for all these sheets" autocomplete="off"></label>`}${dateRow(D,'Date')}
+  h=shead(g?s.id?'Edit paper given':'Give paper':s.id?'Edit stock entry':'Add stock')+`<label class="f">How many full sheets?<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="8" id="sq" data-z="sq" value="${esc(s.sq)}" placeholder="e.g. 10" autocomplete="off"></label>
+  <div class="chips">${[1,5,10,20,50].map(v=>`<button class="chip" id="sq${v}" data-a="setsq" data-v="${v}" aria-pressed="${q===v}">${v}</button>`).join('')}</div>${g?'':`<label class="f">Paper cost: total you paid (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="sc" data-z="sc" value="${esc(s.sc)}" placeholder="Optional, for all these sheets" autocomplete="off"></label>`}${dateRow(D,'Date')}
   <label class="f">Note<input type="text" enterkeyhint="done" id="sn" data-f1="note" maxlength="80" value="${esc(s.note)}" placeholder="Optional" autocomplete="off"></label>
-  <p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite"><span>${g?'Stock bachega':'Stock ho jayega'}: <b>${q2(left)} sheet</b></span>${!g&&paid&&q?` <i aria-hidden="true">•</i> <span>1 sheet = <b>${rs(paid/q)}</b></span>`:''}${g&&q&&money().avg?` <i aria-hidden="true">•</i> <span>Cost: <b>${rs(q*money().avg)}</b></span>`:''}</p>
+  <p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite"><span>${g?'Remaining stock':'Stock will become'}: <b>${shs(left)}</b></span>${!g&&paid&&q?` <i aria-hidden="true">•</i> <span>1 sheet = <b>${rs(paid/q)}</b></span>`:''}${g&&q&&money().avg?` <i aria-hidden="true">•</i> <span>Cost: <b>${rs(q*money().avg)}</b></span>`:''}</p>
   <div class="foot btns">${s.id?`<button class="btn redl" id="sdel" data-a="stkDel" data-id="${s.id}">Delete</button>`:''}<button class="btn pri" style="flex:1" id="sgo" data-a="stkGo"${q>0?'':' disabled'}>${s.id?'Save':q>0?`${g?'Give':'Add'} ${+q} sheet${q===1?'':'s'}`:g?'Give paper':'Add stock'}</button></div>`;
  }
  if(s.t==='date')h=shead('Mark work done on')+dateRow(markD||today(),'Used for every stage you mark in this list')+`<button class="btn pri" id="ddone" data-a="close">Done</button>`;
@@ -1068,7 +1098,7 @@ async function save(filename,data,what){
 function tryImport(txt){
  let r;try{r=parse(txt)}catch(e){toast(typeof e==='string'?e:'The backup could not be read');return}
  const n=live().length;
- ask({h:'Import this backup?',b:`It holds ${plural(r.count)}. ${n?`It replaces the ${plural(n)} you have now.`:'Your tracker is empty, so nothing is lost.'} ${r.pap?`Paper stock and price are replaced too (${r.pap.list.length} stock ${r.pap.list.length===1?'entry':'entries'}).`:'It is an older backup without paper stock, so your stock and price stay as they are.'}`,y:'Import',fn(){const u=replaceAll(r.items,r.set),v=r.pap?replacePaper(r.pap.set,r.pap.list):()=>{};toast(plural(r.count)+' restored',()=>{u();v();draw()})}});
+ ask({h:'Import this backup?',b:`It holds ${plural(r.count)}. ${n?`It replaces the ${plural(n)} you have now.`:'Your tracker is empty, so nothing is lost.'} ${r.pap?`Paper stock and painting rate are replaced too (${r.pap.list.length} stock ${r.pap.list.length===1?'entry':'entries'}).`:'It is an older backup without paper stock, so your stock and rate stay as they are.'}`,y:'Import',fn(){const u=replaceAll(r.items,r.set),v=r.pap?replacePaper(r.pap.set,r.pap.list):()=>{};toast(plural(r.count)+' restored',()=>{u();v();draw()})}});
 }
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)tryImport(await f.text())});
 function csv(){
@@ -1122,17 +1152,23 @@ const A={
  stk(){openSheet({t:'stk',sq:'',sc:'',note:'',date:''})},give(){openSheet({t:'stk',g:1,sq:'',note:'',date:''})},giveAll(){giveAll=true;draw()},stkEdit(e){const x=PP().log[e.dataset.id];openSheet({t:'stk',id:x.id,g:x.g,sc:x.c?String(x.c):'',sq:String(x.q),note:x.note,date:x.date===today()?'':x.date})},
  setsq(e){sheet.sq=e.dataset.v;drawSheet()},
  stkGo(){const s=sheet,v=Math.round(+s.sq*1e4)/1e4;if(!(v>0))return;const m=money(),was=s.id?PP().log[s.id]?.q||0:0,left=m.left+was-v;
-  if(s.g&&v>was&&left<-EPS)return ask({h:'Stock kam hai',b:`Stock kam hai — <b>${q2(v)} sheet</b> dena hai, stock mein <b>${q2(m.left+was)}</b> hai.<br>Phir bhi doge to stock ${q2(left)} dikhega, jab tak naya stock add na ho.`,y:'Give anyway',back:s,fn:()=>A.stkNow(s,v)});
+  if(s.g&&v>was&&left<-EPS)return ask({h:'Stock is low',b:`Stock is low — you are giving <b>${shs(v)}</b>, you have <b>${q2(m.left+was)}</b>.<br>If you continue, stock will show ${q2(left)} until you add more.`,y:'Give anyway',back:s,fn:()=>A.stkNow(s,v)});
   A.stkNow(s,v)},
  stkNow(s,v){const u=putStock({id:s.id||newEpoch(),q:v,date:s.date||today(),note:s.note.trim(),g:s.g,c:Math.round((+s.sc||0)*100)/100});closeSheet();draw();toast(s.id?s.g?'Paper given saved':'Stock entry saved':`${v} sheet${v===1?'':'s'} ${s.g?'given, taken out of stock':'added to stock'}`,()=>{u();draw()})},
  stkDel(e){const u=putStock({...PP().log[e.dataset.id],x:1});closeSheet();draw();toast('Entry deleted',()=>{u();draw()})},
- histAll(){histAll=true;draw()},toRate(){goto('backup');const i=$('rate');i.scrollIntoView({block:'center'});i.focus()},
+ histAll(){histAll=true;draw()},toPaper(){goto('backup')},
+ rate(){openSheet({t:'rate',rv:PP().set.rate?String(PP().set.rate):'',back:sheet?.t==='sell'?sheet:null})},
+ rateGo(){const s=sheet,v=Math.round((+s.rv||0)*100)/100,same=v===PP().set.rate,u=same?null:putPrice({rate:v});if(s.back)openSheet(s.back);else closeSheet();draw();if(!same)toast(v?`Painting rate is now ${rs(v)} per full sheet`:'Painting rate removed',()=>{u();draw();if(sheet)drawSheet()})},
+ qty(){const L=stock();if(L.length===1)A.stkEdit({dataset:{id:L[0].id}});else if(!L.length)A.stk();else{const h=$('h-'+L[0].id);h.closest('.card').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'});h.focus({preventScroll:true})}},
+ cost(){openSheet({t:'cost',cs:{}})},
+ costGo(){const us=[];for(const e of stock()){const c=Math.round((+(sheet.cs[e.id]??e.c)||0)*100)/100;if(c!==e.c)us.push(putStock({...e,c}))}closeSheet();draw();if(us.length)toast('Paper cost saved',()=>{us.forEach(u=>u());draw()})},
+ sellAll(){goto('paintings');filter='4';q='';sel=new Set(live().filter(p=>cnt(p)===4&&!sold(p)).map(p=>p.n));render()},
  upd(){openSheet({t:'upd',q:[0,0,0,0],date:''})},
  inc(e){const k=e.dataset.k,b=+e.dataset.by;if(k==='q')sheet.q=Math.max(0,Math.min(500,sheet.q+b));else sheet.q[k]=Math.max(0,sheet.q[k]+b);drawSheet()},
  setq(e){sheet.q=+e.dataset.v;drawSheet()},allq(e){sheet.q[e.dataset.k]=+e.dataset.v;drawSheet()},
  sd:e=>setSheetDate(e.dataset.d),
  addGo(){const s=sheet;if(!s.q)return;const need=s.q*frac(szOf(s)),m=money();
-  if(need&&m.left-need<-EPS)return ask({h:'Stock kam hai',b:`Stock kam hai — is batch ke liye <b>${q2(need)} sheet</b> chahiye, stock mein <b>${q2(m.left)}</b> hai.<br>Phir bhi add karoge to stock ${q2(m.left-need)} dikhega, jab tak naya stock add na ho.`,y:'Add anyway',back:s,fn:()=>A.addNow(s)});
+  if(need&&m.left-need<-EPS)return ask({h:'Stock is low',b:`Stock is low — this batch needs <b>${shs(need)}</b>, you have <b>${q2(m.left)}</b>.<br>If you continue, stock will show ${q2(m.left-need)} until you add more.`,y:'Add anyway',back:s,fn:()=>A.addNow(s)});
   A.addNow(s)},
  addNow(s){const n=nextNo(),D=s.date||today(),z=szOf(s);const u=put(Array.from({length:s.q},(_,i)=>({n:n+i,name:s.name.trim(),size:z,start:D,d:['','','','']})));closeSheet();draw();toast(plural(s.q)+' added',()=>{u();draw()})},
  updGo(){const D=sheet.date||today(),p=plan(sheet.q,D);if(!p.ch.length)return;const u=put(p.ch);closeSheet();draw();toast(p.out.map((o,i)=>o.k?`${STAGE[i]} ${o.k}`:'').filter(Boolean).join(', ')+' saved for '+(D===today()?'today':fmt(D)),()=>{u();draw()})},
@@ -1166,7 +1202,7 @@ const A={
  demoOn(){demo=makeDemo();dpaper=demoPaper(demo);lsSet(PDKEY,dpaper);demoHide=false;ver++;lsSet(DKEY,demo);goto('dashboard');toast('Demo data loaded')},
  demoHide(){demoHide=true;$('demo').innerHTML='';status();$('ttl').tabIndex=-1;$('ttl').focus({preventScroll:true})},
  demoOff(){demo=null;dpaper=null;ver++;lsSet(DKEY,null);lsSet(PDKEY,null);goto(V);toast('Demo data cleared. This is your own data.')},
- reset(){const n=live().length;ask({h:'Reset all data?',b:`This removes ${plural(n)} with all dates and targets, and your paper stock and price. Export a backup first so you can bring it back.`,alt:'Export backup first',y:'Reset everything',red:1,fn(){const had=paper.set.u||Object.keys(paper.log).length,u=replaceAll({},{t:[0,0,0],bk:''}),v=had?replacePaper(blankPaper().set,[]):()=>{};toast('Everything was reset',()=>{u();v();draw()})}})},
+ reset(){const n=live().length;ask({h:'Reset all data?',b:`This removes ${plural(n)} with all dates and targets, and your paper stock and painting rate. Export a backup first so you can bring it back.`,alt:'Export backup first',y:'Reset everything',red:1,fn(){const had=paper.set.u||Object.keys(paper.log).length,u=replaceAll({},{t:[0,0,0],bk:''}),v=had?replacePaper(blankPaper().set,[]):()=>{};toast('Everything was reset',()=>{u();v();draw()})}})},
  tundo(){const f=tfn;clearTimeout(tt);$('toast').innerHTML='';tfn=null;f&&f()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b)});
@@ -1174,7 +1210,8 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(t.id==='q'){q=t.value;shown=60;plist()}
  else if(t.id==='gq'){q=t.value;t.value='';filter='all';goto('paintings');const e=$('q');if(e){e.focus();e.setSelectionRange(q.length,q.length)}}
  else if(d.q!==undefined){const v=Math.min(9999,parseInt(t.value.replace(/\D/g,''))||0);if(d.q==='q')sheet.q=Math.min(500,v);else sheet.q[d.q]=v;drawSheet()}
- else if(d.z&&sheet){if(d.z==='il'||d.z==='iw')sheet.ip='';sheet[d.z]=d.z==='pc'||d.z==='ip'?t.value.replace(/\D/g,''):t.value.replace(',','.').replace(/[^\d.]/g,'');if(d.z!=='sq'&&d.z!=='sc')sheet.tch=true;drawSheet()}
+ else if(d.z&&sheet){if(d.z==='il'||d.z==='iw')sheet.ip='';sheet[d.z]=d.z==='pc'||d.z==='ip'?t.value.replace(/\D/g,''):t.value.replace(',','.').replace(/[^\d.]/g,'');if(!['sq','sc','rv'].includes(d.z))sheet.tch=true;drawSheet()}
+ else if(d.ck&&sheet){sheet.cs[d.ck]=t.value.replace(/,/g,'').replace(/[^\d.]/g,'');drawSheet()}
  else if(d.pp)t.value=t.value.replace(/,/g,'').replace(/[^\d.]/g,'');
  else if(d.f1&&sheet)sheet[d.f1]=t.value;
  else if(d.t1!==undefined)t.value=t.value.replace(/\D/g,'');
@@ -1183,7 +1220,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(t.id==='sdate'){if(okDate(t.value)&&t.value<=today())setSheetDate(t.value);else if(t.value)drawSheet()}
  else if(t.id==='rd'){if(okDate(t.value)&&t.value<=today())repD=t.value===today()?'':t.value;draw()}
  else if(d.t1!==undefined){const v=[...S().set.t];v[d.t1]=+t.value||0;saveSet({t:v});toast(v[d.t1]?'Target saved':'Target turned off')}
- else if(d.pp){const v=Math.round((+t.value||0)*100)/100,ok=d.pp==='rate'?v>=0:v>0;if(!ok||v===PP().set[d.pp]){t.value=PP().set[d.pp]||'';if(!ok)toast('Sheet size must be more than zero');return}const u=putPrice({[d.pp]:v});draw();toast(d.pp==='rate'?v?`Price set to ${rs(v)} per full sheet`:'Price removed':`Full sheet is now ${PP().set.l} × ${PP().set.w} in`,()=>{u();draw()})}
+ else if(d.pp){const v=Math.round((+t.value||0)*100)/100,ok=v>0;if(!ok||v===PP().set[d.pp]){t.value=PP().set[d.pp]||'';if(!ok)toast('Sheet size must be more than zero');return}const u=putPrice({[d.pp]:v});draw();toast(`Full sheet is now ${PP().set.l} × ${PP().set.w} in`,()=>{u();draw()})}
  else if(d.sg!==undefined){const i=+d.sg,p=structuredClone(S().items[sheet.n]),v=t.value,lo=i?p.d[i-1]:'2000-01-01',hi=p.d[i+1]||i===3&&p.sd||today();
   if(!okDate(v)||v<lo||v>hi){sheet.err=`${STAGE[i]} date must be ${i?'between '+fmt(lo)+' and '+fmt(hi):'on or before '+fmt(hi)}.`;drawSheet();return}
   p.d[i]=v;if(!i&&p.start>v){p.start=v;sheet.start=v}sheet.err='';const u=put([p]);drawSheet();draw();toast(`${STAGE[i]} date changed to ${fmt(v)}`,()=>{u();draw()})}
@@ -1193,7 +1230,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const p=structuredClon
  Object.assign(p,{name:sheet.name.trim(),size:szOf(sheet),start:st});const u=put([p]);closeSheet();draw();toast(ID(p.n)+' saved',()=>{u();draw()})});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&(e.target.type==='search'||e.target.dataset?.t1!==undefined||e.target.dataset?.pp))e.target.blur(); // puts the phone keyboard away
- if(e.key==='Enter'&&e.target.closest?.('#sheet')&&e.target.matches('input[type=text]')&&sheet?.t!=='one'){e.preventDefault();({add:A.addGo,upd:A.updGo,asg:A.asgGo,stk:A.stkGo,sell:A.sellGo}[sheet?.t]||(()=>{}))()}
+ if(e.key==='Enter'&&e.target.closest?.('#sheet')&&e.target.matches('input[type=text]')&&sheet?.t!=='one'){e.preventDefault();({add:A.addGo,upd:A.updGo,asg:A.asgGo,stk:A.stkGo,sell:A.sellGo,rate:A.rateGo,cost:A.costGo}[sheet?.t]||(()=>{}))()}
  if(e.target.getAttribute?.('role')==='tab'&&/Arrow(Left|Right)/.test(e.key)){const k=['d','w','m'],i=(k.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3;tab=k[i];draw();$('tab-'+tab).focus()}
 });
 /* other tabs, and the day changing while the page stays open */
@@ -1213,7 +1250,7 @@ function start(s){
  if(s.sheet)openSheet(s.sheet);
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({V,filter,q,tab,repD,markD,sel:[...sel],sheet:sheet&&['add','upd','stk','asg','sell'].includes(sheet.t)?{...sheet}:null}));
+hot?.snapshot?.(()=>({V,filter,q,tab,repD,markD,sel:[...sel],sheet:sheet&&['add','upd','stk','asg','sell','rate','cost'].includes(sheet.t)?{...sheet}:null}));
 hot?.ready?hot.ready(start):start(hot?.data);
 /* opens without internet once visited; only on the website, not inside Claude */
 if(!window.claude&&top===self&&location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
