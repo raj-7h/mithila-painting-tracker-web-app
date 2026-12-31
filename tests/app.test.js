@@ -17,7 +17,7 @@ const mkctx=async(o={},db)=>{const c=await b.newContext({viewport:{width:375,hei
  await c.addInitScript(mock)}
  const p=await c.newPage();if(db)db.pages.push(p);p.on('pageerror',e=>{fail++;console.log('PAGEERROR',e.message)});p.on('console',m=>m.type()==='error'&&!/ERR_|Failed to load/.test(m.text())&&console.log('CONSOLE',m.text()));return p};
 const dash=async p=>{await p.waitForTimeout(550);return p.evaluate(()=>{const g=k=>+document.querySelector(`[data-n=${k}]`)?.textContent;return{n:g('n'),f:g('f'),p:g('p'),c:g('w1'),b:g('w2'),fi:g('w3'),t:[0,1,2,3].map(i=>g('t'+i)),bn:document.querySelector('.pend .tag')?.closest('.lab').textContent}})};
-const day=async(p)=>p.evaluate(()=>[...document.querySelectorAll('#daytab tbody tr')].map(r=>[...r.querySelectorAll('td b')].map(b=>+b.textContent)));
+const day=async(p)=>p.evaluate(()=>[...document.querySelectorAll('#daytab .st')].map(r=>[...r.querySelectorAll('b')].map(b=>+b.textContent)));
 const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 const over=async(p,n)=>eq('no sideways scroll '+n,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 const db={d:{},pages:[]};let p=await mkctx({},db);await p.goto(URL_);await p.waitForTimeout(400);
@@ -54,7 +54,7 @@ await p.fill('#rd',iso(-40));await p.dispatchEvent('#rd','change');eq('backdated
 await p.fill('#rd',iso(-1));await p.dispatchEvent('#rd','change');eq('yesterday carries total',await day(p),[[0,5],[0,5],[0,5],[0,5]]);
 await p.fill('#rd',iso(-41));await p.dispatchEvent('#rd','change');eq('before first day',await day(p),[[0,0],[0,0],[0,0],[0,0]]);
 const dt=new Date(iso(-40)+'T12:00');const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const mon=new Date(dt);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
-const row=(s)=>p.evaluate(s=>[...document.querySelectorAll('tbody tr')].filter(r=>r.cells[0].textContent.startsWith(s)).map(r=>[...r.querySelectorAll('td b')].slice(1).map(b=>+b.textContent))[0],s);
+const row=(s)=>p.evaluate(s=>[...document.querySelectorAll('tbody tr')].filter(r=>r.cells[0].textContent.startsWith(s)).map(r=>[...r.querySelectorAll('td b')].slice(1).map(b=>parseInt(b.textContent)))[0],s);
 await p.click('#tab-w');eq('backdated week',await row(mon.getDate()+' '+M[mon.getMonth()]),[5,5,5,5,0]);await p.screenshot({path:S+'/week.png',fullPage:true});await over(p,'weekly');
 await p.click('#tab-m');eq('backdated month',(await row(M[dt.getMonth()])).slice(0,4),[5,5,5,5]);eq('this month',await row(M[new Date().getMonth()]),[10,6,4,3,7]);
 // backup round trip
