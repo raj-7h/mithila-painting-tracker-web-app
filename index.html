@@ -195,7 +195,7 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 .note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;align-items:center;background:var(--amb);border-radius:16px;padding:12px 8px 14px 16px;color:var(--ambt)}
 .note .btn{grid-row:2;grid-column:1/-1;justify-self:start}.note .x{margin:0}
 .card.paper{padding:0;gap:0}.paper>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;padding:18px 16px;align-items:start}.paper>div+div{border-top:1px solid var(--line)}
-.paper .btn{grid-column:1/-1;justify-self:start}
+.paper>div>.btn,.pb{grid-column:1/-1;justify-self:start}.pb{display:flex;flex-wrap:wrap;gap:8px}.ex{margin-top:6px}
 .amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:4px 0;color:var(--ink2)}.amt b{color:var(--ink)}.low .amt b,.warnt{color:var(--ambt)}
 
 /* ---------- paintings ---------- */
@@ -287,7 +287,7 @@ td .date{border:0;background:none;padding:0;text-align:left;min-height:44px;line
 label.f{display:grid;gap:6px}
 .fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sech{margin-top:4px}.cols+.sech{margin-top:16px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}.trio>div{background:var(--soft);border-radius:12px;padding:10px 12px}.trio dd{margin:2px 0 0}.trio .low{background:var(--amb)}.trio .low *{color:var(--ambt)}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}.trio>div{background:var(--soft);border-radius:12px;padding:10px 12px}.trio dd{margin:2px 0 0}.trio .low{background:var(--amb)}.trio .low *{color:var(--ambt)}
 .trio dt{letter-spacing:var(--ls-h1)}
 .hist{list-style:none;margin:4px 0 0;padding:0}.hist li{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;border-top:1px solid var(--line)}.hist .x{margin:0;color:var(--ink2)}
 .hrow{border:0;background:none;padding:8px 0;min-height:48px;text-align:left;display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}.hrow small{display:block;color:var(--ink2);overflow-wrap:anywhere}
@@ -394,7 +394,7 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .bulk{left:272px;bottom:24px}#toast{left:272px;bottom:24px}body.picking #toast{bottom:104px}
 }
 @media(max-width:379px){#tdate,.stat{font:var(--t-cap2)}.meta{grid-column:2/-1}}
-@media(min-width:1200px){.paper>div{grid-template-columns:auto minmax(0,1fr) auto}.paper .btn{grid-column:3;align-self:center}}
+@media(min-width:1200px){.paper>div{grid-template-columns:auto minmax(0,1fr) auto}.paper>div>.btn,.pb{grid-column:3;align-self:center}.pb{display:grid}}
 @media(hover:none){button:active:not(:disabled){transform:scale(.97);opacity:.85}}
 @media(hover:hover){
  .btn:hover{background:var(--soft)}.btn.pri:hover{background:var(--pri2)}.btn.red:hover{background:#94201A}.hero .btn:hover{background:rgba(255,255,255,.18)}.hero .btn.pri:hover{background:var(--cream)}.side .btn:hover{background:#fff}
@@ -498,8 +498,8 @@ const nextNo=()=>Object.values(S().items).reduce((m,p)=>p.r?m:Math.max(m,p.n),0)
 const persist=()=>demo?lsSet(DKEY,demo):lsSet(KEY,real);
 
 /* ---------- paper and price ----------
- Kept apart from the paintings, in its own keys: {set:{l,w,rate,u}, log:{id:{id,q,date,note,x,u}}, hid, dirty}.
- log = paper bought, in full sheets (x:1 = deleted). What is used, left and earned is always worked out from the
+ Kept apart from the paintings, in its own keys: {set:{l,w,rate,u}, log:{id:{id,q,date,note,x,g,c,u}}, hid, dirty}.
+ log = paper bought, or given away when g:1, in full sheets (x:1 = deleted). c = rupees paid for that lot, 0 = not written. What is used, left and earned is always worked out from the
  paintings' sizes, never stored, so an edit, delete or undo cannot count anything twice. */
 const PKEY='mithila-paper-v1', PDKEY='mithila-paper-demo-v1', EPS=1e-6, LOW=2;
 const blankPaper=()=>({set:{l:30,w:22,rate:0,u:0},log:{},hid:false,dirty:false});
@@ -508,24 +508,25 @@ let paper=lsGet(PKEY);if(!okPaper(paper))paper=blankPaper();
 let dpaper=demo?lsGet(PDKEY):null;
 if(okPaper(dpaper)&&dpaper.set.u===1&&Object.values(dpaper.log).every(e=>e.u===1))dpaper=null; // untouched sample stock: make it again
 const PP=()=>demo?(okPaper(dpaper)?dpaper:dpaper=demoPaper(demo)):paper;
-const stock=()=>Object.values(PP().log).filter(e=>!e.x).sort((a,b)=>b.date.localeCompare(a.date)||b.u-a.u);
+const entry=(e,u)=>({id:e.id,q:+e.q,date:e.date,note:String(e.note||''),x:e.x?1:0,g:e.g?1:0,c:e.g?0:Math.max(0,+e.c||0),u});
+const stock=g=>Object.values(PP().log).filter(e=>!e.x&&!e.g===!g).sort((a,b)=>b.date.localeCompare(a.date)||b.u-a.u);
 function paperSaved(){ver++;if(demo)lsSet(PDKEY,PP());else{paper.dirty=true;lsSet(PKEY,paper)}sync()}
 const nextU=o=>Math.max(Date.now(),(o?.u||0)+1);
 /* both return a function that undoes them */
-function putStock(e){const P=PP(),old=P.log[e.id]||{...e,x:1};const w=v=>{P.log[e.id]={id:v.id,q:v.q,date:v.date,note:v.note||'',x:v.x?1:0,u:nextU(P.log[e.id])};paperSaved()};w(e);return()=>PP()===P&&w(old)}
+function putStock(e){const P=PP(),old=P.log[e.id]||{...e,x:1};const w=v=>{P.log[e.id]=entry(v,nextU(P.log[e.id]));paperSaved()};w(e);return()=>PP()===P&&w(old)}
 function putPrice(o){const P=PP(),old={...P.set};const w=v=>{P.set={l:v.l,w:v.w,rate:v.rate,u:nextU(P.set)};paperSaved()};w({...old,...o});return()=>PP()===P&&w(old)}
 /* swap in a whole set of stock and price (import, reset). Real data only. */
 function replacePaper(set,list){
  const old={...paper.set},was=Object.values(paper.log).filter(e=>!e.x).map(e=>({...e}));
  for(const e of was)paper.log[e.id]={...e,x:1,u:nextU(e)};
- for(const e of list){const id=e.id||newEpoch();paper.log[id]={id,q:e.q,date:e.date,note:e.note||'',x:0,u:nextU(paper.log[id])}}
+ for(const e of list){const id=e.id||newEpoch();paper.log[id]=entry({...e,id,x:0},nextU(paper.log[id]))}
  paper.set={l:set.l,w:set.w,rate:set.rate,u:nextU(paper.set)};paperSaved();
  return()=>replacePaper(old,was);
 }
 /* join another copy: the newer change of each entry wins */
 function mergePaper(o){
  let ch=false,ahead=false;const m=o||{log:{},set:{u:0}};
- for(const [id,e] of Object.entries(m.log||{}))if(!paper.log[id]||+e.u>paper.log[id].u){if(!(+e.q>0)||!okDate(e.date))continue;paper.log[id]={id,q:+e.q,date:e.date,note:String(e.note||''),x:e.x?1:0,u:+e.u||0};ch=true}
+ for(const [id,e] of Object.entries(m.log||{}))if(!paper.log[id]||+e.u>paper.log[id].u){if(!(+e.q>0)||!okDate(e.date))continue;paper.log[id]=entry({...e,id},+e.u||0);ch=true}
  for(const id in paper.log)if(!m.log?.[id]||paper.log[id].u>+m.log[id].u)ahead=true;
  const t=m.set||{u:0};
  if(+t.u>paper.set.u&&+t.l>0&&+t.w>0){paper.set={l:+t.l,w:+t.w,rate:Math.max(0,+t.rate||0),u:+t.u};ch=true}else if(paper.set.u>(+t.u||0))ahead=true;
@@ -556,10 +557,12 @@ const frac=t=>share(readSize(t),PP().set);
 let pmemo={};
 function money(){
  const k=ver+(demo?'d':'r');if(pmemo.k===k)return pmemo.v;
- const v={fed:0,used:0,fin:0,finN:0,finNo:0,none:[],day:{}};
- for(const e of stock())v.fed+=e.q;
+ const v={fed:0,given:0,paid:0,avg:0,noCost:0,used:0,fin:0,finN:0,finNo:0,none:[],day:{}};
+ let pq=0;for(const e of stock()){v.fed+=e.q;if(e.c){v.paid+=e.c;pq+=e.q}else v.noCost++}
+ for(const e of stock(1))v.given+=e.q;
+ v.avg=pq?v.paid/pq:0; // cost of one sheet, over the lots with an amount written
  for(const p of live()){const f=frac(p.size),d=p.d[3];v.used+=f;if(!f)v.none.push(p.n);if(d){v.finN++;v.fin+=f;v.day[d]=(v.day[d]||0)+f;if(!f)v.finNo++}}
- v.left=v.fed-v.used;if(Math.abs(v.left)<EPS)v.left=0;
+ v.left=v.fed-v.used-v.given;if(Math.abs(v.left)<EPS)v.left=0;
  pmemo={k,v};return v;
 }
 const rs=v=>{const x=Math.round(v*100+EPS)/100;return'₹'+x.toLocaleString('en-IN',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})};
@@ -749,9 +752,9 @@ const emptyAll=()=>opening?opened():`<section class="card empty">${emptyArt}<h2>
 /* paintings whose size cannot be counted: offered once, then only mentioned in Settings and on the paper card */
 function sizeNote(){const n=money().none.length;return!n||PP().hid?'':`<section class="note" id="szn"><p><b>${plural(n)} ka size set nahi hai.</b> Size doge tabhi unka paper aur price count hoga. Stage aur dates nahi badlenge.</p><button class="btn pri" id="sza" data-a="asgAll">Set size</button><button class="x" id="szx" data-a="noteHide" aria-label="Hide this message">${IC.x}</button></section>`}
 function paperCard(){
- const m=money(),P=PP().set,any=m.fed||m.used,neg=m.left<0,low=any&&m.left<LOW;
+ const m=money(),P=PP().set,any=m.fed||m.used||m.given,neg=m.left<0,low=any&&m.left<LOW;
  const why=!any?'Add the sheets you have to start counting.':!m.fed?'No stock added yet. Add the sheets you bought.':neg?'Stock is below zero. Add the sheets you bought.':low?'Stock kam hai. Under 2 sheets left.':`${q2(m.fed)} added, ${q2(m.used)} used`;
- return `<section class="card paper lift" id="paper" aria-label="Paper stock and finished value"><div class="${low?'low':''}"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><div><span class="lbl">Paper stock bacha</span><p class="amt"><b class="big" id="pleft">${q2(m.left)}</b> sheet</p><p class="small ${low?'warnt':'mute'}" id="pwhy">${why}</p></div><button class="btn" id="b-stk" data-a="stk">${IC.plus}Add stock</button></div>
+ return `<section class="card paper lift" id="paper" aria-label="Paper stock and finished value"><div class="${low?'low':''}"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><div><span class="lbl">Paper stock bacha</span><p class="amt"><b class="big" id="pleft">${q2(m.left)}</b> sheet</p><p class="small ${low?'warnt':'mute'}" id="pwhy">${why}</p>${any?`<p class="small mute ex" id="pgiven">Paper given: <b>${q2(m.given)} sheet</b>${m.given&&m.avg?`, cost <b>${rs(m.given*m.avg)}</b>`:''}</p><p class="small mute" id="pcost">${m.paid?`Paper cost: <b>${rs(m.paid)}</b> paid, ${rs(m.avg)} per sheet`:'Paper cost: not added yet'}</p>`:''}</div><div class="pb"><button class="btn" id="b-stk" data-a="stk">${IC.plus}Add stock</button><button class="btn" id="b-give" data-a="give">Give paper</button></div></div>
  <div><span class="ic s3">${IC.rupee}</span><div><span class="lbl">Total complete</span><p class="amt"><span><b class="big" id="pfin">${m.finN}</b> ${m.finN===1?'painting':'paintings'}${P.rate?' <i aria-hidden="true">•</i>':''}</span>${P.rate?`<span><b class="big" id="pval">${worth(m.fin)}</b></span>`:''}</p><p class="small mute">${P.rate?`${rs(P.rate)} per full sheet`:'Set the price per full sheet to see the value.'}${m.finNo?`. ${m.finNo} without a size, not in the value.`:''}</p></div>${P.rate?'':'<button class="btn" id="b-rate" data-a="toRate">Set price</button>'}</div></section>`;
 }
 
@@ -855,18 +858,22 @@ function reports(){
 }
 
 /* settings */
-let histAll=false;
+let histAll=false,giveAll=false;
 function settings(){
  const t=S().set.t,hd=(ic,n,c='m')=>`<div class="shd"><span class="ic ${c}">${ic}</span><h2>${n}</h2></div>`;
- const m=money(),P=PP().set,L=stock(),neg=m.left<0;
+ const m=money(),P=PP().set,L=stock(),G=stock(1),neg=m.left<0;
+ const rows=(L,all,g)=>`<ul class="hist">${L.slice(0,all?1e9:5).map(e=>{const w=(g?'paper given on ':'stock of ')+fmt(e.date,1),sub=[g?m.avg?'Cost '+rs(e.q*m.avg):'':e.c?`Paid ${rs(e.c)}, ${rs(e.c/e.q)} per sheet`:'No cost written',esc(e.note)].filter(Boolean).join('<br>');return `<li><button class="hrow" id="h-${e.id}" data-a="stkEdit" data-id="${e.id}"><b>${g?'−':'+'}${q2(e.q)}</b><span>${fmt(e.date,1)}${sub?`<small>${sub}</small>`:''}</span></button><button class="x" data-a="stkEdit" data-id="${e.id}" aria-label="Edit ${w}">${IC.edit}</button><button class="x" id="hx-${e.id}" data-a="stkDel" data-id="${e.id}" aria-label="Delete ${w}">${IC.bin}</button></li>`}).join('')}</ul>`;
  return `<h2 class="sech" id="pp">Paper &amp; Price</h2><div class="cols eq"><div>
- <section class="card">${hd(IC.sheet,'Paper stock')}<dl class="trio"><div><dt class="lbl">Total fed</dt><dd id="sfed">${q2(m.fed)}</dd></div><div><dt class="lbl">Used</dt><dd id="sused">${q2(m.used)}</dd></div><div class="${neg||((m.fed||m.used)&&m.left<LOW)?'low':''}"><dt class="lbl">Remaining</dt><dd id="sleft">${q2(m.left)}</dd></div></dl>
+ <section class="card">${hd(IC.sheet,'Paper stock')}<dl class="trio"><div><dt class="lbl">Total fed</dt><dd id="sfed">${q2(m.fed)}</dd></div><div><dt class="lbl">Used</dt><dd id="sused">${q2(m.used)}</dd></div><div><dt class="lbl">Given</dt><dd id="sgiven">${q2(m.given)}</dd></div><div class="${neg||((m.fed||m.used||m.given)&&m.left<LOW)?'low':''}"><dt class="lbl">Remaining</dt><dd id="sleft">${q2(m.left)}</dd></div></dl>
  <p class="small mute">In full sheets. Used is worked out from the size of every painting, so it always matches your list.${neg?' <b>Below zero: add the sheets you bought.</b>':''}</p>
+ ${L.length?`<p id="spaid">Paper cost: ${m.paid?`<b>${rs(m.paid)}</b> paid, ${rs(m.avg)} per sheet`:'not added yet'}${m.noCost?`<br><span class="small mute">${m.noCost===1?'1 stock entry has':m.noCost+' stock entries have'} no cost. Tap it to add the amount.</span>`:''}</p>`:''}
  ${m.none.length?`<p class="small">${plural(m.none.length)} without a size, not counted. <button class="link small" id="s-asg" data-a="asgAll">Set size</button></p>`:''}
  <div class="btns"><button class="btn pri" id="s-stk" data-a="stk">${IC.plus}Add stock</button></div>
- ${L.length?`<div><span class="lbl">Stock history</span><ul class="hist">${L.slice(0,histAll?1e9:5).map(e=>`<li><button class="hrow" id="h-${e.id}" data-a="stkEdit" data-id="${e.id}"><b>+${q2(e.q)}</b><span>${fmt(e.date,1)}${e.note?`<small>${esc(e.note)}</small>`:''}</span></button><button class="x" data-a="stkEdit" data-id="${e.id}" aria-label="Edit stock of ${fmt(e.date,1)}">${IC.edit}</button><button class="x" id="hx-${e.id}" data-a="stkDel" data-id="${e.id}" aria-label="Delete stock of ${fmt(e.date,1)}">${IC.bin}</button></li>`).join('')}</ul>${L.length>5&&!histAll?`<button class="link small" id="h-all" data-a="histAll">Show all ${L.length} entries</button>`:''}</div>`:''}</section></div><div>
- <section class="card">${hd(IC.rupee,'Price','s3')}<label class="f">Price per full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-pp="rate" value="${P.rate||''}" placeholder="e.g. 1200" autocomplete="off"></label>
- <p class="small mute">Only finished paintings count. Changing the price updates every value, past months too.</p><p>${m.finN===1?'1 finished painting':m.finN+' finished paintings'} = ${q2(m.fin)} full sheets${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p></section>
+ ${L.length?`<div><span class="lbl">Stock history</span>${rows(L,histAll)}${L.length>5&&!histAll?`<button class="link small" id="h-all" data-a="histAll">Show all ${L.length} entries</button>`:''}</div>`:''}</section>
+ <section class="card">${hd(IC.arr,'Paper given','a')}<p>${m.given?`<b id="sgiven2">${q2(m.given)} sheets</b> given${m.avg?`, cost <b id="sgcost">${rs(m.given*m.avg)}</b>`:''}`:'Full sheets you give away. They are taken out of your stock.'}</p>${m.given&&!m.avg?'<p class="small mute">Write what you paid in a stock entry to see the cost.</p>':m.given?`<p class="small mute">Cost uses your average of ${rs(m.avg)} per sheet.</p>`:''}
+ <div class="btns"><button class="btn" id="s-give" data-a="give">Give paper</button></div>${G.length?`<div><span class="lbl">Given history</span>${rows(G,giveAll,1)}${G.length>5&&!giveAll?`<button class="link small" id="g-all" data-a="giveAll">Show all ${G.length} entries</button>`:''}</div>`:''}</section></div><div>
+ <section class="card">${hd(IC.rupee,'Painting price','s3')}<label class="f">Price per full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-pp="rate" value="${P.rate||''}" placeholder="e.g. 1200" autocomplete="off"></label>
+ <p class="small mute">This is what finished work is worth, not what you pay for paper. Only finished paintings count. Changing the price updates every value, past months too.</p><p>${m.finN===1?'1 finished painting':m.finN+' finished paintings'} = ${q2(m.fin)} full sheets${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p></section>
  <section class="card">${hd(IC.set,'Full sheet size','s0')}<div class="fr two"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shl" data-pp="l" value="${P.l}" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shw" data-pp="w" value="${P.w}" autocomplete="off"></label></div><p class="small mute">For sizes in inches, the app works out how many whole pieces this sheet gives. Piece sizes (2, 8, 32) stay the same.</p></section></div></div>
  <h2 class="sech">Targets, backup and data</h2><div class="cols eq"><div>
  <section class="card">${hd(IC.target,'Finished targets','s3')}<p class="mute">Optional. Leave a box empty and it stays off the dashboard.</p><div class="fr">${['Daily','Weekly','Monthly'].map((n,i)=>`<label class="f">${n}<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="5" id="t${i}" data-t1="${i}" value="${t[i]||''}" placeholder="None" autocomplete="off"></label>`).join('')}</div></section>
@@ -947,12 +954,12 @@ function drawSheet(){
   <div class="foot"><button class="btn pri" style="width:100%" id="asgo" data-a="asgGo"${t?'':' disabled'}>${t?`Set ${t} for ${L.length}`:'Set size'}</button></div>`;
  }
  if(s.t==='stk'){
-  const D=s.date||today(),q=+s.sq||0,old=s.id?PP().log[s.id]?.q||0:0;
-  h=shead(s.id?'Edit stock':'Add stock')+`<label class="f">How many full sheets?<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="8" id="sq" data-z="sq" value="${esc(s.sq)}" placeholder="e.g. 10" autocomplete="off"></label>
-  <div class="chips">${[1,5,10,20,50].map(v=>`<button class="chip" id="sq${v}" data-a="setsq" data-v="${v}" aria-pressed="${q===v}">${v}</button>`).join('')}</div>${dateRow(D,'Date')}
+  const D=s.date||today(),q=+s.sq||0,old=s.id?PP().log[s.id]?.q||0:0,g=s.g,left=money().left+(g?old-q:q-old),paid=+s.sc||0;
+  h=shead(g?s.id?'Edit paper given':'Give paper':s.id?'Edit stock':'Add stock')+`<label class="f">How many full sheets?<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="8" id="sq" data-z="sq" value="${esc(s.sq)}" placeholder="e.g. 10" autocomplete="off"></label>
+  <div class="chips">${[1,5,10,20,50].map(v=>`<button class="chip" id="sq${v}" data-a="setsq" data-v="${v}" aria-pressed="${q===v}">${v}</button>`).join('')}</div>${g?'':`<label class="f">Total amount paid (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="sc" data-z="sc" value="${esc(s.sc)}" placeholder="Optional, for all these sheets" autocomplete="off"></label>`}${dateRow(D,'Date')}
   <label class="f">Note<input type="text" enterkeyhint="done" id="sn" data-f1="note" maxlength="80" value="${esc(s.note)}" placeholder="Optional" autocomplete="off"></label>
-  <p class="calc" id="calc" aria-live="polite">Stock ho jayega: <b>${q2(money().left+q-old)} sheet</b></p>
-  <div class="foot btns">${s.id?`<button class="btn redl" id="sdel" data-a="stkDel" data-id="${s.id}">Delete</button>`:''}<button class="btn pri" style="flex:1" id="sgo" data-a="stkGo"${q>0?'':' disabled'}>${s.id?'Save':q>0?`Add ${+q} sheet${q===1?'':'s'}`:'Add stock'}</button></div>`;
+  <p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite"><span>${g?'Stock bachega':'Stock ho jayega'}: <b>${q2(left)} sheet</b></span>${!g&&paid&&q?` <i aria-hidden="true">•</i> <span>1 sheet = <b>${rs(paid/q)}</b></span>`:''}${g&&q&&money().avg?` <i aria-hidden="true">•</i> <span>Cost: <b>${rs(q*money().avg)}</b></span>`:''}</p>
+  <div class="foot btns">${s.id?`<button class="btn redl" id="sdel" data-a="stkDel" data-id="${s.id}">Delete</button>`:''}<button class="btn pri" style="flex:1" id="sgo" data-a="stkGo"${q>0?'':' disabled'}>${s.id?'Save':q>0?`${g?'Give':'Add'} ${+q} sheet${q===1?'':'s'}`:g?'Give paper':'Add stock'}</button></div>`;
  }
  if(s.t==='date')h=shead('Mark work done on')+dateRow(markD||today(),'Used for every stage you mark in this list')+`<button class="btn pri" id="ddone" data-a="close">Done</button>`;
  if(s.t==='ask')h=shead(s.h)+`<p>${s.b}</p><div class="btns">${s.alt?`<button class="btn pri" data-first id="aalt" data-a="exp">${s.alt}</button>`:''}<button class="btn" id="ano" data-a="${s.back?'back':'close'}"${s.alt?'':' data-first'}>Cancel</button><button class="btn ${s.red?'red':'pri'}" id="ayes" data-a="yes">${s.y}</button></div>`;
@@ -999,7 +1006,7 @@ function toast(m,undo){clearTimeout(tt);tfn=undo||null;$('toast').innerHTML=`<di
 
 /* ---------- backup ---------- */
 function backup(){return JSON.stringify({app:'mithila-painting-tracker',version:1,exportedAt:new Date().toISOString(),nextNumber:nextNo(),settings:{targets:{daily:real.set.t[0],weekly:real.set.t[1],monthly:real.set.t[2]}},
- paper:{sheet:{length:paper.set.l,width:paper.set.w},pricePerSheet:paper.set.rate,stock:Object.values(paper.log).filter(e=>!e.x).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(e=>({id:e.id,sheets:e.q,date:e.date,note:e.note}))},
+ paper:{sheet:{length:paper.set.l,width:paper.set.w},pricePerSheet:paper.set.rate,...Object.fromEntries([['stock',0],['given',1]].map(([k,g])=>[k,Object.values(paper.log).filter(e=>!e.x&&!e.g===!g).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(e=>({id:e.id,sheets:e.q,date:e.date,note:e.note,...(g?{}:{paid:e.c||0})}))]))},
  paintings:live().sort((a,b)=>a.n-b.n).map(p=>({id:ID(p.n),name:p.name,size:p.size,start:p.start,sketch:p.d[0],color:p.d[1],border:p.d[2],finished:p.d[3]}))},null,1)}
 function parse(txt){
  let j;try{j=JSON.parse(txt)}catch{throw 'This is not a backup file. Choose the .json file you exported from here.'}
@@ -1015,9 +1022,9 @@ function parse(txt){
  }
  const nx=Math.floor(+j.nextNumber||0)-1;if(nx>max&&nx<1e7)items[nx]={n:nx,x:1};
  let pap=null;
- if(j.paper){const z=j.paper.sheet||{},L=Array.isArray(j.paper.stock)?j.paper.stock:[];
+ if(j.paper){const z=j.paper.sheet||{},L=[...(Array.isArray(j.paper.stock)?j.paper.stock:[]),...(Array.isArray(j.paper.given)?j.paper.given.map(e=>({...e,g:1})):[])];
   if(!(+z.length>0&&+z.width>0)||L.some(e=>!(+e?.sheets>0)||!okDate(e.date)))throw 'The paper stock in the backup is damaged. Nothing was changed.';
-  pap={set:{l:+z.length,w:+z.width,rate:Math.max(0,+j.paper.pricePerSheet||0)},list:L.map(e=>({id:/^[\w-]{1,40}$/.test(e.id)?e.id:newEpoch(),q:+e.sheets,date:e.date,note:String(e.note||'').slice(0,80)}))}}
+  pap={set:{l:+z.length,w:+z.width,rate:Math.max(0,+j.paper.pricePerSheet||0)},list:L.map(e=>({id:/^[\w-]{1,40}$/.test(e.id)?e.id:newEpoch(),q:+e.sheets,g:e.g===1?1:0,c:+e.paid||0,date:e.date,note:String(e.note||'').slice(0,80)}))}}
  const t=j.settings?.targets||{},num=v=>Math.max(0,Math.min(99999,Math.floor(+v||0)));
  return{items,set:{t:[num(t.daily),num(t.weekly),num(t.monthly)],bk:okDate(String(j.exportedAt).slice(0,10))?String(j.exportedAt).slice(0,10):''},count:j.paintings.length,pap};
 }
@@ -1063,8 +1070,8 @@ function makeDemo(){
 
 /* sample stock and price that suit the sample paintings; never mixed with the real ones */
 function demoPaper(o){
- const P=blankPaper(),T=today(),L=Object.values(o.items).filter(p=>!p.x),used=L.reduce((a,p)=>a+share(readSize(p.size),P.set),0),a=Math.ceil(used*.6/5)*5,b=Math.ceil((used+7-a)/5)*5;
- P.set={l:30,w:22,rate:1200,u:1};[[a,-72,'First lot'],[b,-20,'Second lot']].forEach(([q,d,note],i)=>P.log['demo'+i]={id:'demo'+i,q,date:add(T,d),note,x:0,u:1});return P;
+ const P=blankPaper(),T=today(),L=Object.values(o.items).filter(p=>!p.x),used=L.reduce((a,p)=>a+share(readSize(p.size),P.set),0),a=Math.ceil(used*.6/5)*5,b=Math.ceil((used+9-a)/5)*5;
+ P.set={l:30,w:22,rate:1200,u:1};[[a,-72,'First lot'],[b,-20,'Second lot']].forEach(([q,d,note],i)=>P.log['demo'+i]=entry({id:'demo'+i,q,date:add(T,d),note,c:q*(i?85:80)},1));P.log.demo2=entry({id:'demo2',q:2,date:add(T,-6),note:'',g:1},1);return P;
 }
 
 /* ---------- actions ---------- */
@@ -1081,10 +1088,13 @@ const A={
  asgPick(){const ns=money().none;goto('paintings');filter='nos';q='';sel=new Set(ns);render()},
  asgGo(){const z=szTyped(sheet);if(!z)return;const L=sheet.ns.map(n=>S().items[n]).filter(p=>p&&!p.x).map(p=>({...structuredClone(p),size:z}));closeSheet();const u=put(L);sel.clear();if(filter==='nos'&&!money().none.length)filter='all';draw();toast(`${z} set for ${plural(L.length)}`,()=>{u();draw()})},
  noteHide(){PP().hid=true;lsSet(demo?PDKEY:PKEY,PP());draw()},
- stk(){openSheet({t:'stk',sq:'',note:'',date:''})},stkEdit(e){const x=PP().log[e.dataset.id];openSheet({t:'stk',id:x.id,sq:String(x.q),note:x.note,date:x.date===today()?'':x.date})},
+ stk(){openSheet({t:'stk',sq:'',sc:'',note:'',date:''})},give(){openSheet({t:'stk',g:1,sq:'',note:'',date:''})},giveAll(){giveAll=true;draw()},stkEdit(e){const x=PP().log[e.dataset.id];openSheet({t:'stk',id:x.id,g:x.g,sc:x.c?String(x.c):'',sq:String(x.q),note:x.note,date:x.date===today()?'':x.date})},
  setsq(e){sheet.sq=e.dataset.v;drawSheet()},
- stkGo(){const s=sheet,v=Math.round(+s.sq*1e4)/1e4;if(!(v>0))return;const u=putStock({id:s.id||newEpoch(),q:v,date:s.date||today(),note:s.note.trim()});closeSheet();draw();toast(s.id?'Stock entry saved':`${v} sheet${v===1?'':'s'} added to stock`,()=>{u();draw()})},
- stkDel(e){const u=putStock({...PP().log[e.dataset.id],x:1});closeSheet();draw();toast('Stock entry deleted',()=>{u();draw()})},
+ stkGo(){const s=sheet,v=Math.round(+s.sq*1e4)/1e4;if(!(v>0))return;const m=money(),was=s.id?PP().log[s.id]?.q||0:0,left=m.left+was-v;
+  if(s.g&&v>was&&left<-EPS)return ask({h:'Stock kam hai',b:`Stock kam hai — <b>${q2(v)} sheet</b> dena hai, stock mein <b>${q2(m.left+was)}</b> hai.<br>Phir bhi doge to stock ${q2(left)} dikhega, jab tak naya stock add na ho.`,y:'Give anyway',back:s,fn:()=>A.stkNow(s,v)});
+  A.stkNow(s,v)},
+ stkNow(s,v){const u=putStock({id:s.id||newEpoch(),q:v,date:s.date||today(),note:s.note.trim(),g:s.g,c:Math.round((+s.sc||0)*100)/100});closeSheet();draw();toast(s.id?s.g?'Paper given saved':'Stock entry saved':`${v} sheet${v===1?'':'s'} ${s.g?'given, taken out of stock':'added to stock'}`,()=>{u();draw()})},
+ stkDel(e){const u=putStock({...PP().log[e.dataset.id],x:1});closeSheet();draw();toast('Entry deleted',()=>{u();draw()})},
  histAll(){histAll=true;draw()},toRate(){goto('backup');const i=$('rate');i.scrollIntoView({block:'center'});i.focus()},
  upd(){openSheet({t:'upd',q:[0,0,0,0],date:''})},
  inc(e){const k=e.dataset.k,b=+e.dataset.by;if(k==='q')sheet.q=Math.max(0,Math.min(500,sheet.q+b));else sheet.q[k]=Math.max(0,sheet.q[k]+b);drawSheet()},
@@ -1125,7 +1135,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(t.id==='q'){q=t.value;shown=60;plist()}
  else if(t.id==='gq'){q=t.value;t.value='';filter='all';goto('paintings');const e=$('q');if(e){e.focus();e.setSelectionRange(q.length,q.length)}}
  else if(d.q!==undefined){const v=Math.min(9999,parseInt(t.value.replace(/\D/g,''))||0);if(d.q==='q')sheet.q=Math.min(500,v);else sheet.q[d.q]=v;drawSheet()}
- else if(d.z&&sheet){if(d.z==='il'||d.z==='iw')sheet.ip='';sheet[d.z]=d.z==='pc'||d.z==='ip'?t.value.replace(/\D/g,''):t.value.replace(',','.').replace(/[^\d.]/g,'');if(d.z!=='sq')sheet.tch=true;drawSheet()}
+ else if(d.z&&sheet){if(d.z==='il'||d.z==='iw')sheet.ip='';sheet[d.z]=d.z==='pc'||d.z==='ip'?t.value.replace(/\D/g,''):t.value.replace(',','.').replace(/[^\d.]/g,'');if(d.z!=='sq'&&d.z!=='sc')sheet.tch=true;drawSheet()}
  else if(d.pp)t.value=t.value.replace(/,/g,'').replace(/[^\d.]/g,'');
  else if(d.f1&&sheet)sheet[d.f1]=t.value;
  else if(d.t1!==undefined)t.value=t.value.replace(/\D/g,'');
