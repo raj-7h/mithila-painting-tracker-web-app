@@ -94,7 +94,7 @@ h2,.upd .nm{font:var(--t-h3)}
 .logo i,.ring span,.grid span,.col small{font:var(--t-cap2)}
 .calc,.note p,.earn span,.amt,.tgt p,td,.upd .all,.side .chipp{font:var(--t-small)}
 .hrow,.earn span,.chip,.info>span:last-child,.pend .lab,.node>span:not(.pp,.c),td .date,#toast div{font:var(--t-cell)}
-.go,.bulk button,.seg button,.pend button,.link,details summary,label.f,.chipp b,#toast button{font:var(--t-btn2)}
+.go,.soldamt,.bulk button,.seg button,.pend button,.link,details summary,label.f,.chipp b,#toast button{font:var(--t-btn2)}
 nav button{font:var(--t-nav2)}
 .dpill button,.stat.warn,.upd .all u,.col.now small,.col.sel small,.info em{font-weight:var(--w-semi)}
 .err{font-weight:var(--w-med)}.info .mute,.info .none,td .z{font-weight:var(--w-reg)}
@@ -209,7 +209,7 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 .chip.d{background:var(--amb);border-color:var(--ambl);color:var(--ambt)}
 input[type=text],input[type=search],input[type=date],textarea{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:8px 14px;transition:border-color .15s,box-shadow .15s}
 input:not([type=checkbox]):focus-visible,textarea:focus-visible{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px rgba(122,46,46,.22)}
-input::placeholder,textarea::placeholder{color:#7D6B5D}
+input::placeholder,textarea::placeholder{color:#7D6B5D;text-overflow:ellipsis}input:placeholder-shown{text-overflow:ellipsis}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block}input[type=search]{-webkit-appearance:none;appearance:none}
 input::-webkit-date-and-time-value{text-align:left;margin:0}
 textarea{min-height:110px}
@@ -227,6 +227,9 @@ textarea{min-height:110px}
 .info .id{color:var(--ink2)}.info .none{color:var(--ink2)}
 .row>.go{grid-row:1;grid-column:4}
 .meta{grid-column:3/-1;grid-row:2;display:flex;align-items:center;gap:0 10px}
+.pill.sold{--s:var(--pri);background:var(--pri);color:#fff}.go.sell{background:var(--card);color:var(--pri);border:1px solid var(--line2);white-space:nowrap}
+.soldamt{grid-row:1;grid-column:4;min-width:92px;text-align:right;color:var(--pri)}
+.soldbox{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;gap:10px}.soldbox .btn{background:var(--card)}
 .pill{line-height:1.5;border-radius:99px;padding:3px 10px;background:color-mix(in srgb,var(--s) 6%,#fff);color:var(--s);white-space:nowrap}
 .meta time{color:var(--ink2);white-space:nowrap}
 .prog{border:0;background:none;min-height:44px;padding:0 4px;display:flex;align-items:center;position:relative;border-radius:8px}
@@ -280,7 +283,7 @@ th:first-child,td:first-child{text-align:left}
 tr:last-child td{border-bottom:0}
 td b{display:block;line-height:1.35}td .pp{display:inline-block}td small{color:var(--ink2)}td .z{color:#7D6B5D}
 td .date{border:0;background:none;padding:0;text-align:left;min-height:44px;line-height:1.35}
-.tcard{padding:20px 0 8px}.tcard>.head,.tcard>p{padding-inline:20px}.tcard>.link{justify-self:center}
+.so small{display:block;text-align:right}.tcard{padding:20px 0 8px}.tcard>.head,.tcard>p{padding-inline:20px}.tcard>.link{justify-self:center}
 
 /* ---------- settings ---------- */
 .shd{display:flex;align-items:center;gap:12px}
@@ -336,9 +339,9 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .top .ti,.top .sub{display:contents}.top .mark{grid-area:m}h1{grid-area:t}#tdate{grid-area:d;color:var(--ink2);white-space:nowrap}.stat{grid-area:s;overflow:hidden;white-space:nowrap}.top .btn{grid-area:b}
 }
 @media(max-width:699px){
- .bulk .sum{flex:1 1 40%}.bulk #bsz,.bulk #bx{order:1}.bulk .main,.bulk #bdt,.bulk .del{order:2}.bulk .main{flex:1 0 auto}
+ .bulk .sum{flex:1 1 40%}.bulk #bsz,.bulk #bx{order:1}.bulk .main,.bulk #bdt,.bulk .del{order:2}.bulk .main{flex:1 0 auto}.bulk #bsell:not(.main){order:3;flex:1 0 100%}
  .tp{display:none}.info>span{white-space:normal}.info .mute{white-space:nowrap;display:inline-block}
- body.picking{--foot:calc(var(--dock) + 218px)}.shell{padding-bottom:var(--foot)}
+ body.picking{--foot:calc(var(--dock) + 218px)}body.picking:has(#bm+#bsell){--foot:calc(var(--dock) + 270px)}.shell{padding-bottom:var(--foot)}
  .stack thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
  .stack tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 16px 10px;border:1px solid var(--line);border-radius:14px;padding:6px 12px 10px;background:#fff}
  .stack td{border:0;padding:2px 0;text-align:left}
@@ -360,7 +363,7 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .rbar{grid-template-columns:auto minmax(0,300px);justify-content:space-between}
  #chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
  .row{grid-template-columns:44px 48px minmax(0,1fr) auto auto;padding:8px 14px 8px 4px;gap:0 14px}.tile{width:48px;height:48px}
- .row>.go{grid-column:5}.meta{grid-row:1;grid-column:4;gap:16px}.meta time{width:58px;text-align:right}.meta .pill{width:96px;text-align:center}.go{min-width:104px}
+ .row>:is(.go,.soldamt){grid-column:5}.meta{grid-row:1;grid-column:4;gap:16px}.meta time{width:58px;text-align:right}.meta .pill{width:96px;text-align:center}.go{min-width:104px}
  .bulk .sum{flex:1 1 auto}.bulk .main{flex:none}body.picking #toast{bottom:calc(var(--dock) + 148px)}
 }
 @media(min-width:960px){
@@ -404,6 +407,7 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  tbody tr:hover td{background:#FCF7EE}
  .lift{transition:transform .18s,box-shadow .18s}.lift:hover,.row:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
 }
+@media(min-width:700px) and (max-width:1199px){.info>span:last-child{white-space:normal}.tcard :is(th,td){padding-inline:10px}.tcard :is(th,td):first-child{padding-left:20px}.tcard :is(th,td):last-child{padding-right:20px}}
 @media(hover:hover) and (min-width:700px){
  .acts2{display:flex;opacity:0;transition:opacity .15s}.row:hover .acts2,.row:focus-within .acts2{opacity:1}
  .acts2 button{border:0;background:none;width:44px;height:44px;border-radius:10px;display:grid;place-content:center;color:var(--ink2)}.acts2 button:hover{background:var(--soft);color:var(--ink)}.acts2 .del:hover{background:var(--redbg);color:var(--red)}.acts2 svg{width:18px;height:18px}
@@ -479,6 +483,7 @@ const tile=p=>{const n=p.name.trim();return `<span class="tile" aria-hidden="tru
 
 /* ---------- data ----------
  A painting: {n, name, size, start, d:[sketch,color,border,finished], u}. d holds dates in order, '' = not done.
+ Sold ones also have sd = sold date, sa = rupees fixed on the day of sale, sb = buyer or note.
  u = last change (ms). x:1 = deleted, r:1 = its number may be used again. The newer u wins when copies are merged.
  Everything lives in localStorage and, when signed in, in the viewer's private part of the artifact's database:
  "meta" + one document per 100 paintings. A reset or import starts a new "epoch". */
@@ -493,6 +498,7 @@ let demo=lsGet(DKEY); if(demo&&!demo.items)demo=null;
 let ver=0;
 const S=()=>demo||real;
 const live=()=>Object.values(S().items).filter(p=>!p.x);
+const sold=p=>!!p.sd;
 const cnt=p=>p.d.findIndex(x=>!x)<0?4:p.d.findIndex(x=>!x);
 const nextNo=()=>Object.values(S().items).reduce((m,p)=>p.r?m:Math.max(m,p.n),0)+1;
 const persist=()=>demo?lsSet(DKEY,demo):lsSet(KEY,real);
@@ -557,17 +563,20 @@ const frac=t=>share(readSize(t),PP().set);
 let pmemo={};
 function money(){
  const k=ver+(demo?'d':'r');if(pmemo.k===k)return pmemo.v;
- const v={fed:0,given:0,paid:0,avg:0,noCost:0,used:0,fin:0,finN:0,finNo:0,none:[],day:{}};
+ const v={fed:0,given:0,paid:0,avg:0,noCost:0,used:0,fin:0,finN:0,finNo:0,none:[],day:{},val:{},soldN:0,sold:0,sday:{}};
+ // fin = sheets finished and not sold yet, val = finished value per day, sold and sday = sale amounts as fixed on the day
  let pq=0;for(const e of stock()){v.fed+=e.q;if(e.c){v.paid+=e.c;pq+=e.q}else v.noCost++}
  for(const e of stock(1))v.given+=e.q;
  v.avg=pq?v.paid/pq:0; // cost of one sheet, over the lots with an amount written
- for(const p of live()){const f=frac(p.size),d=p.d[3];v.used+=f;if(!f)v.none.push(p.n);if(d){v.finN++;v.fin+=f;v.day[d]=(v.day[d]||0)+f;if(!f)v.finNo++}}
+ for(const p of live()){const f=frac(p.size),d=p.d[3];v.used+=f;if(!f)v.none.push(p.n);if(d){v.finN++;v.day[d]=(v.day[d]||0)+f;v.val[d]=(v.val[d]||0)+(sold(p)?p.sa:f*PP().set.rate);
+  if(sold(p)){v.soldN++;v.sold+=p.sa;const t=v.sday[p.sd]??={n:0,a:0};t.n++;t.a+=p.sa}else{v.fin+=f;if(!f)v.finNo++}}}
  v.left=v.fed-v.used-v.given;if(Math.abs(v.left)<EPS)v.left=0;
  pmemo={k,v};return v;
 }
 const rs=v=>{const x=Math.round(v*100+EPS)/100;return'₹'+x.toLocaleString('en-IN',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})};
 const worth=f=>rs(f*PP().set.rate);
-const earned=(a,b)=>{let f=0;const D=money().day;for(const d in D)if(d>=a&&d<=b)f+=D[d];return PP().set.rate?worth(f):''};
+const earned=(a,b)=>{let t=0;const D=money().val;for(const d in D)if(d>=a&&d<=b)t+=D[d];return PP().set.rate||t?rs(t):''};
+const sales=(a,b)=>{const o={n:0,a:0},D=money().sday;for(const d in D)if(d>=a&&d<=b){o.n+=D[d].n;o.a+=D[d].a}return o};
 const q2=v=>{const t=(Math.round(Math.abs(v)*100+EPS)/100).toFixed(2);return(v<0&&+t?'−':'')+t};
 const part=f=>{const n=1/f;return n>=1&&Math.abs(n-Math.round(n))<1e-4?(Math.round(n)===1?'1':'1/'+Math.round(n)):String(+f.toFixed(f<.1?4:3))};
 
@@ -605,7 +614,7 @@ async function flush(){
   const groups={};for(const n in r.dirty)(groups[chunk(n)]??=[]).push(+n);
   for(const k in groups){
    const id=docId(e,k),sent={},full=()=>{const o={};for(const p of Object.values(r.items))if(chunk(p.n)==k)o[p.n]=p;return o};
-   const make=v=>{const o={};for(const n in v){o[n]=v[n].x?{x:0,r:0,name:'',size:'',start:'',d:[],...v[n]}:{x:0,r:0,...v[n]};if(groups[k].includes(+n))sent[n]=v[n].u}return o};
+   const make=v=>{const o={};for(const n in v){o[n]=v[n].x?{x:0,r:0,name:'',size:'',start:'',d:[],...noSale,...v[n]}:{x:0,r:0,...noSale,...v[n]};if(groups[k].includes(+n))sent[n]=v[n].u}return o};
    const part=()=>Object.fromEntries(groups[k].map(n=>[n,r.items[n]]));
    if(known.has(id)){try{await col.doc(id).update({items:make(part())})}catch(x){if(x?.code!=='invalid_argument')throw x;if((await col.doc(id).get()).exists)throw x;await col.doc(id).set({items:make(full())})}}
    else await col.doc(id).set({items:make(full())});
@@ -628,8 +637,9 @@ async function flush(){
  busy=false;status();
  if(col&&mode==='cloud'&&(again||real!==r||Object.keys(real.dirty).length||real.md||paper.dirty))sync();
 }
+const noSale={sd:'',sa:0,sb:''}; // written out in full, so undoing a sale also clears it in the account
 const clean=p=>{const q={n:+p.n,u:+p.u||0};if(p.x){q.x=1;if(p.r)q.r=1;return q}
- return{...q,name:String(p.name??''),size:String(p.size??''),start:okDate(p.start)?p.start:today(),d:[0,1,2,3].map(i=>okDate(p.d?.[i])?p.d[i]:'')}};
+ return{...q,name:String(p.name??''),size:String(p.size??''),start:okDate(p.start)?p.start:today(),d:[0,1,2,3].map(i=>okDate(p.d?.[i])?p.d[i]:''),...(okDate(p.sd)&&okDate(p.d?.[3])?{sd:p.sd,sa:Math.max(0,+p.sa||0),sb:String(p.sb||'')}:{})}};
 function onSnap(snap){
  if(snap.metadata.fromCache)return;
  const docs={};snap.docs.forEach(d=>docs[d.id]=d.data());
@@ -755,7 +765,7 @@ function paperCard(){
  const m=money(),P=PP().set,any=m.fed||m.used||m.given,neg=m.left<0,low=any&&m.left<LOW;
  const why=!any?'Add the sheets you have to start counting.':!m.fed?'No stock added yet. Add the sheets you bought.':neg?'Stock is below zero. Add the sheets you bought.':low?'Stock kam hai. Under 2 sheets left.':`${q2(m.fed)} added, ${q2(m.used)} used`;
  return `<section class="card paper lift" id="paper" aria-label="Paper stock and finished value"><div class="${low?'low':''}"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><div><span class="lbl">Paper stock bacha</span><p class="amt"><b class="big" id="pleft">${q2(m.left)}</b> sheet</p><p class="small ${low?'warnt':'mute'}" id="pwhy">${why}</p>${any?`<p class="small mute ex" id="pgiven">Paper given: <b>${q2(m.given)} sheet</b>${m.given&&m.avg?`, cost <b>${rs(m.given*m.avg)}</b>`:''}</p><p class="small mute" id="pcost">${m.paid?`Paper cost: <b>${rs(m.paid)}</b> paid, ${rs(m.avg)} per sheet`:'Paper cost: not added yet'}</p>`:''}</div><div class="pb"><button class="btn" id="b-stk" data-a="stk">${IC.plus}Add stock</button><button class="btn" id="b-give" data-a="give">Give paper</button></div></div>
- <div><span class="ic s3">${IC.rupee}</span><div><span class="lbl">Total complete</span><p class="amt"><span><b class="big" id="pfin">${m.finN}</b> ${m.finN===1?'painting':'paintings'}${P.rate?' <i aria-hidden="true">•</i>':''}</span>${P.rate?`<span><b class="big" id="pval">${worth(m.fin)}</b></span>`:''}</p><p class="small mute">${P.rate?`${rs(P.rate)} per full sheet`:'Set the price per full sheet to see the value.'}${m.finNo?`. ${m.finNo} without a size, not in the value.`:''}</p></div>${P.rate?'':'<button class="btn" id="b-rate" data-a="toRate">Set price</button>'}</div></section>`;
+ <div><span class="ic s3">${IC.rupee}</span><div><span class="lbl">Total complete</span><p class="amt"><span><b class="big" id="pfin">${m.finN}</b> ${m.finN===1?'painting':'paintings'}${P.rate?' <i aria-hidden="true">•</i>':''}</span>${P.rate?`<span><b class="big" id="pval">${worth(m.fin)}</b></span>`:''}</p><p class="small mute">${P.rate?`${m.soldN?`${m.finN-m.soldN} not sold yet, `:''}${rs(P.rate)} per full sheet`:'Set the price per full sheet to see the value.'}${m.finNo?`. ${m.finNo} without a size, not in the value.`:''}</p>${m.soldN?`<p class="small mute ex" id="psold">Sold so far: <b>${rs(m.sold)}</b>, ${plural(m.soldN)}</p>`:''}</div>${P.rate?'':'<button class="btn" id="b-rate" data-a="toRate">Set price</button>'}</div></section>`;
 }
 
 function dash(){
@@ -784,11 +794,12 @@ function dash(){
 }
 
 /* paintings */
-const FILT=[['all','All'],...TODO.map((t,i)=>[String(i),t]),['4','Finished']];
+const FILT=[['all','All'],...TODO.map((t,i)=>[String(i),t]),['4','Finished'],['sold','Sold']];
 const NOS=['nos','No size'];
+const inF=(p,x)=>x==='all'||(x==='nos'?!frac(p.size):x==='sold'?sold(p):cnt(p)===+x&&!sold(p)); // Finished = finished and not sold yet
 function matches(){
  const w=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
- return live().filter(p=>{const h=(ID(p.n)+' '+p.name+' '+p.size).toLowerCase();return w.every(x=>h.includes(x))});
+ return live().filter(p=>{const h=(ID(p.n)+' '+p.name+' '+p.size+' '+(p.sb||'')).toLowerCase();return w.every(x=>h.includes(x))});
 }
 function paints(){
  if(!live().length)return emptyAll();
@@ -799,23 +810,23 @@ let vis=[];
 const DONE=['Not started','Sketched','Colored','Border done','Finished'];
 function plist(){
  if(!$('pl'))return;
- const m=matches(),f=x=>x==='all'?m:x==='nos'?m.filter(p=>!frac(p.size)):m.filter(p=>cnt(p)===+x),tabs=filter==='nos'||f('nos').length?[...FILT,NOS]:FILT;
- vis=f(filter).sort((a,b)=>filter==='all'||filter==='4'?b.n-a.n:a.n-b.n);
+ const m=matches(),f=x=>m.filter(p=>inF(p,x)),tabs=filter==='nos'||f('nos').length?[...FILT,NOS]:FILT;
+ vis=f(filter).sort((a,b)=>filter==='sold'?b.sd.localeCompare(a.sd)||b.n-a.n:filter==='all'||filter==='4'?b.n-a.n:a.n-b.n);
  for(const n of [...sel])if(!vis.some(p=>p.n===n))sel.delete(n);
- const open=vis.filter(p=>cnt(p)<4||filter==='4'||filter==='all'||filter==='nos'),D=markD||today();
+ const open=vis,D=markD||today();
  keep(()=>{
  $('chips').innerHTML=tabs.map(([k,n])=>`<button class="chip" id="f-${k}" data-a="filt" data-f="${k}" aria-pressed="${k===filter}">${n} <b class="num">${f(k).length}</b></button>`).join('');
  $('pl').innerHTML=!vis.length?`<div class="card empty">${emptyArt}<h2>${q?'Nothing matches your search':'Nothing here right now'}</h2><button class="btn" id="showall" data-a="showAll">Show all paintings</button></div>`:
  `<div class="lhead"><label class="ck"><input type="checkbox" id="sa" data-a="selAll"${open.length&&open.every(p=>sel.has(p.n))?' checked':''}><span class="sr">Select all shown</span></label><span class="small mute">${sel.size?sel.size+' selected':'Select all '+vis.length}</span><button class="chip when${markD?' d':''}" id="wd" data-a="pickD">Date: ${markD?fmt(D):'Today'}</button></div>`+
  vis.slice(0,shown).map(p=>{const c=cnt(p),id=ID(p.n),nm=[p.name,p.size.replace(/, \d+ per sheet$/,'')].filter(Boolean),fr=frac(p.size);return `<div class="row${sel.has(p.n)?' on':''}"><label class="ck"><input type="checkbox" id="c${p.n}" data-a="sel" data-n1="${p.n}"${sel.has(p.n)?' checked':''}><span class="sr">Select ${id}</span></label>${tile(p)}
  <button class="info" id="i${p.n}" data-a="open" data-n1="${p.n}"><span class="id">${id}</span><span>${nm.length?`<em>${esc(nm[0])}</em>${nm[1]?` <span class="mute">${esc(nm[1])}</span>`:''}`:'<em class="none">No name</em>'} <span class="mute">${fr?part(fr)+' paper':p.size?'(size not counted)':'No size'}</span></span></button>
- <div class="meta"><span class="acts2"><button id="e${p.n}" data-a="open" data-n1="${p.n}" aria-label="Edit ${id}">${IC.edit}</button><button class="del" id="x${p.n}" data-a="del1" data-n1="${p.n}" aria-label="Delete ${id}">${IC.bin}</button></span><span class="pill s${c?c-1:9}">${DONE[c]}</span><button class="prog" id="s${p.n}" aria-label="Stages of ${id}: ${STAGE.map((g,i)=>g+' '+(i<c?fmt(p.d[i]):'not done')).join(', ')}">${[0,1,2,3].map(i=>`<i class="s${i}${i<c?' y':''}"></i>`).join('')}<span class="tip">${STAGE.map((g,i)=>`<span>${g}<u>${i<c?fmt(p.d[i]):'not yet'}</u></span>`).join('')}</span></button><time>${fmt(c?p.d[c-1]:p.start)}</time></div>
- ${c<4?`<button class="go s${c}" id="g${p.n}" data-a="mark" data-n1="${p.n}" aria-label="Mark ${id} ${STAGE[c]} done">${IC.ck}${STAGE[c]==='Finished'?'Finish':STAGE[c]}</button>`:'<span class="go" style="visibility:hidden" aria-hidden="true"></span>'}</div>`}).join('')+
+ <div class="meta"><span class="acts2"><button id="e${p.n}" data-a="open" data-n1="${p.n}" aria-label="Edit ${id}">${IC.edit}</button><button class="del" id="x${p.n}" data-a="del1" data-n1="${p.n}" aria-label="Delete ${id}">${IC.bin}</button></span>${sold(p)?'<span class="pill sold">Sold</span>':`<span class="pill s${c?c-1:9}">${DONE[c]}</span>`}<button class="prog" id="s${p.n}" aria-label="Stages of ${id}: ${STAGE.map((g,i)=>g+' '+(i<c?fmt(p.d[i]):'not done')).join(', ')}">${[0,1,2,3].map(i=>`<i class="s${i}${i<c?' y':''}"></i>`).join('')}<span class="tip">${STAGE.map((g,i)=>`<span>${g}<u>${i<c?fmt(p.d[i]):'not yet'}</u></span>`).join('')}</span></button><time>${fmt(p.sd||(c?p.d[c-1]:p.start))}</time></div>
+ ${c<4?`<button class="go s${c}" id="g${p.n}" data-a="mark" data-n1="${p.n}" aria-label="Mark ${id} ${STAGE[c]} done">${IC.ck}${STAGE[c]==='Finished'?'Finish':STAGE[c]}</button>`:sold(p)?`<span class="soldamt"><span class="sr">Sold for </span>${rs(p.sa)}</span>`:`<button class="go sell" id="g${p.n}" data-a="sell1" data-n1="${p.n}" aria-label="Mark ${id} sold">Mark Sold</button>`}</div>`}).join('')+
  (vis.length>shown?`<button class="link" style="margin:8px auto" id="more" data-a="more">Show ${Math.min(60,vis.length-shown)} more of ${vis.length-shown}</button>`:'');
  const s=[0,0,0,0,0];for(const n of sel)s[cnt(S().items[n])]++;
- const can=sel.size-s[4],kinds=s.slice(0,4).filter(Boolean).length,k=s.findIndex(Boolean);
+ const can=sel.size-s[4],gone=[...sel].filter(n=>sold(S().items[n])).length,sell=s[4]-gone,sl=`Mark Sold${sell<sel.size?` (${sell})`:''}`,kinds=s.slice(0,4).filter(Boolean).length,k=s.findIndex(Boolean);
  document.body.classList.toggle('picking',sel.size>0);
- $('bulk').innerHTML=sel.size?`<div class="bulk" role="region" aria-label="Selected paintings"><span class="sum"><b class="num">${sel.size}</b> selected${kinds>1?` <small>${s.slice(0,4).map((v,i)=>v?v+' '+TODO[i].toLowerCase():'').filter(Boolean).join(', ')}</small>`:''}</span><button class="main" id="bm" data-a="bulk"${can?'':' disabled'}>${IC.ck}${kinds===1?k===3?'Mark Finished':`Mark ${STAGE[k]} done`:'Mark next stage'}</button><button id="bdt" data-a="pickD" aria-label="Date for these updates: ${markD?fmt(D):'today'}">${markD?fmt(D):'Today'}</button><button id="bsz" data-a="asgSel">Size</button><button class="del" id="bd" data-a="bulkDel">Delete</button><button id="bx" data-a="selNone">Clear</button></div>`:'';
+ $('bulk').innerHTML=sel.size?`<div class="bulk" role="region" aria-label="Selected paintings"><span class="sum"><b class="num">${sel.size}</b> selected${kinds>1?` <small>${s.slice(0,4).map((v,i)=>v?v+' '+TODO[i].toLowerCase():'').filter(Boolean).join(', ')}</small>`:''}</span>${can?`<button class="main" id="bm" data-a="bulk">${IC.ck}${kinds===1?k===3?'Mark Finished':`Mark ${STAGE[k]} done`:'Mark next stage'}</button>${sell?`<button id="bsell" data-a="sellSel">${sl}</button>`:''}<button id="bdt" data-a="pickD" aria-label="Date for these updates: ${markD?fmt(D):'today'}">${markD?fmt(D):'Today'}</button>`:sell?`<button class="main" id="bsell" data-a="sellSel">${IC.rupee}${sl}</button>`:`<button class="main" id="bun" data-a="unsellSel">Undo Sold</button>`}<button id="bsz" data-a="asgSel">Size</button><button class="del" id="bd" data-a="bulkDel">Delete</button><button id="bx" data-a="selNone">Clear</button></div>`:'';
  });
 }
 /* mark next stage for a list; keeps order of dates, never skips */
@@ -832,29 +843,30 @@ function mark(ns,D){
 }
 
 /* reports */
-const tbl=(rows,h,mon)=>`<table class="stack"><thead><tr><th scope="col">${h}</th>${STAGE.map((s,i)=>`<th scope="col">${s}</th>`).join('')}${mon?'<th scope="col">Earning</th>':''}<th scope="col">Pending</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.l}</td>${r.c.map((v,i)=>`<td class="s${i}" data-l="${STAGE[i]}"><b class="${v?'':'z'}">${v}</b><small><span class="sr">total </span>${r.t[i]}</small>${i===3&&!mon&&r.v&&r.c[3]?`<small class="ev">${r.v}</small>`:''}</td>`).join('')}${mon?`<td class="earn" data-l="Earning"><span>${r.v||'No price set'}</span></td>`:''}<td><b class="pp${r.p?'':' z'}">${r.p}<span class="sr"> pending</span></b></td></tr>`).join('')}</tbody></table>`;
+const tbl=(rows,h,mon)=>`<table class="stack"><thead><tr><th scope="col">${h}</th>${STAGE.map((s,i)=>`<th scope="col">${s}</th>`).join('')}${mon?'<th scope="col">Finished value</th><th scope="col">Sold earning</th>':''}<th scope="col">Pending</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.l}</td>${r.c.map((v,i)=>`<td class="s${i}" data-l="${STAGE[i]}"><b class="${v?'':'z'}">${v}</b><small><span class="sr">total </span>${r.t[i]}</small>${i===3&&!mon&&r.v&&r.c[3]?`<small class="ev">${r.v}</small>`:''}</td>`).join('')}${mon?`<td class="earn" data-l="Finished value"><span>${r.v||'No price set'}</span></td><td class="earn so" data-l="Sold earning"><span>${rs(r.so.a)}${r.so.n?`<small>${r.so.n} sold</small>`:''}</span></td>`:''}<td><b class="pp${r.p?'':' z'}">${r.p}<span class="sr"> pending</span></b></td></tr>`).join('')}</tbody></table>`;
 const chart=(b,lab)=>{const m=Math.max(1,...b.map(x=>x.v)),st=[1,2,5,10,20,25,50,100,200,500,1000,5000,1e5].find(s=>m/s<=4)||m,top=Math.ceil(m/st)*st;return `<div class="chart" role="group" aria-label="${lab}"><div class="grid" aria-hidden="true">${Array.from({length:top/st+1},(_,i)=>`<i style="bottom:${i*st/top*100}%"><span>${i*st}</span></i>`).join('')}</div>${b.map((x,i)=>{const e=x.d?'button':'div',h=x.v/top*100;return `<${e}${x.d?` id="ch${i}" data-a="day" data-d="${x.d}"`:' role="img" tabindex="0"'} class="col${x.on?' sel':''}${x.now?' now':''}" aria-label="${x.a}: ${x.v} finished"><span class="pl num"><i style="height:${x.v?Math.max(2,h):0}%"></i>${x.v?`<b style="bottom:${h}%">${x.v}</b>`:''}</span><small class="num">${x.l}</small><span class="tip">${x.a}<br><b>${x.v}</b> finished</span></${e}>`}).join('')}</div>`};
 const wk=p=>fmt(p.s)+' to '+fmt(p.e);
 const mo=(p,y)=>MON[+p.s.slice(5,7)-1]+(y?' '+p.s.slice(0,4):'');
 /* one period at a glance: done counts, totals after it, pending at its end */
-const strip=(t,sub,p,id,foot)=>`<section class="card strip"${id?` id="${id}"`:''}><div class="hd"><h2>${t}</h2>${sub}</div>${STAGE.map((s,i)=>`<div class="s${i} st"><span class="lbl"><span class="dot"></span>${s}</span><b class="big num${p.c[i]?'':' lo'}">${p.c[i]}</b><span class="small mute">Total <b class="num">${p.t[i]}</b></span>${i===3&&p.v?`<span class="small mute ev">Value ${p.v}</span>`:''}</div>`).join('')}<div class="pe"><span class="lbl">Pending</span><b class="big num">${p.p}</b><span class="small mute">${foot}</span></div></section>`;
+const strip=(t,sub,p,id,foot)=>`<section class="card strip"${id?` id="${id}"`:''}><div class="hd"><h2>${t}</h2>${sub}</div>${STAGE.map((s,i)=>`<div class="s${i} st"><span class="lbl"><span class="dot"></span>${s}</span><b class="big num${p.c[i]?'':' lo'}">${p.c[i]}</b><span class="small mute">Total <b class="num">${p.t[i]}</b></span>${i===3&&p.v?`<span class="small mute ev">Value ${p.v}</span>`:''}${i===3&&p.so?.n?`<span class="small mute">Sold ${p.so.n}, <b class="num">${rs(p.so.a)}</b></span>`:''}</div>`).join('')}<div class="pe"><span class="lbl">Pending</span><b class="big num">${p.p}</b><span class="small mute">${foot}</span></div></section>`;
+const soldCard=()=>{const m=money();return `<section class="card" id="soldcard"><div class="head"><h2>Sold earning</h2><span class="small mute">All time</span></div><dl class="trio"><div><dt class="lbl">Sold so far</dt><dd id="rsold">${rs(m.sold)}</dd><span class="small mute">${plural(m.soldN)}</span></div><div><dt class="lbl">Not sold yet</dt><dd id="runsold">${PP().set.rate?worth(m.fin):'No price'}</dd><span class="small mute">${plural(m.finN-m.soldN)}</span></div></dl></section>`};
 function reports(){
  const tabs=`<div class="seg" role="tablist" aria-label="Report period">${[['d','Daily'],['w','Weekly'],['m','Monthly']].map(([k,n])=>`<button role="tab" id="tab-${k}" data-a="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>`;
  if(!live().length)return `<div class="rbar">${tabs}</div>`+emptyAll();
  const T=today(),note='<p class="small mute">Top number: done in that period. Below it: total so far.</p>';
  if(tab==='d'){
-  const D=repD||T,r={...at(D),v:earned(D,D)},rows=[...series().rows].reverse();
+  const D=repD||T,r={...at(D),v:earned(D,D),so:sales(D,D)},rows=[...series().rows].reverse();
   return `<div class="rbar">${tabs}<div class="dnav"><button class="btn" id="dp" data-a="step" data-s="-1" aria-label="Previous day">${IC.l}</button><div><label class="sr" for="rd">Report date</label><input type="date" id="rd" value="${D}" min="2000-01-01" max="${T}"></div><button class="btn" id="dn" data-a="step" data-s="1" aria-label="Next day"${D>=T?' disabled':''}>${IC.r}</button></div></div>
   ${strip(`${dayName(D)}, ${fmt(D,1)}`,D===T?'<span class="small mute">Today</span>':'<button class="link small" id="dt0" data-a="day" data-d="">Go to today</button>',r,'daytab',`<span id="dayp">${r.p?'At end of day: '+r.w.map((v,i)=>v?`${PEND[i]} ${v}`:'').filter(Boolean).join(', '):'Nothing was waiting'}</span>`)}
   <section class="card"><div class="head"><h2>Finished, last 14 days</h2><span class="small mute">Tap a day to open its report</span></div>${chart(Array.from({length:14},(_,i)=>{const d=add(T,i-13),n=U(d).getUTCDate();return{d,v:at(d).c[3],on:d===D&&d!==T,now:d===T,a:dayName(d).slice(0,3)+', '+fmt(d),l:n+(i===0||n===1?'<br>'+MON[U(d).getUTCMonth()]:'')}}),'Finished per day')}</section>
   <section class="card tcard"><div class="head"><h2>Day by day</h2>${note}</div>${tbl(rows.slice(0,hist).map((r,i)=>({...r,v:earned(r.d,r.d),l:`<button class="date" id="hd${i}" data-a="day" data-d="${r.d}">${fmt(r.d)}<br> <small>${dayName(r.d)}</small></button>`})),'Date')}${rows.length>hist?`<button class="link" id="hm" data-a="hist">Show older days</button>`:''}</section>`;
  }
- const w=tab==='w',P=periods(tab,w?8:6).map(p=>({...p,v:earned(p.s,p.e)})),bars=P.slice(0,w?8:6).reverse();
+ const w=tab==='w',P=periods(tab,w?8:6).map(p=>({...p,v:earned(p.s,p.e),so:sales(p.s,p.e)})),bars=P.slice(0,w?8:6).reverse();
  const L=(p,i)=>w?`<b>${fmt(p.s)}</b> <small>to ${fmt(p.e)}</small>`:`<b>${mo(p)}</b> <small>${p.s.slice(0,4)}</small>`;
  const past=P.filter((p,i)=>i<2||p.e>=series().first),sub=p=>`<span class="small mute">${w?wk(p):mo(p,1)}</span>`;
- return `<div class="rbar">${tabs}</div>${strip(w?'This week':'This month',sub(P[0]),P[0],'','So far')}${strip(w?'Previous week':'Previous month',sub(P[1]),P[1],'',`At the end of the ${w?'week':'month'}`)}
+ return `<div class="rbar">${tabs}</div>${strip(w?'This week':'This month',sub(P[0]),P[0],'','So far')}${strip(w?'Previous week':'Previous month',sub(P[1]),P[1],'',`At the end of the ${w?'week':'month'}`)}${w?'':soldCard()}
  <section class="card"><div class="head"><h2>Finished per ${w?'week':'month'}</h2><span class="small mute">${w?'Last 8 weeks, Monday to Sunday':'Last 6 months'}</span></div>${chart(bars.map((p,i)=>({v:p.c[3],now:i===bars.length-1,a:w?wk(p):mo(p,1),l:w?fmt(p.s).replace(/ (\w+).*/,'<br>$1'):mo(p)})),'Finished per period')}</section>
- <section class="card tcard"><div class="head"><h2>${w?'Week by week':'Month by month'}</h2>${note}</div>${tbl(past.map((p,i)=>({...p,l:L(p,i)})),w?'Week':'Month',!w)}${!w&&!PP().set.rate?'<button class="link" id="r-rate" data-a="toRate">Set the price per full sheet to see monthly earning</button>':''}</section>`;
+ <section class="card tcard"><div class="head"><h2>${w?'Week by week':'Month by month'}</h2>${note}</div>${tbl(past.map((p,i)=>({...p,l:L(p,i)})),w?'Week':'Month',!w)}${!w&&!PP().set.rate?'<button class="link" id="r-rate" data-a="toRate">Set the price per full sheet to see finished value</button>':''}</section>`;
 }
 
 /* settings */
@@ -873,13 +885,13 @@ function settings(){
  <section class="card">${hd(IC.arr,'Paper given','a')}<p>${m.given?`<b id="sgiven2">${q2(m.given)} sheets</b> given${m.avg?`, cost <b id="sgcost">${rs(m.given*m.avg)}</b>`:''}`:'Full sheets you give away. They are taken out of your stock.'}</p>${m.given&&!m.avg?'<p class="small mute">Write what you paid in a stock entry to see the cost.</p>':m.given?`<p class="small mute">Cost uses your average of ${rs(m.avg)} per sheet.</p>`:''}
  <div class="btns"><button class="btn" id="s-give" data-a="give">Give paper</button></div>${G.length?`<div><span class="lbl">Given history</span>${rows(G,giveAll,1)}${G.length>5&&!giveAll?`<button class="link small" id="g-all" data-a="giveAll">Show all ${G.length} entries</button>`:''}</div>`:''}</section></div><div>
  <section class="card">${hd(IC.rupee,'Painting price','s3')}<label class="f">Price per full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-pp="rate" value="${P.rate||''}" placeholder="e.g. 1200" autocomplete="off"></label>
- <p class="small mute">This is what finished work is worth, not what you pay for paper. Only finished paintings count. Changing the price updates every value, past months too.</p><p>${m.finN===1?'1 finished painting':m.finN+' finished paintings'} = ${q2(m.fin)} full sheets${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p></section>
+ <p class="small mute">This is what finished work is worth, not what you pay for paper. Only finished paintings count. Changing the price updates everything not sold yet. Sold amounts never change.</p><p>${m.finN-m.soldN===1?'1 finished painting':m.finN-m.soldN+' finished paintings'}${m.soldN?' not sold yet':''} = ${q2(m.fin)} full sheets${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p>${m.soldN?`<p class="small mute">Sold so far: <b>${rs(m.sold)}</b>, ${plural(m.soldN)}</p>`:''}</section>
  <section class="card">${hd(IC.set,'Full sheet size','s0')}<div class="fr two"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shl" data-pp="l" value="${P.l}" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shw" data-pp="w" value="${P.w}" autocomplete="off"></label></div><p class="small mute">For sizes in inches, the app works out how many whole pieces this sheet gives. Piece sizes (2, 8, 32) stay the same.</p></section></div></div>
  <h2 class="sech">Targets, backup and data</h2><div class="cols eq"><div>
  <section class="card">${hd(IC.target,'Finished targets','s3')}<p class="mute">Optional. Leave a box empty and it stays off the dashboard.</p><div class="fr">${['Daily','Weekly','Monthly'].map((n,i)=>`<label class="f">${n}<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="5" id="t${i}" data-t1="${i}" value="${t[i]||''}" placeholder="None" autocomplete="off"></label>`).join('')}</div></section>
  <section class="card">${hd(IC.save,'Backup')}${demo?'<p>Backup, import and reset work on your own data. Clear the demo data first.</p><div class="btns"><button class="btn" id="cd2" data-a="demoOff">Clear demo data</button></div>':`<p class="mute" id="where">${whereText()}</p><div class="btns"><button class="btn pri" id="ex" data-a="exp">Export backup</button><button class="btn" id="im" data-a="imp">Import backup</button></div><p class="small mute">${real.set.bk?'Last backup '+fmt(real.set.bk,1):'No backup exported yet'}</p>
  <details><summary>Import by pasting backup text</summary><label class="sr" for="pt">Backup text</label><textarea id="pt" placeholder="Paste the full backup text"></textarea><div class="btns" style="margin-top:10px"><button class="btn" id="pi" data-a="paste">Import this text</button></div></details>`}</section></div><div>
- <section class="card">${hd(IC.file,'Report file','s0')}<p class="mute">Ready for Excel or Google Sheets. The report has daily counts, totals, finished sizes and value. The painting list has each painting's size, paper and value.</p><div class="btns"><button class="btn" id="cs" data-a="csv"${live().length?'':' disabled'}>Export report (CSV)</button><button class="btn" id="csp" data-a="csvList"${live().length?'':' disabled'}>Export painting list (CSV)</button></div></section>
+ <section class="card">${hd(IC.file,'Report file','s0')}<p class="mute">Ready for Excel or Google Sheets. The report has daily counts, totals, finished sizes and value. The painting list has each painting's size, paper, value and sale.</p><div class="btns"><button class="btn" id="cs" data-a="csv"${live().length?'':' disabled'}>Export report (CSV)</button><button class="btn" id="csp" data-a="csvList"${live().length?'':' disabled'}>Export painting list (CSV)</button></div></section>
  <section class="card">${hd(IC.rep,'Demo data','a')}<p class="mute">See how the reports look with ten weeks of sample work. It is kept apart from your own data.</p><div class="btns">${demo?'<button class="btn" id="cd3" data-a="demoOff">Clear demo data</button>':'<button class="btn" id="do" data-a="demoOn">Load demo data</button>'}</div></section>
  ${demo?'':`<section class="card danger">${hd(IC.bin,'Reset all data','')}<p>Removes every painting, date, target, stock entry and price. You will be offered a backup first.</p><div class="btns"><button class="btn redl" id="rs" data-a="reset">Reset all data</button></div></section>`}</div></div>`;
 }
@@ -921,6 +933,11 @@ function calc(s,q,was,one){
  if(!f)return `<p class="calc none" id="calc" aria-live="polite">${one||'Size'} abhi set nahi hai. Bina size ke paper aur price count nahi hoga.</p>`;
  return `<p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite">${[`${one?'Yeh':'Har'} painting = <b>${part(f)} paper</b>`,one?'':`${plural(q)} = <b>${q2(q*f)} full paper</b>`,was?'':`Stock se <b>${q2(need)} sheet</b> minus hoga`,`Stock bachega: <b>${q2(left)} sheet</b>`].filter(Boolean).map(x=>`<span>${x}</span>`).join(' <i aria-hidden="true">•</i> ')}${f>1+EPS?' <span>Yeh size full sheet se bada hai.</span>':''}</p>`;
 }
+/* what a sale would hold. Only finished paintings that are not sold yet can be sold, and only with a size */
+function saleOf(s){
+ const all=s.ns.map(n=>S().items[n]).filter(p=>p&&!p.x&&cnt(p)===4&&sold(p)===!!s.ed),L=all.filter(p=>s.ed||frac(p.size)),f=L.reduce((a,p)=>a+frac(p.size),0);
+ return{L,f,no:all.filter(p=>!L.includes(p)),a:s.ed?L.reduce((a,p)=>a+p.sa,0):f*PP().set.rate};
+}
 function drawSheet(){
  const s=sheet;if(!s)return;let h='';
  if(s.t==='add'){
@@ -941,7 +958,8 @@ function drawSheet(){
  }
  if(s.t==='one'){
   const p=S().items[s.n];if(!p||p.x)return closeSheet();const c=cnt(p),T=today();
-  h=shead(ID(p.n))+`<div>${STAGE.map((g,i)=>`<div class="stg s${i}"><span class="m${i<c?' y':''}">${i<c?IC.ck:''}</span><span><b>${g}</b>${i===c-1?`<br><button class="link small" style="min-height:32px;padding:0" id="und" data-a="undo1">Undo ${g}</button>`:''}</span>${i<c?`<span><label class="sr" for="sg${i}">${g} date</label><input type="date" id="sg${i}" data-sg="${i}" value="${p.d[i]}" min="${i?p.d[i-1]:'2000-01-01'}" max="${p.d[i+1]||T}"></span>`:i===c?`<button class="go s${i}" id="o-go" data-a="mark1">${IC.ck}Done</button>`:'<span></span>'}</div>`).join('')}</div>
+  h=shead(ID(p.n))+`<div>${STAGE.map((g,i)=>`<div class="stg s${i}"><span class="m${i<c?' y':''}">${i<c?IC.ck:''}</span><span><b>${g}</b>${i===c-1&&!sold(p)?`<br><button class="link small" style="min-height:32px;padding:0" id="und" data-a="undo1">Undo ${g}</button>`:''}</span>${i<c?`<span><label class="sr" for="sg${i}">${g} date</label><input type="date" id="sg${i}" data-sg="${i}" value="${p.d[i]}" min="${i?p.d[i-1]:'2000-01-01'}" max="${p.d[i+1]||i===3&&p.sd||T}"></span>`:i===c?`<button class="go s${i}" id="o-go" data-a="mark1">${IC.ck}Done</button>`:'<span></span>'}</div>`).join('')}</div>
+  ${c<4?'':sold(p)?`<div class="soldbox" id="soldbox"><p><span class="pill sold">Sold</span> <b>${rs(p.sa)}</b> on ${fmt(p.sd,1)}${p.sb?`<br><span class="small mute">${esc(p.sb)}</span>`:''}</p><div class="btns"><button class="btn" type="button" id="sale" data-a="saleEdit">Edit sale</button><button class="btn" type="button" id="unsold" data-a="unsell1">Undo Sold</button></div></div>`:`<button class="btn pri" type="button" id="osell" data-a="sell1" data-n1="${p.n}">${IC.rupee}Mark Sold</button>`}
   <p class="err" role="alert" id="oerr">${esc(s.err||'')}</p>
   <form id="ef" class="or" style="display:grid;gap:14px"><label class="f">Name or theme<input type="text" enterkeyhint="done" id="en" maxlength="80" value="${esc(s.name)}" data-f1="name" autocomplete="off"></label>${szEd(s)}${calc(s,1,frac(p.size),'Is painting ka size')}<div><label class="f">Start date<input type="date" id="ed" value="${s.start}" data-f1="start" min="2000-01-01" max="${p.d[0]||T}"></label></div>
   <div class="btns foot"><button class="btn redl" type="button" id="odel" data-a="del1">Delete</button><button class="btn pri" style="flex:1" id="osv">Save details</button></div></form>`;
@@ -952,6 +970,16 @@ function drawSheet(){
   <p class="calc${f?left<-EPS?' low':'':' none'}" id="calc" aria-live="polite">${f?`<span>Har painting = <b>${part(f)} paper</b></span> <i aria-hidden="true">•</i> <span>${plural(L.length)} = <b>${q2(L.length*f)} full paper</b></span> <i aria-hidden="true">•</i> <span>Stock bachega: <b>${q2(left)} sheet</b></span>`:'Upar size chuno.'}</p>
   ${s.all?`<button class="link" style="justify-self:start" id="asgp" data-a="asgPick">Choose paintings one by one</button>`:''}
   <div class="foot"><button class="btn pri" style="width:100%" id="asgo" data-a="asgGo"${t?'':' disabled'}>${t?`Set ${t} for ${L.length}`:'Set size'}</button></div>`;
+ }
+ if(s.t==='sell'){
+  const i=saleOf(s),D=s.date||today(),late=i.L.filter(p=>p.d[3]>D),ok=i.L.length&&!late.length&&(s.ed||PP().set.rate>0);
+  h=shead(s.ed?'Edit sale':'Mark Sold')+(i.L.length?`<p class="calc" id="calc" aria-live="polite"><span><b>${plural(i.L.length)}</b></span> <i aria-hidden="true">•</i> <span><b>${q2(i.f)} full paper</b></span> <i aria-hidden="true">•</i> <span><b>${rs(i.a)}</b></span>${s.ed?'':' <span>— Sold mark karein?</span>'}</p>`:'')+
+  (i.no.length?`<p class="calc low">${plural(i.no.length)} ka size set nahi hai, isliye amount nahi nikal sakta. ${i.L.length?'Yeh abhi sold nahi honge. ':''}<button class="link small" id="sellsz" data-a="sellSize">Set size</button></p>`:'')+
+  (s.ed||PP().set.rate?'':`<p class="calc low">Price per full sheet set nahi hai. Pehle price set karo. <button class="link small" id="sellrt" data-a="toRate">Set price</button></p>`)+
+  dateRow(D,'Sold on')+(late.length?`<p class="err" role="alert">${ID(late[0].n)} was finished on ${fmt(late[0].d[3])}. Pick that day or later.</p>`:'')+
+  `<label class="f">Buyer or note<input type="text" enterkeyhint="done" id="sby" data-f1="by" maxlength="80" value="${esc(s.by)}" placeholder="Optional" autocomplete="off"></label>
+  <p class="small mute">${s.ed?'The amount stays as it was on the day of sale.':'Amount aaj ke price par fix ho jayega aur dashboard total se hat jayega. Paper stock nahi badlega.'}</p>
+  <div class="foot"><button class="btn pri" style="width:100%" id="sellgo" data-a="sellGo"${ok?'':' disabled'}>${s.ed?'Save':'Mark Sold'}</button></div>`;
  }
  if(s.t==='stk'){
   const D=s.date||today(),q=+s.sq||0,old=s.id?PP().log[s.id]?.q||0:0,g=s.g,left=money().left+(g?old-q:q-old),paid=+s.sc||0;
@@ -1007,7 +1035,7 @@ function toast(m,undo){clearTimeout(tt);tfn=undo||null;$('toast').innerHTML=`<di
 /* ---------- backup ---------- */
 function backup(){return JSON.stringify({app:'mithila-painting-tracker',version:1,exportedAt:new Date().toISOString(),nextNumber:nextNo(),settings:{targets:{daily:real.set.t[0],weekly:real.set.t[1],monthly:real.set.t[2]}},
  paper:{sheet:{length:paper.set.l,width:paper.set.w},pricePerSheet:paper.set.rate,...Object.fromEntries([['stock',0],['given',1]].map(([k,g])=>[k,Object.values(paper.log).filter(e=>!e.x&&!e.g===!g).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(e=>({id:e.id,sheets:e.q,date:e.date,note:e.note,...(g?{}:{paid:e.c||0})}))]))},
- paintings:live().sort((a,b)=>a.n-b.n).map(p=>({id:ID(p.n),name:p.name,size:p.size,start:p.start,sketch:p.d[0],color:p.d[1],border:p.d[2],finished:p.d[3]}))},null,1)}
+ paintings:live().sort((a,b)=>a.n-b.n).map(p=>({id:ID(p.n),name:p.name,size:p.size,start:p.start,sketch:p.d[0],color:p.d[1],border:p.d[2],finished:p.d[3],soldDate:p.sd||'',soldAmount:p.sd?p.sa:'',soldNote:p.sb||''}))},null,1)}
 function parse(txt){
  let j;try{j=JSON.parse(txt)}catch{throw 'This is not a backup file. Choose the .json file you exported from here.'}
  if(j?.app!=='mithila-painting-tracker'||!Array.isArray(j.paintings))throw 'This file is not a backup from this tracker.';
@@ -1018,7 +1046,8 @@ function parse(txt){
   if(items[n])throw `The backup lists ${ID(n)} twice. Nothing was changed.`;
   const d=['sketch','color','border','finished'].map(k=>r[k]||''),c=d.filter(Boolean);
   if(!okDate(r.start)||c.some(x=>!okDate(x))||d.some((x,i)=>i&&x&&(!d[i-1]||d[i-1]>x))||(d[0]&&r.start>d[0]))throw `The dates of ${ID(n)} in the backup are out of order. Nothing was changed.`;
-  items[n]={n,name:String(r.name||''),size:String(r.size||''),start:r.start,d};max=Math.max(max,n);
+  if(r.soldDate&&(!okDate(r.soldDate)||!d[3]||r.soldDate<d[3]||!(+r.soldAmount>=0)))throw `The sale of ${ID(n)} in the backup is damaged. Nothing was changed.`;
+  items[n]={n,name:String(r.name||''),size:String(r.size||''),start:r.start,d,...(r.soldDate?{sd:r.soldDate,sa:+r.soldAmount||0,sb:String(r.soldNote||'').slice(0,80)}:{})};max=Math.max(max,n);
  }
  const nx=Math.floor(+j.nextNumber||0)-1;if(nx>max&&nx<1e7)items[nx]={n:nx,x:1};
  let pap=null;
@@ -1043,16 +1072,16 @@ function tryImport(txt){
 }
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)tryImport(await f.text())});
 function csv(){
- const h=['Date','Sketch','Color','Border','Finished','Total sketched','Total colored','Total border done','Total finished','Pending for Sketch','Pending for Color','Pending for Border','Pending for Finishing','Total pending','Finished sizes','Finished paper (full sheets)','Finished value (INR)'];
+ const h=['Date','Sketch','Color','Border','Finished','Total sketched','Total colored','Total border done','Total finished','Pending for Sketch','Pending for Color','Pending for Border','Pending for Finishing','Total pending','Finished sizes','Finished paper (full sheets)','Finished value (INR)','Sold','Sold earning (INR)'];
  const by={};for(const p of live())if(p.d[3])((by[p.d[3]]??={})[p.size||'No size']??=[]).push(p);
- const extra=d=>[Object.entries(by[d]||{}).map(([z,l])=>`${z}: ${l.length}`).join('; '),+(money().day[d]||0).toFixed(6),amt(money().day[d]||0)];
+ const extra=d=>[Object.entries(by[d]||{}).map(([z,l])=>`${z}: ${l.length}`).join('; '),+(money().day[d]||0).toFixed(6),PP().set.rate||money().val[d]?cash(money().val[d]||0):'',sales(d,d).n,cash(sales(d,d).a)];
  return '\ufeff'+[h,...[...series().rows].reverse().map(r=>[r.d,...r.c,...r.t,...r.w,r.p,...extra(r.d)])].map(r=>r.map(cell).join(',')).join('\r\n');
 }
-const amt=f=>PP().set.rate?Math.round(f*PP().set.rate*100+EPS)/100:'';
+const cash=v=>Math.round(v*100+EPS)/100,amt=f=>PP().set.rate?cash(f*PP().set.rate):'';
 /* quote text, and stop a typed name such as "=1+1" from running as a formula */
 const cell=v=>{if(typeof v==='number')return v;v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 function csvList(){
- return '\ufeff'+[['ID','Name','Size','Paper fraction','Paper (full sheets)','Stage','Start','Sketch','Color','Border','Finished','Finished value (INR)'],...live().sort((a,b)=>a.n-b.n).map(p=>{const f=frac(p.size);return[ID(p.n),p.name,p.size,f?part(f).replace(/^1\/(\d+)$/,'1 / $1'):'',f?+f.toFixed(6):'',DONE[cnt(p)],p.start,...p.d,p.d[3]&&f?amt(f):'']})].map(r=>r.map(cell).join(',')).join('\r\n');
+ return '\ufeff'+[['ID','Name','Size','Paper fraction','Paper (full sheets)','Stage','Start','Sketch','Color','Border','Finished','Finished value (INR)','Sold on','Sold amount (INR)','Buyer or note'],...live().sort((a,b)=>a.n-b.n).map(p=>{const f=frac(p.size);return[ID(p.n),p.name,p.size,f?part(f).replace(/^1\/(\d+)$/,'1 / $1'):'',f?+f.toFixed(6):'',DONE[cnt(p)],p.start,...p.d,sold(p)?cash(p.sa):p.d[3]&&f?amt(f):'',p.sd||'',sold(p)?cash(p.sa):'',p.sb||'']})].map(r=>r.map(cell).join(',')).join('\r\n');
 }
 
 /* ---------- demo ---------- */
@@ -1065,6 +1094,7 @@ function makeDemo(){
   for(let i=0;i<k;i++){n++;const d=['','','',''];let x=st;for(let g=0;g<4;g++){x=work(x,g?[0,1+Math.floor(R()*9),1+Math.floor(R()*5),1+Math.floor(R()*3)][g]:Math.floor(R()*2));if(x>T)break;d[g]=x}
    if(d[0]&&d[0]<st)d[0]=st;o.items[n]={n,name:nm,size:z,start:st,d,u:1}}
  }
+ for(const p of Object.values(o.items)){const d=p.d[3]&&add(p.d[3],9);if(d&&d<=add(T,-14))Object.assign(p,{sd:d,sa:share(readSize(p.size),{l:30,w:22})*1200,sb:p.n%2?'Exhibition':'Online order'})}
  o.set.t=[3,12,50];return o;
 }
 
@@ -1076,6 +1106,7 @@ function demoPaper(o){
 
 /* ---------- actions ---------- */
 function goto(v){V=v;sel.clear();markD='';shown=60;hist=14;closeSheet();try{history.replaceState(null,'','#'+v)}catch{}render();scrollTo(0,0);const m=$('main');m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}
+const soldWarn=ns=>{const L=ns.map(n=>S().items[n]).filter(sold);return L.length?` <b>${L.length===1?'1 is':L.length+' are'} sold: ${rs(L.reduce((a,p)=>a+p.sa,0))} also leaves your sold total.</b>`:''};
 let lag=0;const later=()=>{clearTimeout(lag);lag=setTimeout(draw,calm.matches?0:420)};
 const setSheetDate=d=>{if(sheet.t==='date'){markD=d&&d!==today()?d:'';plist()}else sheet.date=d&&d!==today()?d:'';drawSheet()};
 const A={
@@ -1111,11 +1142,19 @@ const A={
  pickD(){openSheet({t:'date'})},
  mark(e){if(e.classList.contains('ok'))return;if(mark([+e.dataset.n1],markD||today())){e.classList.add('ok');later()}},
  bulk(){const ns=[...sel];if(mark(ns,markD||today())){sel.clear();draw()}},
- bulkDel(){const ns=[...sel];ask({h:`Delete ${plural(ns.length)}?`,b:`${ids(ns)}. Their stage dates also leave your reports.`,y:'Delete',red:1,fn(){const u=put(ns.map(n=>({n,x:1})));sel.clear();toast(plural(ns.length)+' deleted',()=>{u();draw()})}})},
+ bulkDel(){const ns=[...sel];ask({h:`Delete ${plural(ns.length)}?`,b:`${ids(ns)}. Their stage dates also leave your reports.${soldWarn(ns)}`,y:'Delete',red:1,fn(){const u=put(ns.map(n=>({n,x:1})));sel.clear();toast(plural(ns.length)+' deleted',()=>{u();draw()})}})},
  open(e){const p=S().items[+e.dataset.n1];openSheet({t:'one',n:p.n,name:p.name,start:p.start,...szInit(p.size)})},
  mark1(){const n=sheet.n;mark([n],today());sheet.err='';sheet.start=S().items[n].start;drawSheet();draw()},
- undo1(){const p=structuredClone(S().items[sheet.n]),c=cnt(p);if(!c)return;p.d[c-1]='';const u=put([p]);sheet.err='';drawSheet();draw();toast(`${STAGE[c-1]} undone for ${ID(p.n)}`,()=>{u();draw()})},
- del1(e){const n=+e.dataset.n1||sheet.n;ask({h:`Delete ${ID(n)}?`,b:'Its stage dates also leave your reports.',y:'Delete',red:1,fn(){const u=put([{n,x:1}]);toast(ID(n)+' deleted',()=>{u();draw()})}})},
+ undo1(){const p=structuredClone(S().items[sheet.n]),c=cnt(p);if(!c||sold(p))return;p.d[c-1]='';const u=put([p]);sheet.err='';drawSheet();draw();toast(`${STAGE[c-1]} undone for ${ID(p.n)}`,()=>{u();draw()})},
+ del1(e){const n=+e.dataset.n1||sheet.n;ask({h:`Delete ${ID(n)}?`,b:'Its stage dates also leave your reports.'+soldWarn([n]),y:'Delete',red:1,fn(){const u=put([{n,x:1}]);toast(ID(n)+' deleted',()=>{u();draw()})}})},
+ sell1(e){openSheet({t:'sell',ns:[+e.dataset.n1],date:'',by:''})},sellSel(){openSheet({t:'sell',ns:[...sel],date:'',by:''})},
+ saleEdit(){const p=S().items[sheet.n];openSheet({t:'sell',ed:1,ns:[p.n],date:p.sd===today()?'':p.sd,by:p.sb||''})},
+ sellSize(){openSheet({t:'asg',ns:saleOf(sheet).no.map(p=>p.n),...szInit('')})},
+ sellGo(){const s=sheet,D=s.date||today(),i=saleOf(s);if(!i.L.length||i.L.some(p=>p.d[3]>D)||!s.ed&&!PP().set.rate)return;
+  const u=put(i.L.map(p=>({...structuredClone(p),sd:D,sa:s.ed?p.sa:Math.round(frac(p.size)*PP().set.rate*1e6)/1e6,sb:s.by.trim()})));
+  closeSheet();sel.clear();draw();toast(s.ed?'Sale saved':`${plural(i.L.length)} sold for ${rs(i.a)}`,()=>{u();draw()})},
+ unsell(ns){const L=ns.map(n=>S().items[n]).filter(p=>p&&!p.x&&sold(p));if(!L.length)return;const u=put(L.map(p=>{const {sd,sa,sb,...o}=structuredClone(p);return o}));sel.clear();draw();toast(`${plural(L.length)} back to Finished, not sold`,()=>{u();draw()})},
+ unsellSel(){A.unsell([...sel])},unsell1(){A.unsell([sheet.n]);drawSheet()},
  yes(){const f=sheet.fn;closeSheet();f();draw()},
  tab(e){tab=e.dataset.t;draw()},day(e){repD=e.dataset.d===today()?'':e.dataset.d;draw();const y=$('rd');if(y)y.closest('.rbar').scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})},
  step(e){const d=add(repD||today(),+e.dataset.s);if(d<=today())repD=d===today()?'':d;draw()},hist(){hist+=30;draw()},
@@ -1145,7 +1184,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  else if(t.id==='rd'){if(okDate(t.value)&&t.value<=today())repD=t.value===today()?'':t.value;draw()}
  else if(d.t1!==undefined){const v=[...S().set.t];v[d.t1]=+t.value||0;saveSet({t:v});toast(v[d.t1]?'Target saved':'Target turned off')}
  else if(d.pp){const v=Math.round((+t.value||0)*100)/100,ok=d.pp==='rate'?v>=0:v>0;if(!ok||v===PP().set[d.pp]){t.value=PP().set[d.pp]||'';if(!ok)toast('Sheet size must be more than zero');return}const u=putPrice({[d.pp]:v});draw();toast(d.pp==='rate'?v?`Price set to ${rs(v)} per full sheet`:'Price removed':`Full sheet is now ${PP().set.l} × ${PP().set.w} in`,()=>{u();draw()})}
- else if(d.sg!==undefined){const i=+d.sg,p=structuredClone(S().items[sheet.n]),v=t.value,lo=i?p.d[i-1]:'2000-01-01',hi=p.d[i+1]||today();
+ else if(d.sg!==undefined){const i=+d.sg,p=structuredClone(S().items[sheet.n]),v=t.value,lo=i?p.d[i-1]:'2000-01-01',hi=p.d[i+1]||i===3&&p.sd||today();
   if(!okDate(v)||v<lo||v>hi){sheet.err=`${STAGE[i]} date must be ${i?'between '+fmt(lo)+' and '+fmt(hi):'on or before '+fmt(hi)}.`;drawSheet();return}
   p.d[i]=v;if(!i&&p.start>v){p.start=v;sheet.start=v}sheet.err='';const u=put([p]);drawSheet();draw();toast(`${STAGE[i]} date changed to ${fmt(v)}`,()=>{u();draw()})}
 });
@@ -1154,7 +1193,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const p=structuredClon
  Object.assign(p,{name:sheet.name.trim(),size:szOf(sheet),start:st});const u=put([p]);closeSheet();draw();toast(ID(p.n)+' saved',()=>{u();draw()})});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&(e.target.type==='search'||e.target.dataset?.t1!==undefined||e.target.dataset?.pp))e.target.blur(); // puts the phone keyboard away
- if(e.key==='Enter'&&e.target.closest?.('#sheet')&&e.target.matches('input[type=text]')&&sheet?.t!=='one'){e.preventDefault();({add:A.addGo,upd:A.updGo,asg:A.asgGo,stk:A.stkGo}[sheet?.t]||(()=>{}))()}
+ if(e.key==='Enter'&&e.target.closest?.('#sheet')&&e.target.matches('input[type=text]')&&sheet?.t!=='one'){e.preventDefault();({add:A.addGo,upd:A.updGo,asg:A.asgGo,stk:A.stkGo,sell:A.sellGo}[sheet?.t]||(()=>{}))()}
  if(e.target.getAttribute?.('role')==='tab'&&/Arrow(Left|Right)/.test(e.key)){const k=['d','w','m'],i=(k.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3;tab=k[i];draw();$('tab-'+tab).focus()}
 });
 /* other tabs, and the day changing while the page stays open */
@@ -1174,7 +1213,7 @@ function start(s){
  if(s.sheet)openSheet(s.sheet);
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({V,filter,q,tab,repD,markD,sel:[...sel],sheet:sheet&&['add','upd','stk','asg'].includes(sheet.t)?{...sheet}:null}));
+hot?.snapshot?.(()=>({V,filter,q,tab,repD,markD,sel:[...sel],sheet:sheet&&['add','upd','stk','asg','sell'].includes(sheet.t)?{...sheet}:null}));
 hot?.ready?hot.ready(start):start(hot?.data);
 /* opens without internet once visited; only on the website, not inside Claude */
 if(!window.claude&&top===self&&location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
