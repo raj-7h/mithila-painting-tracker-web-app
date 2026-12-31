@@ -17,7 +17,7 @@ const mkctx=async(o={},db)=>{const c=await b.newContext({viewport:{width:375,hei
  await c.addInitScript(mock)}
  const p=await c.newPage();if(db)db.pages.push(p);p.on('pageerror',e=>{fail++;console.log('PAGEERROR',e.message)});p.on('console',m=>m.type()==='error'&&!/ERR_|Failed to load/.test(m.text())&&console.log('CONSOLE',m.text()));return p};
 const dash=async p=>{await p.waitForTimeout(550);return p.evaluate(()=>{const g=k=>+document.querySelector(`[data-n=${k}]`)?.textContent;return{n:g('n'),f:g('f'),p:g('p'),c:g('w1'),b:g('w2'),fi:g('w3'),t:[0,1,2,3].map(i=>g('t'+i)),bn:document.querySelector('.pend .tag')?.closest('.lab').textContent}})};
-const day=async(p)=>p.evaluate(()=>[...document.querySelectorAll('#daytab .st')].map(r=>[...r.querySelectorAll('b')].map(b=>+b.textContent)));
+const day=async(p)=>p.evaluate(()=>[...document.querySelectorAll('#daytab .rc')].map(r=>{const d=+r.querySelector('.big').textContent,t=[...r.querySelectorAll('p')].find(x=>/^Total so far/.test(x.textContent));return[d,t?+t.querySelector('b').textContent:d]}));
 const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 const over=async(p,n)=>eq('no sideways scroll '+n,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 const db={d:{},pages:[]};let p=await mkctx({},db);await p.goto(URL_);await p.waitForTimeout(400);
@@ -26,11 +26,11 @@ await p.click('#e-add');await p.screenshot({path:S+'/add.png'});await p.click('#
 eq('bulk add ids',Object.keys((await dash(p),db.d)).length>0,true);
 await p.click('#b-upd');for(const [i,v] of [[0,10],[1,6],[2,4],[3,3]])await p.fill('#u'+i,String(v));
 await p.screenshot({path:S+'/upd.png'});await p.click('#usv');
-eq('exact case',await dash(p),{n:10,f:3,p:7,c:4,b:2,fi:1,t:[10,6,4,3],bn:'Pending for Color Bottleneck'});
+eq('exact case',await dash(p),{n:10,f:3,p:7,c:4,b:2,fi:1,t:[10,6,4,3],bn:'To color Bottleneck'});
 await p.click('#tu');eq('undo update',(await dash(p)).p,10);
 await p.click('#b-upd');for(const [i,v] of [[0,10],[1,6],[2,4],[3,3]])await p.fill('#u'+i,String(v));await p.click('#usv');await dash(p);await p.waitForTimeout(700);
 await p.evaluate(()=>document.getElementById('toast').innerHTML='');await p.screenshot({path:S+'/dash.png',fullPage:true});await over(p,'dash');
-await p.reload();eq('after reopening',await dash(p),{n:10,f:3,p:7,c:4,b:2,fi:1,t:[10,6,4,3],bn:'Pending for Color Bottleneck'});
+await p.reload();eq('after reopening',await dash(p),{n:10,f:3,p:7,c:4,b:2,fi:1,t:[10,6,4,3],bn:'To color Bottleneck'});
 // second device, no local data
 let p2=await mkctx({viewport:{width:1280,height:900}},db);await p2.goto(URL_);eq('second device same data',(await dash(p2)).p,7);await p2.screenshot({path:S+'/desk.png',fullPage:true});
 // list: one tap, undo, bulk

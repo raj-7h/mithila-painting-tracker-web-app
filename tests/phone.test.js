@@ -18,7 +18,7 @@ for(const [name,safe] of [['safari',{top:0,bottom:34,left:0,right:0}],['installe
  await p.click('#e-demo');let n=await box(p,'nav');ok(name+' bar clears the home bar',n.b<=H-20&&n.b>=H-40,n);ok(name+' title clears the notch',(await box(p,'h1')).t>=safe.top);
  for(const v of ['dashboard','paintings','reports','backup']){await p.click('#nav-'+v);await shot(v);ok(`${name} ${v} fits`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.evaluate(()=>scrollTo(0,1e6));await p.waitForTimeout(60);const e=await p.evaluate(()=>document.querySelector('main').getBoundingClientRect().bottom);n=await box(p,'nav');ok(`${name} ${v} end is not under the bar`,e<=n.t,[e,n.t])}
- await p.click('#nav-paintings');await p.evaluate(()=>scrollTo(0,900));await p.waitForTimeout(60);ok(name+' search sticks below the notch',(await box(p,'.tools')).t>=safe.top-1);
+ await p.click('#nav-paintings');await p.evaluate(()=>scrollTo(0,900));await p.waitForTimeout(60);ok(name+' search sticks below the notch',(await box(p,'.tools .sea')).t>=safe.top-1);
  // every small text field would make Safari zoom in
  const small=()=>p.evaluate(()=>[...document.querySelectorAll('input,textarea')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.id));
  ok(name+' no zoom, list',!(await small()).length,await small());

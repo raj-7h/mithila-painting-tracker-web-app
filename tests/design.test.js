@@ -26,7 +26,7 @@ await Promise.all([360,390,768,1024,1440].map(async w=>{const p=await page(w);aw
  eq(w+' demo numbers',await nums(p),[104,104,96,90,86,18,8,6,4]);
  for(const v of ['dashboard','paintings','reports','backup']){await p.click('#nav-'+v);eq(`${w} ${v} audit`,await p.evaluate(audit),[]);eq(`${w} ${v} no sideways scroll`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)}
  await p.click('#nav-reports');for(const t of 'wm'){await p.click('#tab-'+t);eq(`${w} ${t} audit`,await p.evaluate(audit),[]);eq(`${w} ${t} no sideways scroll`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)}
- await p.click('#nav-paintings');await p.click('#c104');await p.click('#c99');eq(w+' bulk bar audit',await p.evaluate(audit),[]);eq(w+' button labels fit',await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.offsetWidth&&b.scrollWidth>b.clientWidth+1&&!b.matches('.prog,.col')).map(b=>b.id)),[]);await p.click('#bx');
+ await p.click('#nav-paintings');eq(w+' starts at the first',await p.textContent('.row .id'),'MP-001');await p.click('#ord-n');await p.click('#c104');await p.click('#c99');eq(w+' bulk bar audit',await p.evaluate(audit),[]);eq(w+' button labels fit',await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.offsetWidth&&b.scrollWidth>b.clientWidth+1&&!b.matches('.prog,.col')).map(b=>b.id)),[]);await p.click('#bx');
  await p.click('#dh');eq(w+' demo notice hides, status says demo',[await p.locator('#cd').count(),await p.textContent('#stat')],[0,'Demo data'])}));
 // data written by the first design, exact shape
 const p=await page(1440);const it=(n,d)=>({n,name:'Fish '+n,size:'A4',start:'2026-12-01',d,u:5});
