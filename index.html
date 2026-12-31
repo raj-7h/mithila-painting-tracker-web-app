@@ -90,10 +90,10 @@ h2,.upd .nm{font:var(--t-h3)}
 .big,.ring b{font:var(--t-kpi);letter-spacing:var(--ls-h1)}.mini b{font:var(--t-h1);letter-spacing:var(--ls-h1)}
 .lbl,th,.logo small{font:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase}
 .pp,.pill,.chip b,.pl2 b,.col .pl b,.stack td::before{font:var(--t-label)}
-.small,.sub,#tdate,.stat,.dpill,.dpill button,.trk time,.pl2,.tip,.mini div span,.hrow small,.tri dt,td small,td .date small,.bulk .sum small{font:var(--t-cap)}
+.small,.sub,#tdate,.stat,.dpill,.dpill button,.trk time,.pl2,.tip,.mini div span,.hrow small,.zs small,.tri dt,td small,td .date small,.bulk .sum small{font:var(--t-cap)}
 .logo i,.ring span,.grid span,.col small{font:var(--t-cap2)}
 .calc,.note p,.earn span,.amt,.tgt p,td,.upd .all,.side .chipp{font:var(--t-small)}
-.ev{font:var(--t-btn)}.hrow,.earn span,.chip,.lbar .all,.info em,.pend .lab,.node>span:not(.pp,.c),td .date,#toast div{font:var(--t-cell)}
+.ev{font:var(--t-btn)}.hrow,.zs li,.earn span,.chip,.lbar .all,.info em,.pend .lab,.node>span:not(.pp,.c),td .date,#toast div{font:var(--t-cell)}
 .soldamt,details summary,label.f,.chipp b{font:var(--t-btn2)}.go,.lbar .seg button,.row .link.un{font:var(--t-btn2)}.szc{font:var(--t-nav2)}.fab span{font:var(--t-nav2)}.bulk button,.seg:not(.lbar *) button,.pend button,.link,#toast button{font:var(--t-btn)}
 nav button{font:var(--t-nav2)}
 .dpill button,.stat.warn,.upd .all u,.col.now small,.col.sel small,.info em{font-weight:var(--w-semi)}
@@ -201,7 +201,7 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 .card.total{background:linear-gradient(155deg,#E9F4EC,#FBFDF9 70%);border-color:#D3E5D8}.card.cost{background:linear-gradient(155deg,#FDF4E0,#FFFDF8 70%)}.card.paper{background:linear-gradient(155deg,#F9ECE8,#FFFDFB 70%)}.card.paper.low{background:linear-gradient(155deg,#FCEFD2,#FFFDF8 75%)}
 .bar.meter{height:10px;border-radius:5px;background:#F0E2DA;margin-bottom:6px}.meter i{border-radius:5px;background:linear-gradient(90deg,var(--pri),var(--acc))}.low .meter i{background:var(--acc)}.neg .meter{background:#F3C9C3}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid var(--line);padding:10px 0}.tri>div{padding:0 12px}.tri>div:first-child{padding-left:0}.tri>div+div{border-left:1px solid var(--line)}.tri dt{color:var(--ink2)}.tri dd{margin:0}
-.ratel{display:inline-flex;align-items:center;gap:6px;padding:0}.none.big{color:var(--ink2)}
+.zs{list-style:none;margin:8px 0 0;padding:0;display:grid}.zs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(64px,auto);gap:12px;align-items:center;padding:6px 0;border-top:1px solid #D3E5D8}.zs li>:nth-child(n+2){text-align:right}.zs small{display:block;color:var(--ink2)}.zs.wide{margin:0}.zs.wide li{padding:10px 0;gap:2px 12px;grid-template-columns:minmax(0,1fr) auto}.zs.wide li>:last-child{grid-column:1/-1;text-align:left}.none.big{color:var(--ink2)}
 .amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0;color:var(--ink2)}.amt b{color:var(--ink)}.low .amt b,.warnt{color:var(--ambt)}
 
 /* ---------- paintings ---------- */
@@ -395,7 +395,7 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .gs{display:block;width:min(280px,16vw)}body[data-v=paintings] .gs{display:none}
  .top .btn,body[data-v=dashboard] .top .btn{display:inline-flex;width:auto;padding:0 18px}.top .btn span{display:inline}
  .top .stat{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;white-space:nowrap}
- main,.duo,.three{gap:20px}.card{padding:24px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}:root{--c:52px}.kpi{padding:20px}.hero .motif{display:none}.hero{padding-bottom:32px}
+ .zs.wide li{grid-template-columns:minmax(0,1fr) 140px 220px}.zs.wide li>:last-child{grid-column:auto;text-align:right}main,.duo,.three{gap:20px}.card{padding:24px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}:root{--c:52px}.kpi{padding:20px}.hero .motif{display:none}.hero{padding-bottom:32px}
  .cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}.cols>div{gap:20px}
  .cols.eq{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tools{grid-template-columns:minmax(0,1fr) auto;position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0 12px;border-bottom:1px solid var(--line)}.tools .btn{display:inline-flex}.tools #chips{grid-column:1/-1}
@@ -485,8 +485,9 @@ const line=p=>`<svg class="art" viewBox="0 0 32 32" aria-hidden="true">${p}</svg
 document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=line(FISH));
 const MOTIF=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 6"><path d="M0 .5H28M0 5.5H28" stroke="#D9A25A" stroke-width=".7"/><path d="M3 3q4-3.6 8 0-4 3.6-8 0zM11 3l3-1.6v3.2z" fill="#D9A25A"/><path d="M21 1.3l1.7 1.7-1.7 1.7-1.7-1.7z" fill="#C4573F"/></svg>')}")`;
 $('sb-add').innerHTML=IC.plus+'Add paintings';$('fab').innerHTML=IC.plus+'<span>Add</span>';$('tb-upd').innerHTML=IC.ck+'<span>Update work</span>';document.querySelector('.gs').prepend(document.createRange().createContextualFragment(IC.search));
-/* a painting's tile: fish or lotus, by its theme, else the two take turns */
-const tile=(p,c)=>{const n=p.name;return `<span class="tile ${sold(p)?'sold':'s'+Math.min(c,3)}" aria-hidden="true">${line(/fish|matsya|machh/i.test(n)?FISH:/lotus|kamal|pond|flower/i.test(n)||p.n%2?LOTUS:FISH)}</span>`};
+/* a painting's tile: one framed picture for all, in the colour of its stage */
+const ART='<rect x="5" y="5" width="22" height="22" rx="2.5"/><rect x="9" y="9" width="14" height="14" rx="1"/><path d="M9 20.5l4.5-5 3.5 3.8 2-2 4 4"/><circle cx="18.8" cy="13" r="1.4"/>';
+const tile=(p,c)=>`<span class="tile ${sold(p)?'sold':'s'+Math.min(c,3)}" aria-hidden="true">${line(ART)}</span>`;
 
 /* ---------- data ----------
  A painting: {n, name, size, start, d:[sketch,color,border,finished], u}. d holds dates in order, '' = not done.
@@ -511,11 +512,13 @@ const nextNo=()=>Object.values(S().items).reduce((m,p)=>p.r?m:Math.max(m,p.n),0)
 const persist=()=>demo?lsSet(DKEY,demo):lsSet(KEY,real);
 
 /* ---------- paper and price ----------
- Kept apart from the paintings, in its own keys: {set:{l,w,rate,u}, log:{id:{id,q,date,note,x,g,c,u}}, hid, dirty}.
- log = paper bought, or given away when g:1, in full sheets (x:1 = deleted). c = rupees paid for that lot, 0 = not written. What is used, left and earned is always worked out from the
+ Kept apart from the paintings, in its own keys: {set:{l,w,rate,cost,u}, log:{id:{id,q,date,note,x,g,c,u}}, hid, dirty}.
+ log = paper bought, or given away when g:1, in full sheets (x:1 = deleted). set.cost = what one sheet costs to buy, the same for all stock.
+ c = rupees paid for that lot, from before there was one cost; only read while set.cost is missing. What is used, left and earned is always worked out from the
  paintings' sizes, never stored, so an edit, delete or undo cannot count anything twice. */
 const PKEY='mithila-paper-v1', PDKEY='mithila-paper-demo-v1', EPS=1e-6, LOW=2;
 const blankPaper=()=>({set:{l:30,w:22,rate:0,u:0},log:{},hid:false,dirty:false});
+const pset=(o,u)=>({l:+o.l,w:+o.w,rate:Math.max(0,+o.rate||0),...(o.cost==null?{}:{cost:Math.max(0,+o.cost||0)}),u});
 const okPaper=o=>o&&o.set&&o.log&&+o.set.l>0&&+o.set.w>0;
 let paper=lsGet(PKEY);if(!okPaper(paper))paper=blankPaper();
 let dpaper=demo?lsGet(PDKEY):null;
@@ -527,13 +530,13 @@ function paperSaved(){ver++;if(demo)lsSet(PDKEY,PP());else{paper.dirty=true;lsSe
 const nextU=o=>Math.max(Date.now(),(o?.u||0)+1);
 /* both return a function that undoes them */
 function putStock(e){const P=PP(),old=P.log[e.id]||{...e,x:1};const w=v=>{P.log[e.id]=entry(v,nextU(P.log[e.id]));paperSaved()};w(e);return()=>PP()===P&&w(old)}
-function putPrice(o){const P=PP(),old={...P.set};const w=v=>{P.set={l:v.l,w:v.w,rate:v.rate,u:nextU(P.set)};paperSaved()};w({...old,...o});return()=>PP()===P&&w(old)}
+function putPrice(o){const P=PP(),old={...P.set};const w=v=>{P.set=pset(v,nextU(P.set));paperSaved()};w({...old,...o});return()=>PP()===P&&w(old)}
 /* swap in a whole set of stock and price (import, reset). Real data only. */
 function replacePaper(set,list){
  const old={...paper.set},was=Object.values(paper.log).filter(e=>!e.x).map(e=>({...e}));
  for(const e of was)paper.log[e.id]={...e,x:1,u:nextU(e)};
  for(const e of list){const id=e.id||newEpoch();paper.log[id]=entry({...e,id,x:0},nextU(paper.log[id]))}
- paper.set={l:set.l,w:set.w,rate:set.rate,u:nextU(paper.set)};paperSaved();
+ paper.set=pset(set,nextU(paper.set));paperSaved();
  return()=>replacePaper(old,was);
 }
 /* join another copy: the newer change of each entry wins */
@@ -542,7 +545,7 @@ function mergePaper(o){
  for(const [id,e] of Object.entries(m.log||{}))if(!paper.log[id]||+e.u>paper.log[id].u){if(!(+e.q>0)||!okDate(e.date))continue;paper.log[id]=entry({...e,id},+e.u||0);ch=true}
  for(const id in paper.log)if(!m.log?.[id]||paper.log[id].u>+m.log[id].u)ahead=true;
  const t=m.set||{u:0};
- if(+t.u>paper.set.u&&+t.l>0&&+t.w>0){paper.set={l:+t.l,w:+t.w,rate:Math.max(0,+t.rate||0),u:+t.u};ch=true}else if(paper.set.u>(+t.u||0))ahead=true;
+ if(+t.u>paper.set.u&&+t.l>0&&+t.w>0){paper.set=pset(t,+t.u);ch=true}else if(paper.set.u>(+t.u||0))ahead=true;
  paper.dirty=ahead;if(ch)ver++;lsSet(PKEY,paper);return ch;
 }
 /* what a written size means. Anything not listed here is left alone and reported as "no size", never guessed */
@@ -570,11 +573,11 @@ const frac=t=>share(readSize(t),PP().set);
 let pmemo={};
 function money(){
  const k=ver+(demo?'d':'r');if(pmemo.k===k)return pmemo.v;
- const v={fed:0,given:0,paid:0,avg:0,noCost:0,used:0,fin:0,finN:0,finNo:0,none:[],day:{},val:{},soldN:0,sold:0,sday:{}};
+ const v={fed:0,given:0,paid:0,avg:0,used:0,fin:0,finN:0,finNo:0,none:[],day:{},val:{},soldN:0,sold:0,sday:{}};
  // fin = sheets finished and not sold yet, val = finished value per day, sold and sday = sale amounts as fixed on the day
- let pq=0;for(const e of stock()){v.fed+=e.q;if(e.c){v.paid+=e.c;pq+=e.q}else v.noCost++}
+ let pq=0;for(const e of stock()){v.fed+=e.q;if(e.c){v.paid+=e.c;pq+=e.q}}
  for(const e of stock(1))v.given+=e.q;
- v.avg=pq?v.paid/pq:0; // cost of one sheet, over the lots with an amount written
+ v.avg=PP().set.cost??(pq?v.paid/pq:0);v.paid=v.avg*v.fed; // cost of one sheet, the same for all
  for(const p of live()){const f=frac(p.size),d=p.d[3];v.used+=f;if(!f)v.none.push(p.n);if(d){v.finN++;v.day[d]=(v.day[d]||0)+f;v.val[d]=(v.val[d]||0)+(sold(p)?p.sa:f*PP().set.rate);
   if(sold(p)){v.soldN++;v.sold+=p.sa;const t=v.sday[p.sd]??={n:0,a:0};t.n++;t.a+=p.sa}else{v.fin+=f;if(!f)v.finNo++}}}
  v.left=v.fed-v.used-v.given;if(Math.abs(v.left)<EPS)v.left=0;
@@ -771,18 +774,18 @@ const emptyAll=()=>opening?opened():`<section class="card empty">${emptyArt}<h2>
 /* paintings whose size cannot be counted: offered once, then only mentioned in Settings and on the paper card */
 function sizeNote(){const n=money().none.length;return!n||PP().hid?'':`<section class="note" id="szn"><p><b>${n===1?'1 painting has':n+' paintings have'} no size.</b> Set a size so their paper and value are counted. Stages and dates will not change.</p><button class="btn pri" id="sza" data-a="asgAll">Set size</button><button class="x" id="szx" data-a="noteHide" aria-label="Hide this message">${IC.x}</button></section>`}
 function paperCard(){
- const m=money(),P=PP().set,any=m.fed||m.used||m.given,neg=m.left<0,low=any&&m.left<LOW,un=m.finN-m.soldN;
+ const m=money(),P=PP().set,any=m.fed||m.used||m.given,neg=m.left<0,low=any&&m.left<LOW,un=m.finN-m.soldN,Z=bySize().filter(g=>g.n);
  const why=!any?'Add the sheets you have to start counting.':!m.fed?'No stock added yet. Add the sheets you bought.':neg?'Stock is below zero. Add the sheets you bought.':low?'Stock is low. Under 2 sheets left.':'';
  return `<div class="duo"><section class="card paper lift${low?' low':''}${neg?' neg':''}" id="paper" aria-label="Paper stock">
- <div class="shd"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><span class="lbl">Paper stock remaining</span><button class="x" id="p-set" data-a="toPaper" aria-label="Edit paper stock, cost and rate">${IC.edit}</button></div>
+ <div class="shd"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><span class="lbl">Paper stock remaining</span><button class="x" id="p-set" data-a="toPaper" aria-label="Edit paper stock, cost and selling price">${IC.edit}</button></div>
  <p class="amt"><b class="big" id="pleft">${q2(m.left)}</b> sheets</p>
  <div><div class="bar meter" role="img" aria-label="${q2(m.left)} of ${shs(m.fed)} left"><i style="width:${m.fed?Math.max(0,Math.min(100,m.left/m.fed*100)):0}%"></i></div><p class="small ${why&&any?'warnt':'mute'}" id="pwhy">${why||`${q2(m.left)} of ${shs(m.fed)} left`}</p></div>
  <dl class="tri">${[['Added','padd',m.fed],['Used','pused',m.used],['Given','pgiven',m.given]].map(([l,i,v])=>`<div><dt>${l}</dt><dd id="${i}">${q2(v)}</dd></div>`).join('')}</dl><p class="small mute">Given means full sheets you gave to someone else.</p>
  <div class="btns same"><button class="btn pri" id="b-stk" data-a="stk">${IC.plus}Add stock</button><button class="btn" id="b-give" data-a="give">${IC.arr}Give paper</button></div></section>
  <section class="card total lift" id="total" aria-label="Total complete"><div class="shd"><span class="ic s3">${IC.rupee}</span><span class="lbl">Total complete</span></div>
  <p class="amt">${P.rate?`<b class="big" id="pval">${whole(m.fin*P.rate)}</b>`:'<b class="big none">No rate set</b>'}</p>
- <div><p><b id="pfin">${m.finN}</b> finished ${m.finN===1?'painting':'paintings'}${m.soldN?`, ${un} not sold yet`:''}</p>${P.rate?`<button class="link ratel" id="b-rate" data-a="rate" aria-label="Edit painting rate, now ${rs(P.rate)} per full sheet">${rs(P.rate)} per full sheet${IC.edit}</button>`:'<p class="small mute">Set the painting rate to see the value.</p>'}${m.finNo?`<p class="small mute">${m.finNo} without a size, not in the value.</p>`:''}${m.soldN?`<p class="small mute" id="psold">Sold so far: <b>${rs(m.sold)}</b>, ${plural(m.soldN)}</p>`:''}</div>
- ${!P.rate?`<div class="btns same"><button class="btn pri" id="b-rate" data-a="rate">${IC.rupee}Set painting rate</button></div>`:un?`<div class="btns same"><button class="btn pri" id="b-sold" data-a="sellAll">${IC.ck}Mark Sold</button></div>`:''}</section></div>`;
+ <div><p><b id="pfin">${m.finN}</b> finished ${m.finN===1?'painting':'paintings'}${m.soldN?`, ${un} not sold yet`:''}</p>${!P.rate?'<p class="small mute">Set the selling price to see the value.</p>':Z.length>1?`<ul class="zs" id="zs" aria-label="Total by size">${Z.slice(0,3).map(g=>`<li><span>${esc(g.name)}</span><span>${g.n} × ${rs(g.f*P.rate)}</span><b>${rs(g.n*g.f*P.rate)}</b></li>`).join('')}</ul>${Z.length>3?`<p class="small mute">${Z.length-3} more in Settings.</p>`:''}`:''}${m.finNo?`<p class="small mute">${m.finNo} without a size, not in the value.</p>`:''}${m.soldN?`<p class="small mute" id="psold">Sold so far: <b>${rs(m.sold)}</b>, ${plural(m.soldN)}</p>`:''}</div>
+ ${!P.rate?`<div class="btns same"><button class="btn pri" id="b-rate" data-a="rate">${IC.rupee}Set selling price</button></div>`:un?`<div class="btns same"><button class="btn pri" id="b-sold" data-a="sellAll">${IC.ck}Mark Sold</button></div>`:''}</section></div>`;
 }
 
 function dash(){
@@ -830,10 +833,16 @@ function nameText(p){
  n=n.replace(/\s+[-–—]\s*|\s*[–—]\s*/g,' — ');
  return n===n.toLowerCase()?n.replace(/(^|\s)\p{Ll}/gu,x=>x.toUpperCase()):n;
 }
+const sizeName=(t,z=readSize(t))=>{t=t.replace(/, \d+ per sheet$/,'').trim();return z.l&&!/cm|^a\d/i.test(t)?`${+z.l.toFixed(2)} × ${+z.w.toFixed(2)} in`:z.p===1&&!z.l?'Full sheet':z.p&&!z.l?z.p+'-piece size':t.replace(/\s*[x*]\s*/i,' × ')};
+/* every size in use with its own price. n = finished and not sold yet, so the parts add up to the dashboard total */
+function bySize(){
+ const G={};for(const p of live()){const z=readSize(p.size),f=frac(p.size);if(!f)continue;const k=(z.l?Math.max(z.l,z.w).toFixed(2)+'x'+Math.min(z.l,z.w).toFixed(2):'')+'/'+f.toFixed(6),g=G[k]??={name:sizeName(p.size,z),f,n:0,all:0};g.all++;if(cnt(p)===4&&!sold(p))g.n++}
+ return Object.values(G).sort((a,b)=>b.f-a.f||b.all-a.all);
+}
 function sizeChip(p){
- const z=readSize(p.size),f=frac(p.size),t=p.size.replace(/, \d+ per sheet$/,'').trim();
+ const z=readSize(p.size),f=frac(p.size),t=p.size.trim();
  if(!z)return `<span class="szc no"><span>${t?esc(t):'No size'}</span>${t?'<span>• not counted</span>':''}</span>`;
- const w=z.l&&!/cm|^a\d/i.test(t)?`${+z.l.toFixed(2)} × ${+z.w.toFixed(2)} in`:z.p===1&&!z.l?'Full sheet':z.p&&!z.l?z.p+'-piece size':esc(t.replace(/\s*[x*]\s*/i,' × '));
+ const w=esc(sizeName(p.size,z));
  return `<span class="szc"><span>${w}</span>${w==='Full sheet'?'':`<span>• ${part(f)} sheet</span>`}</span>`;
 }
 let ord='a',vis=[];
@@ -876,14 +885,14 @@ function mark(ns,D){
 }
 
 /* reports */
-const tbl=(rows,h,mon)=>`<table class="stack"><thead><tr><th scope="col">${h}</th>${STAGE.map((s,i)=>`<th scope="col">${s}</th>`).join('')}${mon?'<th scope="col">Finished value</th><th scope="col">Sold earning</th>':''}<th scope="col">Pending</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.l}</td>${r.c.map((v,i)=>`<td class="s${i}" data-l="${STAGE[i]}"><b class="${v?'':'z'}">${v}</b><small><span class="tl">Total </span>${r.t[i]}</small>${i===3&&!mon&&r.v&&r.c[3]?`<small class="ev">${r.v}</small>`:''}</td>`).join('')}${mon?`<td class="earn" data-l="Finished value"><span>${r.v||'No rate set'}</span></td><td class="earn so" data-l="Sold earning"><span>${rs(r.so.a)}${r.so.n?`<small>${r.so.n} sold</small>`:''}</span></td>`:''}<td><b class="pp${r.p?'':' z'}">${r.p}<span class="sr"> pending</span></b></td></tr>`).join('')}</tbody></table>`;
+const tbl=(rows,h,mon)=>`<table class="stack"><thead><tr><th scope="col">${h}</th>${STAGE.map((s,i)=>`<th scope="col">${s}</th>`).join('')}${mon?'<th scope="col">Finished value</th><th scope="col">Sold earning</th>':''}<th scope="col">Pending</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.l}</td>${r.c.map((v,i)=>`<td class="s${i}" data-l="${STAGE[i]}"><b class="${v?'':'z'}">${v}</b><small><span class="tl">Total </span>${r.t[i]}</small>${i===3&&!mon&&r.v&&r.c[3]?`<small class="ev">${r.v}</small>`:''}</td>`).join('')}${mon?`<td class="earn" data-l="Finished value"><span>${r.v||'No price set'}</span></td><td class="earn so" data-l="Sold earning"><span>${rs(r.so.a)}${r.so.n?`<small>${r.so.n} sold</small>`:''}</span></td>`:''}<td><b class="pp${r.p?'':' z'}">${r.p}<span class="sr"> pending</span></b></td></tr>`).join('')}</tbody></table>`;
 const chart=(b,lab)=>{const m=Math.max(1,...b.map(x=>x.v)),st=[1,2,5,10,20,25,50,100,200,500,1000,5000,1e5].find(s=>m/s<=4)||m,top=Math.ceil(m/st)*st;return `<div class="chart" role="group" aria-label="${lab}"><div class="grid" aria-hidden="true">${Array.from({length:top/st+1},(_,i)=>`<i style="bottom:${i*st/top*100}%"><span>${i*st}</span></i>`).join('')}</div>${b.map((x,i)=>{const e=x.d?'button':'div',h=x.v/top*100;return `<${e}${x.d?` id="ch${i}" data-a="day" data-d="${x.d}"`:' role="img" tabindex="0"'} class="col${x.on?' sel':''}${x.now?' now':''}" aria-label="${x.a}: ${x.v} finished"><span class="pl num"><i style="height:${x.v?Math.max(2,h):0}%"></i>${x.v?`<b style="bottom:${h}%">${x.v}</b>`:''}</span><small class="num">${x.l}</small><span class="tip">${x.a}<br><b>${x.v}</b> finished</span></${e}>`}).join('')}</div>`};
 const wk=p=>fmt(p.s)+' to '+fmt(p.e);
 const mo=(p,y)=>MON[+p.s.slice(5,7)-1]+(y?' '+p.s.slice(0,4):'');
 /* one period at a glance: done counts, totals after it, pending at its end */
 const strip=(t,sub,p,id,foot,when)=>`<section class="rep"${id?` id="${id}"`:''}><div class="head"><h2>${t}</h2>${sub}</div><div class="rcs">${STAGE.map((s,i)=>`<div class="card rc s${i}"><p class="rl"><span class="ic">${IC['s'+i]}</span><span class="lbl">${s}</span></p><p class="amt"><b class="big num${p.c[i]?'':' lo'}">${p.c[i]}</b> done ${when}</p>${p.t[i]!==p.c[i]?`<p class="small">Total so far <b class="num">${p.t[i]}</b></p>`:''}${i===3&&p.v?`<p class="ev">Value ${p.v}</p>`:''}${i===3&&p.so?.n?`<p class="small">Sold ${p.so.n} for <b class="num">${rs(p.so.a)}</b></p>`:''}</div>`).join('')}</div>
  <div class="card pe"><div class="rl"><span class="ic a">${IC.clock}</span><span class="lbl">Pending</span></div><p class="amt"><b class="big num">${p.p}</b> ${foot}</p><div class="pls"${id?' id="dayp"':''}>${p.p?p.w.map((v,i)=>v?`<span class="pl2 s${i}">${TODO[i]} <b class="num">${v}</b></span>`:'').join(''):'<span class="small">Nothing is waiting</span>'}</div></div></section>`;
-const soldCard=t=>{const m=money();return `<section class="card total" id="soldcard"><div class="shd"><span class="ic s3">${IC.rupee}</span><h2>Sold earning</h2></div><dl class="trio"><div class="wide"><dt class="lbl">Sold this month</dt><dd class="big" id="rmonth">${rs(t.a)}</dd><span class="small mute">${plural(t.n)}</span></div><div><dt class="lbl">Sold in total</dt><dd id="rsold">${rs(m.sold)}</dd><span class="small mute">${plural(m.soldN)}</span></div><div><dt class="lbl">Not sold yet</dt><dd id="runsold">${PP().set.rate?worth(m.fin):'No rate'}</dd><span class="small mute">${plural(m.finN-m.soldN)}</span></div></dl></section>`};
+const soldCard=t=>{const m=money();return `<section class="card total" id="soldcard"><div class="shd"><span class="ic s3">${IC.rupee}</span><h2>Sold earning</h2></div><dl class="trio"><div class="wide"><dt class="lbl">Sold this month</dt><dd class="big" id="rmonth">${rs(t.a)}</dd><span class="small mute">${plural(t.n)}</span></div><div><dt class="lbl">Sold in total</dt><dd id="rsold">${rs(m.sold)}</dd><span class="small mute">${plural(m.soldN)}</span></div><div><dt class="lbl">Not sold yet</dt><dd id="runsold">${PP().set.rate?worth(m.fin):'No price'}</dd><span class="small mute">${plural(m.finN-m.soldN)}</span></div></dl></section>`};
 function reports(){
  const tabs=`<div class="seg" role="tablist" aria-label="Report period">${[['d','Daily'],['w','Weekly'],['m','Monthly']].map(([k,n])=>`<button role="tab" id="tab-${k}" data-a="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>`;
  if(!live().length)return `<div class="rbar">${tabs}</div>`+emptyAll();
@@ -900,7 +909,7 @@ function reports(){
  const past=P.filter((p,i)=>i<2||p.e>=series().first),sub=p=>`<span class="small mute">${w?wk(p):mo(p,1)}</span>`;
  return `<div class="rbar">${tabs}</div>${strip(w?'This week':'This month',sub(P[0]),P[0],'','so far',w?'this week':'this month')}${w?'':soldCard(P[0].so)}${strip(w?'Previous week':'Previous month',sub(P[1]),P[1],'',`at the end of the ${w?'week':'month'}`,w?'that week':'that month')}
  <section class="card"><div class="head"><h2>Finished per ${w?'week':'month'}</h2><span class="small mute">${w?'Last 8 weeks, Monday to Sunday':'Last 6 months'}</span></div>${chart(bars.map((p,i)=>({v:p.c[3],now:i===bars.length-1,a:w?wk(p):mo(p,1),l:w?fmt(p.s).replace(/ (\w+).*/,'<br>$1'):mo(p)})),'Finished per period')}</section>
- <section class="card tcard"><div class="head"><h2>${w?'Week by week':'Month by month'}</h2>${note}</div>${tbl(past.map((p,i)=>({...p,l:L(p,i)})),w?'Week':'Month',!w)}${!w&&!PP().set.rate?'<button class="link" id="r-rate" data-a="rate">Set the painting rate to see finished value</button>':''}</section>`;
+ <section class="card tcard"><div class="head"><h2>${w?'Week by week':'Month by month'}</h2>${note}</div>${tbl(past.map((p,i)=>({...p,l:L(p,i)})),w?'Week':'Month',!w)}${!w&&!PP().set.rate?'<button class="link" id="r-rate" data-a="rate">Set the selling price to see finished value</button>':''}</section>`;
 }
 
 /* settings */
@@ -908,19 +917,20 @@ let histAll=false,giveAll=false;
 function settings(){
  const t=S().set.t,hd=(ic,n,c='m')=>`<div class="shd"><span class="ic ${c}">${ic}</span><h2>${n}</h2></div>`;
  const m=money(),P=PP().set,L=stock(),G=stock(1),neg=m.left<0;
- const rows=(L,all,g)=>`<ul class="hist">${L.slice(0,all?1e9:5).map(e=>{const w=(g?'paper given on ':'stock of ')+fmt(e.date,1),sub=[g?m.avg?'Cost '+rs(e.q*m.avg):'':e.c?`Paper cost ${rs(e.c)}, ${rs(e.c/e.q)} per sheet`:'Paper cost not added',esc(e.note)].filter(Boolean).join('<br>');return `<li><button class="hrow" id="h-${e.id}" data-a="stkEdit" data-id="${e.id}"><b>${g?'−':'+'}${q2(e.q)}<small>sheets</small></b><span>${fmt(e.date,1)}${sub?`<small>${sub}</small>`:''}</span></button><span class="ha"><button class="link" id="he-${e.id}" data-a="stkEdit" data-id="${e.id}" aria-label="Edit ${w}">${IC.edit}Edit</button><button class="link del" id="hx-${e.id}" data-a="stkDel" data-id="${e.id}" aria-label="Delete ${w}">${IC.bin}Delete</button></span></li>`}).join('')}</ul>`;
- const un=m.finN-m.soldN;
- return `<h2 class="sech" id="pp">Paper &amp; Price</h2><p class="mute">Three separate things. Changing one never changes the others.</p><section class="three" aria-label="Stock, paper cost and painting rate">
+ const rows=(L,all,g)=>`<ul class="hist">${L.slice(0,all?1e9:5).map(e=>{const w=(g?'paper given on ':'stock of ')+fmt(e.date,1),sub=[g?m.avg?'Cost '+rs(e.q*m.avg):'':'',esc(e.note)].filter(Boolean).join('<br>');return `<li><button class="hrow" id="h-${e.id}" data-a="stkEdit" data-id="${e.id}"><b>${g?'−':'+'}${q2(e.q)}<small>sheets</small></b><span>${fmt(e.date,1)}${sub?`<small>${sub}</small>`:''}</span></button><span class="ha"><button class="link" id="he-${e.id}" data-a="stkEdit" data-id="${e.id}" aria-label="Edit ${w}">${IC.edit}Edit</button><button class="link del" id="hx-${e.id}" data-a="stkDel" data-id="${e.id}" aria-label="Delete ${w}">${IC.bin}Delete</button></span></li>`}).join('')}</ul>`;
+ const un=m.finN-m.soldN,Z=bySize();
+ return `<h2 class="sech" id="pp">Paper &amp; Price</h2><p class="mute">Three separate things. Changing one never changes the others.</p><section class="three" aria-label="Stock, paper cost and selling price">
  <div class="card paper${neg||((m.fed||m.used||m.given)&&m.left<LOW)?' low':''}"><div class="shd"><span class="ic m">${IC.sheet}</span><h2>Stock quantity</h2></div><p class="amt"><b class="big">${q2(m.left)}</b> sheets left</p><p class="small mute">How many full sheets you have.</p><button class="btn" id="s-qty" data-a="qty">${L.length?IC.edit+'Edit stock':IC.plus+'Add stock'}</button></div>
- <div class="card cost"><div class="shd"><span class="ic a">${IC.file}</span><h2>Paper cost</h2></div><p class="amt"><b class="big${m.paid?'':' none'}">${m.paid?rs(m.paid):'Not added'}</b>${m.paid?' paid':''}</p><p class="small mute" id="spaid">What you paid to buy paper.${m.paid?` ${rs(m.avg)} per sheet.`:''}${m.noCost&&m.paid?` ${m.noCost===1?'1 stock entry has':m.noCost+' stock entries have'} no cost yet.`:''}</p><button class="btn" id="s-cost" data-a="cost"${L.length?'':' disabled'}>${IC.edit}${m.paid?'Edit':'Add'} paper cost</button></div>
- <div class="card total"><div class="shd"><span class="ic s3">${IC.rupee}</span><h2>Painting rate (per full sheet)</h2></div><p class="amt"><b class="big${P.rate?'':' none'}" id="srate">${P.rate?rs(P.rate):'Not set'}</b></p><p class="small mute">What finished work is worth. ${un===1?'1 finished painting':un+' finished paintings'}${m.soldN?' not sold yet':''} = ${shs(m.fin,'full sheet')}${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p><button class="btn pri" id="s-rate" data-a="rate">${IC.edit}${P.rate?'Edit':'Set'} rate</button></div></section>
+ <div class="card cost"><div class="shd"><span class="ic a">${IC.file}</span><h2>Paper cost (per full sheet)</h2></div><p class="amt"><b class="big${m.avg?'':' none'}" id="scost">${m.avg?rs(m.avg):'Not added'}</b></p><p class="small mute" id="spaid">What you pay to buy 1 sheet, the same for all your stock.${m.avg?` ${shs(m.fed)} = <b>${rs(m.paid)}</b>`:''}</p><button class="btn" id="s-cost" data-a="cost">${IC.edit}${m.avg?'Edit':'Add'} paper cost</button></div>
+ <div class="card total"><div class="shd"><span class="ic s3">${IC.rupee}</span><h2>Selling price (per full sheet)</h2></div><p class="amt"><b class="big${P.rate?'':' none'}" id="srate">${P.rate?rs(P.rate):'Not set'}</b></p><p class="small mute">What you sell work for. ${un===1?'1 finished painting':un+' finished paintings'}${m.soldN?' not sold yet':''} = ${shs(m.fin,'full sheet')}${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p><button class="btn pri" id="s-rate" data-a="rate">${IC.edit}${P.rate?'Edit':'Set'} selling price</button></div></section>
+ ${P.rate&&Z.length?`<section class="card total" id="zcard">${hd(IC.list,'Price for each size','s3')}<p class="small mute">Worked out from your selling price and how much of a full sheet each painting uses.</p><ul class="zs wide">${Z.map(g=>`<li><span>${esc(g.name)}${g.name==='Full sheet'?'':`<small>${part(g.f)} sheet</small>`}</span><span><b>${rs(g.f*P.rate)}</b> each</span><span>${g.n?`${g.n} finished = <b>${rs(g.n*g.f*P.rate)}</b>`:'None finished yet'}</span></li>`).join('')}</ul><p>Total not sold yet: <b id="ztot">${worth(m.fin)}</b></p></section>`:''}
  <div class="cols eq"><div>
  <section class="card">${hd(IC.sheet,'Stock history')}<dl class="trio"><div><dt class="lbl">Total added</dt><dd id="sfed">${q2(m.fed)}</dd></div><div><dt class="lbl">Used</dt><dd id="sused">${q2(m.used)}</dd></div><div><dt class="lbl">Given</dt><dd id="sgiven">${q2(m.given)}</dd></div><div class="${neg||((m.fed||m.used||m.given)&&m.left<LOW)?'low':''}"><dt class="lbl">Remaining</dt><dd id="sleft">${q2(m.left)}</dd></div></dl>
  <p class="small mute">In full sheets. Used is worked out from the size of every painting, so it always matches your list.${neg?' <b>Below zero: add the sheets you bought.</b>':''}</p>
  ${m.none.length?`<p class="small">${plural(m.none.length)} without a size, not counted. <button class="link small" id="s-asg" data-a="asgAll">Set size</button></p>`:''}
  <div class="btns"><button class="btn pri" id="s-stk" data-a="stk">${IC.plus}Add stock</button></div>
  ${L.length?`<div>${rows(L,histAll)}${L.length>5&&!histAll?`<button class="link small" id="h-all" data-a="histAll">Show all ${L.length} entries</button>`:''}</div>`:''}</section></div><div>
- <section class="card">${hd(IC.arr,'Paper given','a')}<p>${m.given?`<b id="sgiven2">${q2(m.given)} sheets</b> given${m.avg?`, cost <b id="sgcost">${rs(m.given*m.avg)}</b>`:''}`:'Full sheets you give away. They come out of your stock.'}</p>${m.given&&!m.avg?'<p class="small mute">Add your paper cost to see what this paper cost you.</p>':m.given?`<p class="small mute">Cost uses your average of ${rs(m.avg)} per sheet.</p>`:''}
+ <section class="card">${hd(IC.arr,'Paper given','a')}<p>${m.given?`<b id="sgiven2">${q2(m.given)} sheets</b> given${m.avg?`, cost <b id="sgcost">${rs(m.given*m.avg)}</b>`:''}`:'Full sheets you give away. They come out of your stock.'}</p>${m.given&&!m.avg?'<p class="small mute">Add your paper cost to see what this paper cost you.</p>':m.given?`<p class="small mute">Cost uses your paper cost of ${rs(m.avg)} per sheet.</p>`:''}
  <div class="btns"><button class="btn" id="s-give" data-a="give">${IC.arr}Give paper</button></div>${G.length?`<div><span class="lbl">Given history</span>${rows(G,giveAll,1)}${G.length>5&&!giveAll?`<button class="link small" id="g-all" data-a="giveAll">Show all ${G.length} entries</button>`:''}</div>`:''}</section>
  <section class="card">${hd(IC.set,'Full sheet size','s0')}<div class="fr two"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shl" data-pp="l" value="${P.l}" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shw" data-pp="w" value="${P.w}" autocomplete="off"></label></div><p class="small mute">For sizes in inches, the app works out how many whole pieces this sheet gives. Piece sizes (2, 8, 32) stay the same.</p></section></div></div>
  <h2 class="sech">Targets, backup and data</h2><div class="cols eq"><div>
@@ -929,7 +939,7 @@ function settings(){
  <details><summary>Import by pasting backup text</summary><label class="sr" for="pt">Backup text</label><textarea id="pt" placeholder="Paste the full backup text"></textarea><div class="btns" style="margin-top:10px"><button class="btn" id="pi" data-a="paste">Import this text</button></div></details>`}</section></div><div>
  <section class="card">${hd(IC.file,'Report file','s0')}<p class="mute">Ready for Excel or Google Sheets. The report has daily counts, totals, finished sizes and value. The painting list has each painting's size, paper, value and sale.</p><div class="btns"><button class="btn" id="cs" data-a="csv"${live().length?'':' disabled'}>Export report (CSV)</button><button class="btn" id="csp" data-a="csvList"${live().length?'':' disabled'}>Export painting list (CSV)</button></div></section>
  <section class="card">${hd(IC.rep,'Demo data','a')}<p class="mute">See how the reports look with ten weeks of sample work. It is kept apart from your own data.</p><div class="btns">${demo?'<button class="btn" id="cd3" data-a="demoOff">Clear demo data</button>':'<button class="btn" id="do" data-a="demoOn">Load demo data</button>'}</div></section>
- ${demo?'':`<section class="card danger">${hd(IC.bin,'Reset all data','')}<p>Removes every painting, date, target, stock entry and painting rate. You will be offered a backup first.</p><div class="btns"><button class="btn redl" id="rs" data-a="reset">Reset all data</button></div></section>`}</div></div>`;
+ ${demo?'':`<section class="card danger">${hd(IC.bin,'Reset all data','')}<p>Removes every painting, date, target, stock entry and selling price. You will be offered a backup first.</p><div class="btns"><button class="btn redl" id="rs" data-a="reset">Reset all data</button></div></section>`}</div></div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -967,7 +977,7 @@ const szEd=s=>`<div class="szed" role="group" aria-labelledby="szh"><div class="
 function calc(s,q,was,one){
  const f=frac(szOf(s)),m=money(),need=q*f-was,left=m.left-need;
  if(!f)return `<p class="calc none" id="calc" aria-live="polite">${one||'Size'} is not set yet. Without a size, paper and value are not counted.</p>`;
- return `<p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite">${[`${one?'This':'Each'} painting = <b>${part(f)} sheet</b>`,one?'':`${plural(q)} = <b>${shs(q*f,'full sheet')}</b>`,was?'':`Stock will reduce by <b>${shs(need)}</b>`,`Remaining stock: <b>${shs(left)}</b>`].filter(Boolean).map(x=>`<span>${x}</span>`).join(' <i aria-hidden="true">•</i> ')}${f>1+EPS?' <span>This size is bigger than a full sheet.</span>':''}</p>`;
+ return `<p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite">${[`${one?'This':'Each'} painting = <b>${part(f)} sheet</b>${PP().set.rate&&!(one&&sold(S().items[s.n]))?`, price <b>${worth(f)}</b>`:''}`,one?'':`${plural(q)} = <b>${shs(q*f,'full sheet')}</b>`,was?'':`Stock will reduce by <b>${shs(need)}</b>`,`Remaining stock: <b>${shs(left)}</b>`].filter(Boolean).map(x=>`<span>${x}</span>`).join(' <i aria-hidden="true">•</i> ')}${f>1+EPS?' <span>This size is bigger than a full sheet.</span>':''}</p>`;
 }
 /* what a sale would hold. Only finished paintings that are not sold yet can be sold, and only with a size */
 function saleOf(s){
@@ -1009,33 +1019,34 @@ function drawSheet(){
  }
  if(s.t==='rate'){
   const m=money(),v=+s.rv||0,un=m.finN-m.soldN;
-  h=shead('Painting rate')+`<label class="f">Painting rate per full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-z="rv" data-first value="${esc(s.rv)}" placeholder="e.g. 1200" autocomplete="off"></label>
+  h=shead('Selling price')+`<label class="f">Selling price for 1 full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-z="rv" data-first value="${esc(s.rv)}" placeholder="e.g. 1200" autocomplete="off"></label>
   <p class="calc" id="calc" aria-live="polite"><span>${plural(un)} finished and not sold = <b>${shs(m.fin,'full sheet')}</b></span> <i aria-hidden="true">•</i> <span>Value: <b>${rs(m.fin*v)}</b></span></p>
   <p class="small mute">Stock and paper cost do not change. Paintings already sold keep their amount.</p>
-  <div class="foot"><button class="btn pri" style="width:100%" id="ratego" data-a="rateGo">Save rate</button></div>`;
+  <div class="foot"><button class="btn pri" style="width:100%" id="ratego" data-a="rateGo">Save selling price</button></div>`;
  }
  if(s.t==='cost'){
-  const L=stock(),sum=L.reduce((a,e)=>a+(+(s.cs[e.id]??e.c)||0),0);
-  h=shead('Paper cost')+`<p class="mute">Write the total you paid for each stock entry. The number of sheets does not change.</p>${L.map(e=>`<label class="f">${shs(e.q)}, ${fmt(e.date,1)}${e.note?', '+esc(e.note):''}<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="ck-${e.id}" data-ck="${e.id}" value="${esc(s.cs[e.id]??(e.c||''))}" placeholder="Total paid in ₹" autocomplete="off"></label>`).join('')}
-  <p class="calc" id="calc" aria-live="polite">Total paper cost: <b>${rs(sum)}</b></p>
+  const v=+s.cv||0,m=money();
+  h=shead('Paper cost')+`<label class="f">What you pay for 1 full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="cost" data-z="cv" data-first value="${esc(s.cv)}" placeholder="e.g. 100" autocomplete="off"></label>
+  <p class="calc" id="calc" aria-live="polite"><span>${shs(m.fed)} bought × ${rs(v)} = <b>${rs(m.fed*v)}</b></span></p>
+  <p class="small mute">One cost for all your stock. The number of sheets and the selling price do not change.</p>
   <div class="foot"><button class="btn pri" style="width:100%" id="costgo" data-a="costGo">Save paper cost</button></div>`;
  }
  if(s.t==='sell'){
   const i=saleOf(s),D=s.date||today(),late=i.L.filter(p=>p.d[3]>D),ok=i.L.length&&!late.length&&(s.ed||PP().set.rate>0);
   h=shead(s.ed?'Edit sale':'Mark Sold')+(i.L.length?`<p class="calc" id="calc" aria-live="polite"><span><b>${plural(i.L.length)}</b></span> <i aria-hidden="true">•</i> <span><b>${shs(i.f,'full sheet')}</b></span> <i aria-hidden="true">•</i> <span><b>${rs(i.a)}</b></span>${s.ed?'':' <span>— mark as sold?</span>'}</p>`:'')+
   (i.no.length?`<p class="calc low">${i.no.length===1?'1 painting has':i.no.length+' paintings have'} no size, so the amount cannot be worked out. ${i.L.length?'They will not be marked sold now. ':''}<button class="link small" id="sellsz" data-a="sellSize">Set size</button></p>`:'')+
-  (s.ed||PP().set.rate?'':`<p class="calc low">The painting rate is not set. Set it first. <button class="link small" id="sellrt" data-a="rate">Set rate</button></p>`)+
+  (s.ed||PP().set.rate?'':`<p class="calc low">The selling price is not set. Set it first. <button class="link small" id="sellrt" data-a="rate">Set price</button></p>`)+
   dateRow(D,'Sold on')+(late.length?`<p class="err" role="alert">${ID(late[0].n)} was finished on ${fmt(late[0].d[3])}. Pick that day or later.</p>`:'')+
   `<label class="f">Buyer or note<input type="text" enterkeyhint="done" id="sby" data-f1="by" maxlength="80" value="${esc(s.by)}" placeholder="Optional" autocomplete="off"></label>
-  <p class="small mute">${s.ed?'The amount stays as it was on the day of sale.':"The amount is locked at today's rate and leaves the dashboard total. Paper stock does not change."}</p>
+  <p class="small mute">${s.ed?'The amount stays as it was on the day of sale.':"The amount is locked at today's selling price and leaves the dashboard total. Paper stock does not change."}</p>
   <div class="foot"><button class="btn pri" style="width:100%" id="sellgo" data-a="sellGo"${ok?'':' disabled'}>${s.ed?'Save':'Mark Sold'}</button></div>`;
  }
  if(s.t==='stk'){
-  const D=s.date||today(),q=+s.sq||0,old=s.id?PP().log[s.id]?.q||0:0,g=s.g,left=money().left+(g?old-q:q-old),paid=+s.sc||0;
+  const D=s.date||today(),q=+s.sq||0,old=s.id?PP().log[s.id]?.q||0:0,g=s.g,left=money().left+(g?old-q:q-old);
   h=shead(g?s.id?'Edit paper given':'Give paper':s.id?'Edit stock entry':'Add stock')+`<label class="f">How many full sheets?<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="8" id="sq" data-z="sq" value="${esc(s.sq)}" placeholder="e.g. 10" autocomplete="off"></label>
-  <div class="chips">${[1,5,10,20,50].map(v=>`<button class="chip" id="sq${v}" data-a="setsq" data-v="${v}" aria-pressed="${q===v}">${v}</button>`).join('')}</div>${g?'':`<label class="f">Paper cost: total you paid (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="sc" data-z="sc" value="${esc(s.sc)}" placeholder="Optional, for all these sheets" autocomplete="off"></label>`}${dateRow(D,'Date')}
+  <div class="chips">${[1,5,10,20,50].map(v=>`<button class="chip" id="sq${v}" data-a="setsq" data-v="${v}" aria-pressed="${q===v}">${v}</button>`).join('')}</div>${dateRow(D,'Date')}
   <label class="f">Note<input type="text" enterkeyhint="done" id="sn" data-f1="note" maxlength="80" value="${esc(s.note)}" placeholder="Optional" autocomplete="off"></label>
-  <p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite"><span>${g?'Remaining stock':'Stock will become'}: <b>${shs(left)}</b></span>${!g&&paid&&q?` <i aria-hidden="true">•</i> <span>1 sheet = <b>${rs(paid/q)}</b></span>`:''}${g&&q&&money().avg?` <i aria-hidden="true">•</i> <span>Cost: <b>${rs(q*money().avg)}</b></span>`:''}</p>
+  <p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite"><span>${g?'Remaining stock':'Stock will become'}: <b>${shs(left)}</b></span>${g&&q&&money().avg?` <i aria-hidden="true">•</i> <span>Cost: <b>${rs(q*money().avg)}</b></span>`:''}</p>
   <div class="foot btns">${s.id?`<button class="btn redl" id="sdel" data-a="stkDel" data-id="${s.id}">Delete</button>`:''}<button class="btn pri" style="flex:1" id="sgo" data-a="stkGo"${q>0?'':' disabled'}>${s.id?'Save':q>0?`${g?'Give':'Add'} ${+q} sheet${q===1?'':'s'}`:g?'Give paper':'Add stock'}</button></div>`;
  }
  if(s.t==='date')h=shead('Mark work done on')+dateRow(markD||today(),'Used for every stage you mark in this list')+`<button class="btn pri" id="ddone" data-a="close">Done</button>`;
@@ -1083,7 +1094,7 @@ function toast(m,undo){clearTimeout(tt);tfn=undo||null;$('toast').innerHTML=`<di
 
 /* ---------- backup ---------- */
 function backup(){return JSON.stringify({app:'mithila-painting-tracker',version:1,exportedAt:new Date().toISOString(),nextNumber:nextNo(),settings:{targets:{daily:real.set.t[0],weekly:real.set.t[1],monthly:real.set.t[2]}},
- paper:{sheet:{length:paper.set.l,width:paper.set.w},pricePerSheet:paper.set.rate,...Object.fromEntries([['stock',0],['given',1]].map(([k,g])=>[k,Object.values(paper.log).filter(e=>!e.x&&!e.g===!g).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(e=>({id:e.id,sheets:e.q,date:e.date,note:e.note,...(g?{}:{paid:e.c||0})}))]))},
+ paper:{sheet:{length:paper.set.l,width:paper.set.w},pricePerSheet:paper.set.rate,costPerSheet:paper.set.cost,...Object.fromEntries([['stock',0],['given',1]].map(([k,g])=>[k,Object.values(paper.log).filter(e=>!e.x&&!e.g===!g).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(e=>({id:e.id,sheets:e.q,date:e.date,note:e.note,...(g?{}:{paid:e.c||0})}))]))},
  paintings:live().sort((a,b)=>a.n-b.n).map(p=>({id:ID(p.n),name:p.name,size:p.size,start:p.start,sketch:p.d[0],color:p.d[1],border:p.d[2],finished:p.d[3],soldDate:p.sd||'',soldAmount:p.sd?p.sa:'',soldNote:p.sb||''}))},null,1)}
 function parse(txt){
  let j;try{j=JSON.parse(txt)}catch{throw 'This is not a backup file. Choose the .json file you exported from here.'}
@@ -1102,7 +1113,7 @@ function parse(txt){
  let pap=null;
  if(j.paper){const z=j.paper.sheet||{},L=[...(Array.isArray(j.paper.stock)?j.paper.stock:[]),...(Array.isArray(j.paper.given)?j.paper.given.map(e=>({...e,g:1})):[])];
   if(!(+z.length>0&&+z.width>0)||L.some(e=>!(+e?.sheets>0)||!okDate(e.date)))throw 'The paper stock in the backup is damaged. Nothing was changed.';
-  pap={set:{l:+z.length,w:+z.width,rate:Math.max(0,+j.paper.pricePerSheet||0)},list:L.map(e=>({id:/^[\w-]{1,40}$/.test(e.id)?e.id:newEpoch(),q:+e.sheets,g:e.g===1?1:0,c:+e.paid||0,date:e.date,note:String(e.note||'').slice(0,80)}))}}
+  pap={set:{l:+z.length,w:+z.width,rate:Math.max(0,+j.paper.pricePerSheet||0),cost:j.paper.costPerSheet},list:L.map(e=>({id:/^[\w-]{1,40}$/.test(e.id)?e.id:newEpoch(),q:+e.sheets,g:e.g===1?1:0,c:+e.paid||0,date:e.date,note:String(e.note||'').slice(0,80)}))}}
  const t=j.settings?.targets||{},num=v=>Math.max(0,Math.min(99999,Math.floor(+v||0)));
  return{items,set:{t:[num(t.daily),num(t.weekly),num(t.monthly)],bk:okDate(String(j.exportedAt).slice(0,10))?String(j.exportedAt).slice(0,10):''},count:j.paintings.length,pap};
 }
@@ -1117,7 +1128,7 @@ async function save(filename,data,what){
 function tryImport(txt){
  let r;try{r=parse(txt)}catch(e){toast(typeof e==='string'?e:'The backup could not be read');return}
  const n=live().length;
- ask({h:'Import this backup?',b:`It holds ${plural(r.count)}. ${n?`It replaces the ${plural(n)} you have now.`:'Your tracker is empty, so nothing is lost.'} ${r.pap?`Paper stock and painting rate are replaced too (${r.pap.list.length} stock ${r.pap.list.length===1?'entry':'entries'}).`:'It is an older backup without paper stock, so your stock and rate stay as they are.'}`,y:'Import',fn(){const u=replaceAll(r.items,r.set),v=r.pap?replacePaper(r.pap.set,r.pap.list):()=>{};toast(plural(r.count)+' restored',()=>{u();v();draw()})}});
+ ask({h:'Import this backup?',b:`It holds ${plural(r.count)}. ${n?`It replaces the ${plural(n)} you have now.`:'Your tracker is empty, so nothing is lost.'} ${r.pap?`Paper stock and selling price are replaced too (${r.pap.list.length} stock ${r.pap.list.length===1?'entry':'entries'}).`:'It is an older backup without paper stock, so your stock and prices stay as they are.'}`,y:'Import',fn(){const u=replaceAll(r.items,r.set),v=r.pap?replacePaper(r.pap.set,r.pap.list):()=>{};toast(plural(r.count)+' restored',()=>{u();v();draw()})}});
 }
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)tryImport(await f.text())});
 function csv(){
@@ -1168,19 +1179,19 @@ const A={
  asgPick(){const ns=money().none;goto('paintings');filter='nos';q='';sel=new Set(ns);render()},
  asgGo(){const z=szTyped(sheet);if(!z)return;const L=sheet.ns.map(n=>S().items[n]).filter(p=>p&&!p.x).map(p=>({...structuredClone(p),size:z}));closeSheet();const u=put(L);sel.clear();if(filter==='nos'&&!money().none.length)filter='all';draw();toast(`${z} set for ${plural(L.length)}`,()=>{u();draw()})},
  noteHide(){PP().hid=true;lsSet(demo?PDKEY:PKEY,PP());draw()},
- stk(){openSheet({t:'stk',sq:'',sc:'',note:'',date:''})},give(){openSheet({t:'stk',g:1,sq:'',note:'',date:''})},giveAll(){giveAll=true;draw()},stkEdit(e){const x=PP().log[e.dataset.id];openSheet({t:'stk',id:x.id,g:x.g,sc:x.c?String(x.c):'',sq:String(x.q),note:x.note,date:x.date===today()?'':x.date})},
+ stk(){openSheet({t:'stk',sq:'',note:'',date:''})},give(){openSheet({t:'stk',g:1,sq:'',note:'',date:''})},giveAll(){giveAll=true;draw()},stkEdit(e){const x=PP().log[e.dataset.id];openSheet({t:'stk',id:x.id,g:x.g,sq:String(x.q),note:x.note,date:x.date===today()?'':x.date})},
  setsq(e){sheet.sq=e.dataset.v;drawSheet()},
  stkGo(){const s=sheet,v=Math.round(+s.sq*1e4)/1e4;if(!(v>0))return;const m=money(),was=s.id?PP().log[s.id]?.q||0:0,left=m.left+was-v;
   if(s.g&&v>was&&left<-EPS)return ask({h:'Stock is low',b:`Stock is low — you are giving <b>${shs(v)}</b>, you have <b>${q2(m.left+was)}</b>.<br>If you continue, stock will show ${q2(left)} until you add more.`,y:'Give anyway',back:s,fn:()=>A.stkNow(s,v)});
   A.stkNow(s,v)},
- stkNow(s,v){const u=putStock({id:s.id||newEpoch(),q:v,date:s.date||today(),note:s.note.trim(),g:s.g,c:Math.round((+s.sc||0)*100)/100});closeSheet();draw();toast(s.id?s.g?'Paper given saved':'Stock entry saved':`${v} sheet${v===1?'':'s'} ${s.g?'given, taken out of stock':'added to stock'}`,()=>{u();draw()})},
+ stkNow(s,v){const u=putStock({id:s.id||newEpoch(),q:v,date:s.date||today(),note:s.note.trim(),g:s.g,c:s.id?(PP().log[s.id]?.c||0)*v/(PP().log[s.id]?.q||v):0});closeSheet();draw();toast(s.id?s.g?'Paper given saved':'Stock entry saved':`${v} sheet${v===1?'':'s'} ${s.g?'given, taken out of stock':'added to stock'}`,()=>{u();draw()})},
  stkDel(e){const u=putStock({...PP().log[e.dataset.id],x:1});closeSheet();draw();toast('Entry deleted',()=>{u();draw()})},
  histAll(){histAll=true;draw()},toPaper(){goto('backup')},
  rate(){openSheet({t:'rate',rv:PP().set.rate?String(PP().set.rate):'',back:sheet?.t==='sell'?sheet:null})},
- rateGo(){const s=sheet,v=Math.round((+s.rv||0)*100)/100,same=v===PP().set.rate,u=same?null:putPrice({rate:v});if(s.back)openSheet(s.back);else closeSheet();draw();if(!same)toast(v?`Painting rate is now ${rs(v)} per full sheet`:'Painting rate removed',()=>{u();draw();if(sheet)drawSheet()})},
+ rateGo(){const s=sheet,v=Math.round((+s.rv||0)*100)/100,same=v===PP().set.rate,u=same?null:putPrice({rate:v});if(s.back)openSheet(s.back);else closeSheet();draw();if(!same)toast(v?`Selling price is now ${rs(v)} per full sheet`:'Selling price removed',()=>{u();draw();if(sheet)drawSheet()})},
  qty(){const L=stock();if(L.length===1)A.stkEdit({dataset:{id:L[0].id}});else if(!L.length)A.stk();else{const h=$('h-'+L[0].id);h.closest('.card').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'});h.focus({preventScroll:true})}},
- cost(){openSheet({t:'cost',cs:{}})},
- costGo(){const us=[];for(const e of stock()){const c=Math.round((+(sheet.cs[e.id]??e.c)||0)*100)/100;if(c!==e.c)us.push(putStock({...e,c}))}closeSheet();draw();if(us.length)toast('Paper cost saved',()=>{us.forEach(u=>u());draw()})},
+ cost(){const a=money().avg;openSheet({t:'cost',cv:a?String(Math.round(a*100)/100):''})},
+ costGo(){const v=Math.round((+sheet.cv||0)*100)/100,same=v===Math.round(money().avg*100)/100,u=same?null:putPrice({cost:v});closeSheet();draw();if(!same)toast(v?`Paper cost is now ${rs(v)} per sheet`:'Paper cost removed',()=>{u();draw()})},
  sellAll(){goto('paintings');filter='4';q='';sel=new Set(live().filter(p=>cnt(p)===4&&!sold(p)).map(p=>p.n));render()},
  upd(){openSheet({t:'upd',q:[0,0,0,0],date:''})},
  inc(e){const k=e.dataset.k,b=+e.dataset.by;if(k==='q')sheet.q=Math.max(0,Math.min(500,sheet.q+b));else sheet.q[k]=Math.max(0,sheet.q[k]+b);drawSheet()},
@@ -1222,7 +1233,7 @@ const A={
  demoOn(){demo=makeDemo();dpaper=demoPaper(demo);lsSet(PDKEY,dpaper);demoHide=false;ver++;lsSet(DKEY,demo);goto('dashboard');toast('Demo data loaded')},
  demoHide(){demoHide=true;$('demo').innerHTML='';status();$('ttl').tabIndex=-1;$('ttl').focus({preventScroll:true})},
  demoOff(){demo=null;dpaper=null;ver++;lsSet(DKEY,null);lsSet(PDKEY,null);goto(V);toast('Demo data cleared. This is your own data.')},
- reset(){const n=live().length;ask({h:'Reset all data?',b:`This removes ${plural(n)} with all dates and targets, and your paper stock and painting rate. Export a backup first so you can bring it back.`,alt:'Export backup first',y:'Reset everything',red:1,fn(){const had=paper.set.u||Object.keys(paper.log).length,u=replaceAll({},{t:[0,0,0],bk:''}),v=had?replacePaper(blankPaper().set,[]):()=>{};toast('Everything was reset',()=>{u();v();draw()})}})},
+ reset(){const n=live().length;ask({h:'Reset all data?',b:`This removes ${plural(n)} with all dates and targets, and your paper stock and selling price. Export a backup first so you can bring it back.`,alt:'Export backup first',y:'Reset everything',red:1,fn(){const had=paper.set.u||Object.keys(paper.log).length,u=replaceAll({},{t:[0,0,0],bk:''}),v=had?replacePaper(blankPaper().set,[]):()=>{};toast('Everything was reset',()=>{u();v();draw()})}})},
  tundo(){const f=tfn;clearTimeout(tt);$('toast').innerHTML='';tfn=null;f&&f()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b)});
