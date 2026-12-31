@@ -85,15 +85,15 @@ body{font:var(--t-body)}
 button{font:var(--t-btn)}input{font:var(--t-input)}textarea{font:var(--t-code)}.info .id{font:var(--t-id)}
 h1{font:var(--t-h1);letter-spacing:var(--ls-h1)}
 h2,.upd .nm{font:var(--t-h3)}
-#dt,.empty h2,.strip .hd h2,.node>b,.pend li>b,.tile,.stepr button,.stepr input{font:var(--t-h2);letter-spacing:var(--ls-h2)}
+#dt,.sech,.trio dd,.empty h2,.strip .hd h2,.node>b,.pend li>b,.tile,.stepr button,.stepr input{font:var(--t-h2);letter-spacing:var(--ls-h2)}
 .logo b{font:var(--t-logo)}.hero h2{font:var(--t-hero)}.hero .hp b{font:var(--t-display)}
 .big,.ring b{font:var(--t-kpi);letter-spacing:var(--ls-h1)}.mini b{font:var(--t-h1);letter-spacing:var(--ls-h1)}
 .lbl,th,.logo small{font:var(--t-label);letter-spacing:var(--ls-label);text-transform:uppercase}
 .pp,.pill,.chip b,.col .pl b,.stack td::before{font:var(--t-label)}
-.small,.sub,#tdate,.stat,.dpill,.dpill button,.meta time,.tip,.mini div span,td small,td .date small,.bulk .sum small{font:var(--t-cap)}
+.small,.sub,#tdate,.stat,.dpill,.dpill button,.meta time,.tip,.mini div span,.hrow small,td small,td .date small,.bulk .sum small{font:var(--t-cap)}
 .logo i,.ring span,.grid span,.col small{font:var(--t-cap2)}
-.tgt p,td,.upd .all,.side .chipp{font:var(--t-small)}
-.chip,.info>span:last-child,.pend .lab,.node>span:not(.pp,.c),td .date,#toast div{font:var(--t-cell)}
+.calc,.note p,.earn span,.amt,.tgt p,td,.upd .all,.side .chipp{font:var(--t-small)}
+.hrow,.earn span,.chip,.info>span:last-child,.pend .lab,.node>span:not(.pp,.c),td .date,#toast div{font:var(--t-cell)}
 .go,.bulk button,.seg button,.pend button,.link,details summary,label.f,.chipp b,#toast button{font:var(--t-btn2)}
 nav button{font:var(--t-nav2)}
 .dpill button,.stat.warn,.upd .all u,.col.now small,.col.sel small,.info em{font-weight:var(--w-semi)}
@@ -192,6 +192,12 @@ main.in{animation:in .24s ease-out}@keyframes in{from{opacity:0;transform:transl
 .mini b{display:block}.mini div span{color:var(--ink2)}
 .tgt{display:grid;gap:8px}.tgt p{display:flex;justify-content:space-between;gap:8px}
 
+.note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;align-items:center;background:var(--amb);border-radius:16px;padding:12px 8px 14px 16px;color:var(--ambt)}
+.note .btn{grid-row:2;grid-column:1/-1;justify-self:start}.note .x{margin:0}
+.card.paper{padding:0;gap:0}.paper>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;padding:18px 16px;align-items:start}.paper>div+div{border-top:1px solid var(--line)}
+.paper .btn{grid-column:1/-1;justify-self:start}
+.amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:4px 0;color:var(--ink2)}.amt b{color:var(--ink)}.low .amt b,.warnt{color:var(--ambt)}
+
 /* ---------- paintings ---------- */
 .tools{position:sticky;top:var(--sat);z-index:10;background:var(--bg);margin:0 -16px;padding:8px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line)}
 .tools .btn{display:none}
@@ -246,7 +252,7 @@ textarea{min-height:110px}
 .rbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#F0E5D5;border-radius:99px;padding:4px}
 .seg button{border:0;background:none;min-height:44px;border-radius:99px;color:var(--ink2);padding:0 22px;transition:background .18s}
-.seg button[aria-selected=true]{background:var(--card);color:var(--pri);box-shadow:var(--sh)}
+.seg button:is([aria-selected=true],[aria-pressed=true]){background:var(--card);color:var(--pri);box-shadow:var(--sh)}
 .dnav{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:8px}.dnav .btn{padding:0}
 .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);padding:0;overflow:hidden}
 .strip>div{background:var(--card);padding:14px 16px;display:grid;gap:2px;align-content:start}
@@ -279,7 +285,15 @@ td .date{border:0;background:none;padding:0;text-align:left;min-height:44px;line
 /* ---------- settings ---------- */
 .shd{display:flex;align-items:center;gap:12px}
 label.f{display:grid;gap:6px}
-.fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sech{margin-top:4px}.cols+.sech{margin-top:16px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}.trio>div{background:var(--soft);border-radius:12px;padding:10px 12px}.trio dd{margin:2px 0 0}.trio .low{background:var(--amb)}.trio .low *{color:var(--ambt)}
+.trio dt{letter-spacing:var(--ls-h1)}
+.hist{list-style:none;margin:4px 0 0;padding:0}.hist li{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;border-top:1px solid var(--line)}.hist .x{margin:0;color:var(--ink2)}
+.hrow{border:0;background:none;padding:8px 0;min-height:48px;text-align:left;display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}.hrow small{display:block;color:var(--ink2);overflow-wrap:anywhere}
+.szed{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.seg.two{grid-template-columns:repeat(2,1fr)}.seg.two button{padding:0 8px}
+.pcs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.pcs .chip{padding:0}
+.calc{background:var(--soft);border-radius:12px;padding:12px 14px}.calc i{color:var(--mute)}.calc.low{background:var(--amb);color:var(--ambt)}.calc.none{color:var(--ink2)}
 .or{border-top:1px solid var(--line);padding-top:16px}
 details summary{min-height:44px;display:flex;align-items:center;color:var(--pri);cursor:pointer}
 .danger{background:var(--redbg);border-color:#F1CFCA;box-shadow:none}.danger .ic{--s:var(--red)}.danger .btn{background:#fff;border-color:#E3AFA9}
@@ -322,7 +336,7 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .top .ti,.top .sub{display:contents}.top .mark{grid-area:m}h1{grid-area:t}#tdate{grid-area:d;color:var(--ink2);white-space:nowrap}.stat{grid-area:s;overflow:hidden;white-space:nowrap}.top .btn{grid-area:b}
 }
 @media(max-width:699px){
- .bulk .sum{flex:1 1 60%}.bulk #bx{order:1}.bulk .main,.bulk #bdt,.bulk .del{order:2}.bulk .main{flex:1 0 auto}
+ .bulk .sum{flex:1 1 40%}.bulk #bsz,.bulk #bx{order:1}.bulk .main,.bulk #bdt,.bulk .del{order:2}.bulk .main{flex:1 0 auto}
  .tp{display:none}.info>span{white-space:normal}.info .mute{white-space:nowrap;display:inline-block}
  body.picking{--foot:calc(var(--dock) + 218px)}.shell{padding-bottom:var(--foot)}
  .stack thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
@@ -330,9 +344,12 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .stack td{border:0;padding:2px 0;text-align:left}
  .stack td:first-child{grid-column:1/4;align-self:center}.stack td:first-child br{display:none}.stack td:first-child>b{display:inline}
  .stack td:last-child{grid-row:1;grid-column:4;text-align:right;align-self:center}
+ .stack .earn{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
  .stack td:not(:first-child,:last-child)::before{content:attr(data-l);display:block;color:var(--s)}
 }
 @media(min-width:700px){
+ .paper{grid-template-columns:repeat(2,minmax(0,1fr))}.paper>div{padding:20px 24px}.paper>div+div{border-top:0;border-left:1px solid var(--line)}
+ .note{grid-template-columns:minmax(0,1fr) auto auto}.note .btn{grid-row:1;grid-column:2}
  .btns .btn{flex:0 0 auto}
  dialog[open]{justify-content:center}#sheet{width:520px;max-height:calc(100% - 24px);border-radius:22px;padding:22px 26px 24px}.foot{padding-bottom:22px}
  dialog[open] #sheet{animation:in .2s ease-out}
@@ -377,6 +394,7 @@ body.kb .foot{padding-bottom:10px}body.kb #sheet:not(:has(.foot)){padding-bottom
  .bulk{left:272px;bottom:24px}#toast{left:272px;bottom:24px}body.picking #toast{bottom:104px}
 }
 @media(max-width:379px){#tdate,.stat{font:var(--t-cap2)}.meta{grid-column:2/-1}}
+@media(min-width:1200px){.paper>div{grid-template-columns:auto minmax(0,1fr) auto}.paper .btn{grid-column:3;align-self:center}}
 @media(hover:none){button:active:not(:disabled){transform:scale(.97);opacity:.85}}
 @media(hover:hover){
  .btn:hover{background:var(--soft)}.btn.pri:hover{background:var(--pri2)}.btn.red:hover{background:#94201A}.hero .btn:hover{background:rgba(255,255,255,.18)}.hero .btn.pri:hover{background:var(--cream)}.side .btn:hover{background:#fff}
@@ -447,7 +465,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const I=(p)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const IC={dash:I('<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/>'),list:I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-4 2.5 3 1.5-2 2 3"/>'),rep:I('<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>'),set:I('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),ck:I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),x:I('<path d="M6 6l12 12M18 6L6 18"/>'),r:I('<path d="M9 5l7 7-7 7"/>'),l:I('<path d="M15 5l-7 7 7 7"/>'),plus:I('<path d="M12 5v14M5 12h14"/>'),
  s0:I('<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19 4 20zM13.5 7l3.5 3.5"/>'),s1:I('<path d="M12 4a8 8 0 1 0 0 16c1.5 0 2-1 1.5-2-.7-1.5.3-2.5 1.7-2.5H17a3 3 0 0 0 3-3C20 7.5 16.5 4 12 4z"/><path d="M8 12h.01M10 8h.01M14.5 8h.01"/>'),s2:I('<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M4 4l4 4M20 4l-4 4M4 20l4-4M20 20l-4-4"/>'),s3:I('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/>'),
- search:I('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>'),clock:I('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),arr:I('<path d="M5 12h14M13 6l6 6-6 6"/>'),edit:I('<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19 4 20z"/>'),bin:I('<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/>'),target:I('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>'),save:I('<path d="M12 4v10M8 10.5l4 4 4-4M5 16v3.5h14V16"/>'),file:I('<path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12h5M10 16h5"/>')};
+ search:I('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>'),clock:I('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),arr:I('<path d="M5 12h14M13 6l6 6-6 6"/>'),edit:I('<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19 4 20z"/>'),bin:I('<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/>'),sheet:I('<path d="M5 4h14v16H5zM5 12h14M12 4v16"/>'),rupee:I('<path d="M7 5h10M7 9.5h10M7 5h3.5a4.5 4.5 0 0 1 0 9H7l7 6"/>'),target:I('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>'),save:I('<path d="M12 4v10M8 10.5l4 4 4-4M5 16v3.5h14V16"/>'),file:I('<path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12h5M10 16h5"/>')};
 
 /* ---------- line art: logo mark, painting tiles, empty state ---------- */
 const FISH='<path d="M5.5 16c4.5-7 12-7 16.5 0-4.5 7-12 7-16.5 0zM22 16l5-4.5v9zM12.5 11.8q2.8 4.2 0 8.4M16 12.5q2 3.5 0 7"/><circle cx="9.5" cy="14.9" r=".7"/>';
@@ -479,6 +497,68 @@ const cnt=p=>p.d.findIndex(x=>!x)<0?4:p.d.findIndex(x=>!x);
 const nextNo=()=>Object.values(S().items).reduce((m,p)=>p.r?m:Math.max(m,p.n),0)+1;
 const persist=()=>demo?lsSet(DKEY,demo):lsSet(KEY,real);
 
+/* ---------- paper and price ----------
+ Kept apart from the paintings, in its own keys: {set:{l,w,rate,u}, log:{id:{id,q,date,note,x,u}}, hid, dirty}.
+ log = paper bought, in full sheets (x:1 = deleted). What is used, left and earned is always worked out from the
+ paintings' sizes, never stored, so an edit, delete or undo cannot count anything twice. */
+const PKEY='mithila-paper-v1', PDKEY='mithila-paper-demo-v1', EPS=1e-6, LOW=2;
+const blankPaper=()=>({set:{l:30,w:22,rate:0,u:0},log:{},hid:false,dirty:false});
+const okPaper=o=>o&&o.set&&o.log&&+o.set.l>0&&+o.set.w>0;
+let paper=lsGet(PKEY);if(!okPaper(paper))paper=blankPaper();
+let dpaper=demo?lsGet(PDKEY):null;
+const PP=()=>demo?(okPaper(dpaper)?dpaper:dpaper=demoPaper(demo)):paper;
+const stock=()=>Object.values(PP().log).filter(e=>!e.x).sort((a,b)=>b.date.localeCompare(a.date)||b.u-a.u);
+function paperSaved(){ver++;if(demo)lsSet(PDKEY,PP());else{paper.dirty=true;lsSet(PKEY,paper)}sync()}
+const nextU=o=>Math.max(Date.now(),(o?.u||0)+1);
+/* both return a function that undoes them */
+function putStock(e){const P=PP(),old=P.log[e.id]||{...e,x:1};const w=v=>{P.log[e.id]={id:v.id,q:v.q,date:v.date,note:v.note||'',x:v.x?1:0,u:nextU(P.log[e.id])};paperSaved()};w(e);return()=>PP()===P&&w(old)}
+function putPrice(o){const P=PP(),old={...P.set};const w=v=>{P.set={l:v.l,w:v.w,rate:v.rate,u:nextU(P.set)};paperSaved()};w({...old,...o});return()=>PP()===P&&w(old)}
+/* swap in a whole set of stock and price (import, reset). Real data only. */
+function replacePaper(set,list){
+ const old={...paper.set},was=Object.values(paper.log).filter(e=>!e.x).map(e=>({...e}));
+ for(const e of was)paper.log[e.id]={...e,x:1,u:nextU(e)};
+ for(const e of list){const id=e.id||newEpoch();paper.log[id]={id,q:e.q,date:e.date,note:e.note||'',x:0,u:nextU(paper.log[id])}}
+ paper.set={l:set.l,w:set.w,rate:set.rate,u:nextU(paper.set)};paperSaved();
+ return()=>replacePaper(old,was);
+}
+/* join another copy: the newer change of each entry wins */
+function mergePaper(o){
+ let ch=false,ahead=false;const m=o||{log:{},set:{u:0}};
+ for(const [id,e] of Object.entries(m.log||{}))if(!paper.log[id]||+e.u>paper.log[id].u){if(!(+e.q>0)||!okDate(e.date))continue;paper.log[id]={id,q:+e.q,date:e.date,note:String(e.note||''),x:e.x?1:0,u:+e.u||0};ch=true}
+ for(const id in paper.log)if(!m.log?.[id]||paper.log[id].u>+m.log[id].u)ahead=true;
+ const t=m.set||{u:0};
+ if(+t.u>paper.set.u&&+t.l>0&&+t.w>0){paper.set={l:+t.l,w:+t.w,rate:Math.max(0,+t.rate||0),u:+t.u};ch=true}else if(paper.set.u>(+t.u||0))ahead=true;
+ paper.dirty=ahead;if(ch)ver++;lsSet(PKEY,paper);return ch;
+}
+/* what a written size means. Anything not listed here is left alone and reported as "no size", never guessed */
+const ISO=[[33.11,46.81],[23.39,33.11],[16.54,23.39],[11.69,16.54],[8.27,11.69],[5.83,8.27],[4.13,5.83]];
+function readSize(t){
+ t=String(t||'').trim().toLowerCase().replace(/[×*]/g,'x').replace(/\s+/g,' ');let m;
+ if(/^full( (size|paper|sheet))?$/.test(t))return{p:1};
+ if((m=/^(\d{1,4}) ?-? ?(?:pieces?|pcs?)(?: size)?$/.exec(t)||/^1 ?\/ ?(\d{1,4})(?: (?:paper|sheet))?$/.exec(t))&&+m[1])return{p:+m[1]};
+ if(m=/^a([0-6])(?: size)?$/.exec(t))return{l:ISO[m[1]][0],w:ISO[m[1]][1]};
+ const N='(\\d+(?:\\.\\d+)?|\\.\\d+)',I='(?:"|″|”|in|inch|inches)';
+ if(m=new RegExp(`^${N} ?${I}? ?(?:x|by) ?${N} ?${I}?\\.?$`).exec(t))return+m[1]&&+m[2]?{l:+m[1],w:+m[2]}:null;
+ if(m=new RegExp(`^${N} ?(?:cm)? ?(?:x|by) ?${N} ?cm\\.?$`).exec(t))return+m[1]&&+m[2]?{l:+m[1]/2.54,w:+m[2]/2.54}:null;
+ return null;
+}
+/* share of one full sheet, 0 = size not known */
+const frac=t=>{const z=readSize(t);return!z?0:z.p?1/z.p:z.l*z.w/(PP().set.l*PP().set.w)};
+let pmemo={};
+function money(){
+ const k=ver+(demo?'d':'r');if(pmemo.k===k)return pmemo.v;
+ const v={fed:0,used:0,fin:0,finN:0,finNo:0,none:[],day:{}};
+ for(const e of stock())v.fed+=e.q;
+ for(const p of live()){const f=frac(p.size),d=p.d[3];v.used+=f;if(!f)v.none.push(p.n);if(d){v.finN++;v.fin+=f;v.day[d]=(v.day[d]||0)+f;if(!f)v.finNo++}}
+ v.left=v.fed-v.used;if(Math.abs(v.left)<EPS)v.left=0;
+ pmemo={k,v};return v;
+}
+const rs=v=>{const x=Math.round(v*100+EPS)/100;return'₹'+x.toLocaleString('en-IN',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})};
+const worth=f=>rs(f*PP().set.rate);
+const earned=(a,b)=>{let f=0;const D=money().day;for(const d in D)if(d>=a&&d<=b)f+=D[d];return PP().set.rate?worth(f):''};
+const q2=v=>{const t=(Math.round(Math.abs(v)*100+EPS)/100).toFixed(2);return(v<0&&+t?'−':'')+t};
+const part=f=>{const n=1/f;return n>=1&&Math.abs(n-Math.round(n))<1e-4?(Math.round(n)===1?'1':'1/'+Math.round(n)):String(+f.toFixed(f<.1?4:3))};
+
 /* put(items): the only way paintings change. Returns a function that undoes it. */
 function put(list){
  const s=S(), old=list.map(p=>s.items[p.n]?structuredClone(s.items[p.n]):{n:p.n,x:1,r:1});
@@ -503,11 +583,11 @@ function replaceAll(items,set){
 let col=null,confirmed=false,known=new Set(),busy=false,timer=0,wait=1500,mode=window.claude?.use?'wait':'local',opening=false;
 const chunk=n=>Math.floor(n/100);
 const docId=(e,k)=>'p-'+e+'-'+k;
-function sync(){if(demo&&!Object.keys(real.dirty).length&&!real.md)return status();clearTimeout(timer);timer=setTimeout(flush,350);status()}
+function sync(){if(demo&&!Object.keys(real.dirty).length&&!real.md&&!paper.dirty)return status();clearTimeout(timer);timer=setTimeout(flush,350);status()}
 async function flush(){
  if(!col||!confirmed||busy)return;
  const r=real,e=r.epoch;
- if(!Object.keys(r.dirty).length&&!r.md&&r.synced)return;
+ if(!Object.keys(r.dirty).length&&!r.md&&r.synced&&!paper.dirty)return;
  busy=true;let again=false;
  try{
   const groups={};for(const n in r.dirty)(groups[chunk(n)]??=[]).push(+n);
@@ -526,6 +606,7 @@ async function flush(){
    if(r.set.u===u)r.md=false;r.synced=true;r.prev=null;
    if(real===r)for(const id of [...known])if(id.startsWith('p-')&&!id.startsWith('p-'+e+'-')){known.delete(id);col.doc(id).delete().catch(()=>{})}
   }
+  if(paper.dirty){const now=()=>JSON.stringify([paper.set,paper.log]),sent=now();await col.doc('paper').set({set:{...paper.set},log:structuredClone(paper.log)});if(now()===sent){paper.dirty=false;lsSet(PKEY,paper)}}
   wait=1500;mode='cloud';
   if(real===r)lsSet(KEY,real);
  }catch(x){
@@ -533,7 +614,7 @@ async function flush(){
   else{mode=x?.code==='quota_exceeded'?'local':'retry';wait=Math.min(wait*2,60000);setTimeout(flush,wait)}
  }
  busy=false;status();
- if(col&&mode==='cloud'&&(again||real!==r||Object.keys(real.dirty).length||real.md))sync();
+ if(col&&mode==='cloud'&&(again||real!==r||Object.keys(real.dirty).length||real.md||paper.dirty))sync();
 }
 const clean=p=>{const q={n:+p.n,u:+p.u||0};if(p.x){q.x=1;if(p.r)q.r=1;return q}
  return{...q,name:String(p.name??''),size:String(p.size??''),start:okDate(p.start)?p.start:today(),d:[0,1,2,3].map(i=>okDate(p.d?.[i])?p.d[i]:'')}};
@@ -561,12 +642,13 @@ function onSnap(snap){
   for(const p of mine){n++;real.items[n]={...p,n,u:Date.now()};real.dirty[n]=1}
   ch=true;
  }
+ if(docs.paper||paper.set.u||Object.keys(paper.log).length)if(mergePaper(docs.paper))ch=true;
  const first=!confirmed;confirmed=true;mode='cloud';
  if(ch){ver++;lsSet(KEY,real)}
  if(first){opening=false}
  if(first||ch)soft();
  status();
- if(Object.keys(real.dirty).length||real.md||(!real.synced&&has))sync();
+ if(Object.keys(real.dirty).length||real.md||paper.dirty||(!real.synced&&has))sync();
 }
 let dl=null;
 async function connect(){
@@ -582,7 +664,7 @@ async function connect(){
  }catch{col=null;mode='local';if(opening){opening=false;soft()}status()}
 }
 function status(){
- const pend=Object.keys(real.dirty).length||real.md;let t='',w=false;
+ const pend=Object.keys(real.dirty).length||real.md||paper.dirty;let t='',w=false;
  if(!storeOK&&mode!=='cloud'){t='Not saving. Export a backup.';w=true}
  else if(mode==='cloud')t=pend?'Saving…':'Saved';
  else if(mode==='retry')t='Saved on this device. Will sync.';
@@ -655,6 +737,15 @@ const emptyArt=`<svg class="art" viewBox="0 0 120 76" aria-hidden="true"><g tran
 const opened=()=>`<section class="card empty">${emptyArt}<p class="mute">Opening your saved paintings…</p></section>`;
 const emptyAll=()=>opening?opened():`<section class="card empty">${emptyArt}<h2>No paintings yet</h2><p class="mute">Add today's batch and Mithilika starts counting from there.</p><button class="btn pri" id="e-add" data-a="add">${IC.plus}Add your first batch</button><button class="link" id="e-demo" data-a="demoOn">See it with demo data</button></section>`;
 
+/* paintings whose size cannot be counted: offered once, then only mentioned in Settings and on the paper card */
+function sizeNote(){const n=money().none.length;return!n||PP().hid?'':`<section class="note" id="szn"><p><b>${plural(n)} ka size set nahi hai.</b> Size doge tabhi unka paper aur price count hoga. Stage aur dates nahi badlenge.</p><button class="btn pri" id="sza" data-a="asgAll">Set size</button><button class="x" id="szx" data-a="noteHide" aria-label="Hide this message">${IC.x}</button></section>`}
+function paperCard(){
+ const m=money(),P=PP().set,any=m.fed||m.used,neg=m.left<0,low=any&&m.left<LOW;
+ const why=!any?'Add the sheets you have to start counting.':!m.fed?'No stock added yet. Add the sheets you bought.':neg?'Stock is below zero. Add the sheets you bought.':low?'Stock kam hai. Under 2 sheets left.':`${q2(m.fed)} added, ${q2(m.used)} used`;
+ return `<section class="card paper lift" id="paper" aria-label="Paper stock and finished value"><div class="${low?'low':''}"><span class="ic ${low?'a':'m'}">${IC.sheet}</span><div><span class="lbl">Paper stock bacha</span><p class="amt"><b class="big" id="pleft">${q2(m.left)}</b> sheet</p><p class="small ${low?'warnt':'mute'}" id="pwhy">${why}</p></div><button class="btn" id="b-stk" data-a="stk">${IC.plus}Add stock</button></div>
+ <div><span class="ic s3">${IC.rupee}</span><div><span class="lbl">Total complete</span><p class="amt"><span><b class="big" id="pfin">${m.finN}</b> ${m.finN===1?'painting':'paintings'}${P.rate?' <i aria-hidden="true">•</i>':''}</span>${P.rate?`<span><b class="big" id="pval">${worth(m.fin)}</b></span>`:''}</p><p class="small mute">${P.rate?`${rs(P.rate)} per full sheet`:'Set the price per full sheet to see the value.'}${m.finNo?`. ${m.finNo} without a size, not in the value.`:''}</p></div>${P.rate?'':'<button class="btn" id="b-rate" data-a="toRate">Set price</button>'}</div></section>`;
+}
+
 function dash(){
  const T=today(),r=series().now,has=live().length;
  if(!has)return emptyAll();
@@ -664,10 +755,11 @@ function dash(){
  const g=[c[3],periods('w',1)[0].c[3],periods('m',1)[0].c[3]],t=S().set.t;
  const tg=['Today','This week','This month'].map((n,i)=>t[i]>0?`<div class="tgt"><p><span>${n}</span><span class="num"><b>${g[i]}</b> of ${t[i]}, ${Math.round(g[i]/t[i]*100)}%</span></p><div class="bar g" role="progressbar" aria-label="${n} target" aria-valuemin="0" aria-valuemax="${t[i]}" aria-valuenow="${Math.min(g[i],t[i])}"><i style="width:${Math.min(100,g[i]/t[i]*100)}%"></i></div></div>`:'').join('');
  const pc=Math.floor(r.t[3]/r.n*100),dp=r.p-y.p,ad=r.n-y.n;
- return `<section class="hero"><div><h2>Today's work</h2><p class="small">${dayName(T)}, ${fmt(T,1)}</p><div class="hp">${N('hp',r.p)}<p>pending</p></div></div>
+ return `${sizeNote()}<section class="hero"><div><h2>Today's work</h2><p class="small">${dayName(T)}, ${fmt(T,1)}</p><div class="hp">${N('hp',r.p)}<p>pending</p></div></div>
  <div class="ring" role="img" aria-label="${r.t[3]} of ${r.n} finished, ${pc} percent"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/>${pc?`<circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-pc}"/>`:''}</svg><b>${pc}%</b><span>${r.t[3]} of ${r.n}<br>finished</span></div>
  <div class="btns"><button class="btn pri" id="b-upd" data-a="upd">${IC.ck}Update work</button><button class="btn" id="b-add" data-a="add">${IC.plus}Add paintings</button></div><div class="motif" aria-hidden="true"></div></section>
  <section class="kpis" aria-label="Overall count">${[['p','Pending',r.p,'a',IC.clock,dp?`${dp>0?'+':'−'}${Math.abs(dp)} since yesterday`:'Same as yesterday'],['f','Finished',r.t[3],'s3',IC.s3,c[3]?`+${c[3]} finished today`:'None finished today'],['n','Total',r.n,'m',IC.list,ad?`+${ad} added today`:'None added today']].map(([k,l,v,cl,ic,d])=>`<div class="card kpi lift"><span class="ic ${cl}">${ic}</span><span class="lbl">${k==='p'?'<span class="tp">Total </span>':''}${l}</span>${N(k,v,'b','big')}<span class="small mute">${d}</span></div>`).join('')}</section>
+ ${paperCard()}
  <div class="cols"><div>
  <section class="card lift"><h2>Pipeline</h2><div class="pipe">${STAGE.map((s,i)=>`<div class="node s${i}${tops.includes(i)?' hot':''}"><span class="c">${IC['s'+i]}</span>${N('d'+i,r.t[i])}<span>${s}</span>${tops.includes(i)?`<span class="pp">${tops.length>1?'Most waiting':'Bottleneck'}</span>`:''}${!i&&r.w[0]?`<span class="small">${r.w[0]} to start</span>`:''}</div>`).join('')}${[1,2,3].map(i=>`<div class="wire s${i}" style="left:calc(56px + ${i-1}*(100% - 56px)/3)"><i style="width:${r.t[i-1]?r.t[i]/r.t[i-1]*100:0}%"></i><b class="pp${r.w[i]?'':' z'}"><span data-n="g${i}">${r.w[i]}</span><span class="sr"> waiting for ${PEND[i]}</span></b></div>`).join('')}</div>
  <p class="small mute">Numbers on the line are waiting for the next stage.</p></section>
@@ -681,36 +773,37 @@ function dash(){
 
 /* paintings */
 const FILT=[['all','All'],...TODO.map((t,i)=>[String(i),t]),['4','Finished']];
+const NOS=['nos','No size'];
 function matches(){
  const w=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
  return live().filter(p=>{const h=(ID(p.n)+' '+p.name+' '+p.size).toLowerCase();return w.every(x=>h.includes(x))});
 }
 function paints(){
  if(!live().length)return emptyAll();
- return `<div class="tools"><label class="sea"><span class="sr">Search paintings</span>${IC.search}<input type="search" id="q" placeholder="Search ID, name or size" value="${esc(q)}" autocomplete="off" autocorrect="off" enterkeyhint="search"></label><button class="btn pri" id="b-add" data-a="add">${IC.plus}Add paintings</button>
+ return `${sizeNote()}<div class="tools"><label class="sea"><span class="sr">Search paintings</span>${IC.search}<input type="search" id="q" placeholder="Search ID, name or size" value="${esc(q)}" autocomplete="off" autocorrect="off" enterkeyhint="search"></label><button class="btn pri" id="b-add" data-a="add">${IC.plus}Add paintings</button>
  <div class="chips" id="chips" role="group" aria-label="Filter by stage"></div></div><section id="pl" aria-label="Paintings"></section>`;
 }
 let vis=[];
 const DONE=['Not started','Sketched','Colored','Border done','Finished'];
 function plist(){
  if(!$('pl'))return;
- const m=matches(),f=x=>x==='all'?m:m.filter(p=>cnt(p)===+x);
+ const m=matches(),f=x=>x==='all'?m:x==='nos'?m.filter(p=>!frac(p.size)):m.filter(p=>cnt(p)===+x),tabs=filter==='nos'||f('nos').length?[...FILT,NOS]:FILT;
  vis=f(filter).sort((a,b)=>filter==='all'||filter==='4'?b.n-a.n:a.n-b.n);
  for(const n of [...sel])if(!vis.some(p=>p.n===n))sel.delete(n);
- const open=vis.filter(p=>cnt(p)<4||filter==='4'||filter==='all'),D=markD||today();
+ const open=vis.filter(p=>cnt(p)<4||filter==='4'||filter==='all'||filter==='nos'),D=markD||today();
  keep(()=>{
- $('chips').innerHTML=FILT.map(([k,n])=>`<button class="chip" id="f-${k}" data-a="filt" data-f="${k}" aria-pressed="${k===filter}">${n} <b class="num">${f(k).length}</b></button>`).join('');
+ $('chips').innerHTML=tabs.map(([k,n])=>`<button class="chip" id="f-${k}" data-a="filt" data-f="${k}" aria-pressed="${k===filter}">${n} <b class="num">${f(k).length}</b></button>`).join('');
  $('pl').innerHTML=!vis.length?`<div class="card empty">${emptyArt}<h2>${q?'Nothing matches your search':'Nothing here right now'}</h2><button class="btn" id="showall" data-a="showAll">Show all paintings</button></div>`:
  `<div class="lhead"><label class="ck"><input type="checkbox" id="sa" data-a="selAll"${open.length&&open.every(p=>sel.has(p.n))?' checked':''}><span class="sr">Select all shown</span></label><span class="small mute">${sel.size?sel.size+' selected':'Select all '+vis.length}</span><button class="chip when${markD?' d':''}" id="wd" data-a="pickD">Date: ${markD?fmt(D):'Today'}</button></div>`+
- vis.slice(0,shown).map(p=>{const c=cnt(p),id=ID(p.n),nm=[p.name,p.size].filter(Boolean);return `<div class="row${sel.has(p.n)?' on':''}"><label class="ck"><input type="checkbox" id="c${p.n}" data-a="sel" data-n1="${p.n}"${sel.has(p.n)?' checked':''}><span class="sr">Select ${id}</span></label>${tile(p)}
- <button class="info" id="i${p.n}" data-a="open" data-n1="${p.n}"><span class="id">${id}</span><span>${nm.length?`<em>${esc(nm[0])}</em>${nm[1]?` <span class="mute">${esc(nm[1])}</span>`:''}`:'<em class="none">No name</em>'}</span></button>
+ vis.slice(0,shown).map(p=>{const c=cnt(p),id=ID(p.n),nm=[p.name,p.size].filter(Boolean),fr=frac(p.size);return `<div class="row${sel.has(p.n)?' on':''}"><label class="ck"><input type="checkbox" id="c${p.n}" data-a="sel" data-n1="${p.n}"${sel.has(p.n)?' checked':''}><span class="sr">Select ${id}</span></label>${tile(p)}
+ <button class="info" id="i${p.n}" data-a="open" data-n1="${p.n}"><span class="id">${id}</span><span>${nm.length?`<em>${esc(nm[0])}</em>${nm[1]?` <span class="mute">${esc(nm[1])}</span>`:''}`:'<em class="none">No name</em>'} <span class="mute">${fr?part(fr)+' paper':p.size?'(size not counted)':'No size'}</span></span></button>
  <div class="meta"><span class="acts2"><button id="e${p.n}" data-a="open" data-n1="${p.n}" aria-label="Edit ${id}">${IC.edit}</button><button class="del" id="x${p.n}" data-a="del1" data-n1="${p.n}" aria-label="Delete ${id}">${IC.bin}</button></span><span class="pill s${c?c-1:9}">${DONE[c]}</span><button class="prog" id="s${p.n}" aria-label="Stages of ${id}: ${STAGE.map((g,i)=>g+' '+(i<c?fmt(p.d[i]):'not done')).join(', ')}">${[0,1,2,3].map(i=>`<i class="s${i}${i<c?' y':''}"></i>`).join('')}<span class="tip">${STAGE.map((g,i)=>`<span>${g}<u>${i<c?fmt(p.d[i]):'not yet'}</u></span>`).join('')}</span></button><time>${fmt(c?p.d[c-1]:p.start)}</time></div>
  ${c<4?`<button class="go s${c}" id="g${p.n}" data-a="mark" data-n1="${p.n}" aria-label="Mark ${id} ${STAGE[c]} done">${IC.ck}${STAGE[c]==='Finished'?'Finish':STAGE[c]}</button>`:'<span class="go" style="visibility:hidden" aria-hidden="true"></span>'}</div>`}).join('')+
  (vis.length>shown?`<button class="link" style="margin:8px auto" id="more" data-a="more">Show ${Math.min(60,vis.length-shown)} more of ${vis.length-shown}</button>`:'');
  const s=[0,0,0,0,0];for(const n of sel)s[cnt(S().items[n])]++;
  const can=sel.size-s[4],kinds=s.slice(0,4).filter(Boolean).length,k=s.findIndex(Boolean);
  document.body.classList.toggle('picking',sel.size>0);
- $('bulk').innerHTML=sel.size?`<div class="bulk" role="region" aria-label="Selected paintings"><span class="sum"><b class="num">${sel.size}</b> selected${kinds>1?` <small>${s.slice(0,4).map((v,i)=>v?v+' '+TODO[i].toLowerCase():'').filter(Boolean).join(', ')}</small>`:''}</span><button class="main" id="bm" data-a="bulk"${can?'':' disabled'}>${IC.ck}${kinds===1?k===3?'Mark Finished':`Mark ${STAGE[k]} done`:'Mark next stage'}</button><button id="bdt" data-a="pickD" aria-label="Date for these updates: ${markD?fmt(D):'today'}">${markD?fmt(D):'Today'}</button><button class="del" id="bd" data-a="bulkDel">Delete</button><button id="bx" data-a="selNone">Clear</button></div>`:'';
+ $('bulk').innerHTML=sel.size?`<div class="bulk" role="region" aria-label="Selected paintings"><span class="sum"><b class="num">${sel.size}</b> selected${kinds>1?` <small>${s.slice(0,4).map((v,i)=>v?v+' '+TODO[i].toLowerCase():'').filter(Boolean).join(', ')}</small>`:''}</span><button class="main" id="bm" data-a="bulk"${can?'':' disabled'}>${IC.ck}${kinds===1?k===3?'Mark Finished':`Mark ${STAGE[k]} done`:'Mark next stage'}</button><button id="bdt" data-a="pickD" aria-label="Date for these updates: ${markD?fmt(D):'today'}">${markD?fmt(D):'Today'}</button><button id="bsz" data-a="asgSel">Size</button><button class="del" id="bd" data-a="bulkDel">Delete</button><button id="bx" data-a="selNone">Clear</button></div>`:'';
  });
 }
 /* mark next stage for a list; keeps order of dates, never skips */
@@ -727,41 +820,52 @@ function mark(ns,D){
 }
 
 /* reports */
-const tbl=(rows,h)=>`<table class="stack"><thead><tr><th scope="col">${h}</th>${STAGE.map((s,i)=>`<th scope="col">${s}</th>`).join('')}<th scope="col">Pending</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.l}</td>${r.c.map((v,i)=>`<td class="s${i}" data-l="${STAGE[i]}"><b class="${v?'':'z'}">${v}</b><small><span class="sr">total </span>${r.t[i]}</small></td>`).join('')}<td><b class="pp${r.p?'':' z'}">${r.p}<span class="sr"> pending</span></b></td></tr>`).join('')}</tbody></table>`;
+const tbl=(rows,h,mon)=>`<table class="stack"><thead><tr><th scope="col">${h}</th>${STAGE.map((s,i)=>`<th scope="col">${s}</th>`).join('')}${mon?'<th scope="col">Earning</th>':''}<th scope="col">Pending</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.l}</td>${r.c.map((v,i)=>`<td class="s${i}" data-l="${STAGE[i]}"><b class="${v?'':'z'}">${v}</b><small><span class="sr">total </span>${r.t[i]}</small>${i===3&&!mon&&r.v&&r.c[3]?`<small class="ev">${r.v}</small>`:''}</td>`).join('')}${mon?`<td class="earn" data-l="Earning"><span>${r.v||'No price set'}</span></td>`:''}<td><b class="pp${r.p?'':' z'}">${r.p}<span class="sr"> pending</span></b></td></tr>`).join('')}</tbody></table>`;
 const chart=(b,lab)=>{const m=Math.max(1,...b.map(x=>x.v)),st=[1,2,5,10,20,25,50,100,200,500,1000,5000,1e5].find(s=>m/s<=4)||m,top=Math.ceil(m/st)*st;return `<div class="chart" role="group" aria-label="${lab}"><div class="grid" aria-hidden="true">${Array.from({length:top/st+1},(_,i)=>`<i style="bottom:${i*st/top*100}%"><span>${i*st}</span></i>`).join('')}</div>${b.map((x,i)=>{const e=x.d?'button':'div',h=x.v/top*100;return `<${e}${x.d?` id="ch${i}" data-a="day" data-d="${x.d}"`:' role="img" tabindex="0"'} class="col${x.on?' sel':''}${x.now?' now':''}" aria-label="${x.a}: ${x.v} finished"><span class="pl num"><i style="height:${x.v?Math.max(2,h):0}%"></i>${x.v?`<b style="bottom:${h}%">${x.v}</b>`:''}</span><small class="num">${x.l}</small><span class="tip">${x.a}<br><b>${x.v}</b> finished</span></${e}>`}).join('')}</div>`};
 const wk=p=>fmt(p.s)+' to '+fmt(p.e);
 const mo=(p,y)=>MON[+p.s.slice(5,7)-1]+(y?' '+p.s.slice(0,4):'');
 /* one period at a glance: done counts, totals after it, pending at its end */
-const strip=(t,sub,p,id,foot)=>`<section class="card strip"${id?` id="${id}"`:''}><div class="hd"><h2>${t}</h2>${sub}</div>${STAGE.map((s,i)=>`<div class="s${i} st"><span class="lbl"><span class="dot"></span>${s}</span><b class="big num${p.c[i]?'':' lo'}">${p.c[i]}</b><span class="small mute">Total <b class="num">${p.t[i]}</b></span></div>`).join('')}<div class="pe"><span class="lbl">Pending</span><b class="big num">${p.p}</b><span class="small mute">${foot}</span></div></section>`;
+const strip=(t,sub,p,id,foot)=>`<section class="card strip"${id?` id="${id}"`:''}><div class="hd"><h2>${t}</h2>${sub}</div>${STAGE.map((s,i)=>`<div class="s${i} st"><span class="lbl"><span class="dot"></span>${s}</span><b class="big num${p.c[i]?'':' lo'}">${p.c[i]}</b><span class="small mute">Total <b class="num">${p.t[i]}</b></span>${i===3&&p.v?`<span class="small mute ev">Value ${p.v}</span>`:''}</div>`).join('')}<div class="pe"><span class="lbl">Pending</span><b class="big num">${p.p}</b><span class="small mute">${foot}</span></div></section>`;
 function reports(){
  const tabs=`<div class="seg" role="tablist" aria-label="Report period">${[['d','Daily'],['w','Weekly'],['m','Monthly']].map(([k,n])=>`<button role="tab" id="tab-${k}" data-a="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>`;
  if(!live().length)return `<div class="rbar">${tabs}</div>`+emptyAll();
  const T=today(),note='<p class="small mute">Top number: done in that period. Below it: total so far.</p>';
  if(tab==='d'){
-  const D=repD||T,r=at(D),rows=[...series().rows].reverse();
+  const D=repD||T,r={...at(D),v:earned(D,D)},rows=[...series().rows].reverse();
   return `<div class="rbar">${tabs}<div class="dnav"><button class="btn" id="dp" data-a="step" data-s="-1" aria-label="Previous day">${IC.l}</button><div><label class="sr" for="rd">Report date</label><input type="date" id="rd" value="${D}" min="2000-01-01" max="${T}"></div><button class="btn" id="dn" data-a="step" data-s="1" aria-label="Next day"${D>=T?' disabled':''}>${IC.r}</button></div></div>
   ${strip(`${dayName(D)}, ${fmt(D,1)}`,D===T?'<span class="small mute">Today</span>':'<button class="link small" id="dt0" data-a="day" data-d="">Go to today</button>',r,'daytab',`<span id="dayp">${r.p?'At end of day: '+r.w.map((v,i)=>v?`${PEND[i]} ${v}`:'').filter(Boolean).join(', '):'Nothing was waiting'}</span>`)}
   <section class="card"><div class="head"><h2>Finished, last 14 days</h2><span class="small mute">Tap a day to open its report</span></div>${chart(Array.from({length:14},(_,i)=>{const d=add(T,i-13),n=U(d).getUTCDate();return{d,v:at(d).c[3],on:d===D&&d!==T,now:d===T,a:dayName(d).slice(0,3)+', '+fmt(d),l:n+(i===0||n===1?'<br>'+MON[U(d).getUTCMonth()]:'')}}),'Finished per day')}</section>
-  <section class="card tcard"><div class="head"><h2>Day by day</h2>${note}</div>${tbl(rows.slice(0,hist).map((r,i)=>({...r,l:`<button class="date" id="hd${i}" data-a="day" data-d="${r.d}">${fmt(r.d)}<br> <small>${dayName(r.d)}</small></button>`})),'Date')}${rows.length>hist?`<button class="link" id="hm" data-a="hist">Show older days</button>`:''}</section>`;
+  <section class="card tcard"><div class="head"><h2>Day by day</h2>${note}</div>${tbl(rows.slice(0,hist).map((r,i)=>({...r,v:earned(r.d,r.d),l:`<button class="date" id="hd${i}" data-a="day" data-d="${r.d}">${fmt(r.d)}<br> <small>${dayName(r.d)}</small></button>`})),'Date')}${rows.length>hist?`<button class="link" id="hm" data-a="hist">Show older days</button>`:''}</section>`;
  }
- const w=tab==='w',P=periods(tab,w?8:6),bars=P.slice(0,w?8:6).reverse();
+ const w=tab==='w',P=periods(tab,w?8:6).map(p=>({...p,v:earned(p.s,p.e)})),bars=P.slice(0,w?8:6).reverse();
  const L=(p,i)=>w?`<b>${fmt(p.s)}</b> <small>to ${fmt(p.e)}</small>`:`<b>${mo(p)}</b> <small>${p.s.slice(0,4)}</small>`;
  const past=P.filter((p,i)=>i<2||p.e>=series().first),sub=p=>`<span class="small mute">${w?wk(p):mo(p,1)}</span>`;
  return `<div class="rbar">${tabs}</div>${strip(w?'This week':'This month',sub(P[0]),P[0],'','So far')}${strip(w?'Previous week':'Previous month',sub(P[1]),P[1],'',`At the end of the ${w?'week':'month'}`)}
  <section class="card"><div class="head"><h2>Finished per ${w?'week':'month'}</h2><span class="small mute">${w?'Last 8 weeks, Monday to Sunday':'Last 6 months'}</span></div>${chart(bars.map((p,i)=>({v:p.c[3],now:i===bars.length-1,a:w?wk(p):mo(p,1),l:w?fmt(p.s).replace(/ (\w+).*/,'<br>$1'):mo(p)})),'Finished per period')}</section>
- <section class="card tcard"><div class="head"><h2>${w?'Week by week':'Month by month'}</h2>${note}</div>${tbl(past.map((p,i)=>({...p,l:L(p,i)})),w?'Week':'Month')}</section>`;
+ <section class="card tcard"><div class="head"><h2>${w?'Week by week':'Month by month'}</h2>${note}</div>${tbl(past.map((p,i)=>({...p,l:L(p,i)})),w?'Week':'Month',!w)}${!w&&!PP().set.rate?'<button class="link" id="r-rate" data-a="toRate">Set the price per full sheet to see monthly earning</button>':''}</section>`;
 }
 
 /* settings */
+let histAll=false;
 function settings(){
  const t=S().set.t,hd=(ic,n,c='m')=>`<div class="shd"><span class="ic ${c}">${ic}</span><h2>${n}</h2></div>`;
- return `<div class="cols eq"><div>
+ const m=money(),P=PP().set,L=stock(),neg=m.left<0;
+ return `<h2 class="sech" id="pp">Paper &amp; Price</h2><div class="cols eq"><div>
+ <section class="card">${hd(IC.sheet,'Paper stock')}<dl class="trio"><div><dt class="lbl">Total fed</dt><dd id="sfed">${q2(m.fed)}</dd></div><div><dt class="lbl">Used</dt><dd id="sused">${q2(m.used)}</dd></div><div class="${neg||((m.fed||m.used)&&m.left<LOW)?'low':''}"><dt class="lbl">Remaining</dt><dd id="sleft">${q2(m.left)}</dd></div></dl>
+ <p class="small mute">In full sheets. Used is worked out from the size of every painting, so it always matches your list.${neg?' <b>Below zero: add the sheets you bought.</b>':''}</p>
+ ${m.none.length?`<p class="small">${plural(m.none.length)} without a size, not counted. <button class="link small" id="s-asg" data-a="asgAll">Set size</button></p>`:''}
+ <div class="btns"><button class="btn pri" id="s-stk" data-a="stk">${IC.plus}Add stock</button></div>
+ ${L.length?`<div><span class="lbl">Stock history</span><ul class="hist">${L.slice(0,histAll?1e9:5).map(e=>`<li><button class="hrow" id="h-${e.id}" data-a="stkEdit" data-id="${e.id}"><b>+${q2(e.q)}</b><span>${fmt(e.date,1)}${e.note?`<small>${esc(e.note)}</small>`:''}</span></button><button class="x" data-a="stkEdit" data-id="${e.id}" aria-label="Edit stock of ${fmt(e.date,1)}">${IC.edit}</button><button class="x" id="hx-${e.id}" data-a="stkDel" data-id="${e.id}" aria-label="Delete stock of ${fmt(e.date,1)}">${IC.bin}</button></li>`).join('')}</ul>${L.length>5&&!histAll?`<button class="link small" id="h-all" data-a="histAll">Show all ${L.length} entries</button>`:''}</div>`:''}</section></div><div>
+ <section class="card">${hd(IC.rupee,'Price','s3')}<label class="f">Price per full sheet (₹)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="10" id="rate" data-pp="rate" value="${P.rate||''}" placeholder="e.g. 1200" autocomplete="off"></label>
+ <p class="small mute">Only finished paintings count. Changing the price updates every value, past months too.</p><p>${m.finN===1?'1 finished painting':m.finN+' finished paintings'} = ${q2(m.fin)} full sheets${P.rate?` = <b id="sval">${worth(m.fin)}</b>`:''}</p></section>
+ <section class="card">${hd(IC.set,'Full sheet size','s0')}<div class="fr two"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shl" data-pp="l" value="${P.l}" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="shw" data-pp="w" value="${P.w}" autocomplete="off"></label></div><p class="small mute">Sizes written in inches are compared with this sheet. Piece sizes (2, 8, 32) stay the same.</p></section></div></div>
+ <h2 class="sech">Targets, backup and data</h2><div class="cols eq"><div>
  <section class="card">${hd(IC.target,'Finished targets','s3')}<p class="mute">Optional. Leave a box empty and it stays off the dashboard.</p><div class="fr">${['Daily','Weekly','Monthly'].map((n,i)=>`<label class="f">${n}<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="5" id="t${i}" data-t1="${i}" value="${t[i]||''}" placeholder="None" autocomplete="off"></label>`).join('')}</div></section>
  <section class="card">${hd(IC.save,'Backup')}${demo?'<p>Backup, import and reset work on your own data. Clear the demo data first.</p><div class="btns"><button class="btn" id="cd2" data-a="demoOff">Clear demo data</button></div>':`<p class="mute" id="where">${whereText()}</p><div class="btns"><button class="btn pri" id="ex" data-a="exp">Export backup</button><button class="btn" id="im" data-a="imp">Import backup</button></div><p class="small mute">${real.set.bk?'Last backup '+fmt(real.set.bk,1):'No backup exported yet'}</p>
  <details><summary>Import by pasting backup text</summary><label class="sr" for="pt">Backup text</label><textarea id="pt" placeholder="Paste the full backup text"></textarea><div class="btns" style="margin-top:10px"><button class="btn" id="pi" data-a="paste">Import this text</button></div></details>`}</section></div><div>
- <section class="card">${hd(IC.file,'Report file','s0')}<p class="mute">Daily counts, running totals and pending, ready for Excel or Google Sheets.</p><div class="btns"><button class="btn" id="cs" data-a="csv"${live().length?'':' disabled'}>Export report (CSV)</button></div></section>
+ <section class="card">${hd(IC.file,'Report file','s0')}<p class="mute">Ready for Excel or Google Sheets. The report has daily counts, totals, finished sizes and value. The painting list has each painting's size, paper and value.</p><div class="btns"><button class="btn" id="cs" data-a="csv"${live().length?'':' disabled'}>Export report (CSV)</button><button class="btn" id="csp" data-a="csvList"${live().length?'':' disabled'}>Export painting list (CSV)</button></div></section>
  <section class="card">${hd(IC.rep,'Demo data','a')}<p class="mute">See how the reports look with ten weeks of sample work. It is kept apart from your own data.</p><div class="btns">${demo?'<button class="btn" id="cd3" data-a="demoOff">Clear demo data</button>':'<button class="btn" id="do" data-a="demoOn">Load demo data</button>'}</div></section>
- ${demo?'':`<section class="card danger">${hd(IC.bin,'Reset all data','')}<p>Removes every painting, date and target. You will be offered a backup first.</p><div class="btns"><button class="btn redl" id="rs" data-a="reset">Reset all data</button></div></section>`}</div></div>`;
+ ${demo?'':`<section class="card danger">${hd(IC.bin,'Reset all data','')}<p>Removes every painting, date, target, stock entry and price. You will be offered a backup first.</p><div class="btns"><button class="btn redl" id="rs" data-a="reset">Reset all data</button></div></section>`}</div></div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -785,14 +889,30 @@ function plan(qty,D){
  }
  return{out,ch:[...ch.values()]};
 }
+/* ---------- size entry ----------
+ The size is saved as words in the painting ("32-piece size", "15 × 11 in"), so it reads well everywhere and older backups still work. */
+const szInit=t=>{const z=readSize(t);return{osz:z||t?t:'',tch:false,sm:z?.l?'i':'p',pc:z?.p?String(z.p):'',il:z?.l?String(+z.l.toFixed(2)):'',iw:z?.l?String(+z.w.toFixed(2)):''}};
+const szTyped=s=>s.sm==='p'?(+s.pc>=1?+s.pc===1?'Full sheet':+s.pc+'-piece size':''):+s.il>0&&+s.iw>0?`${+s.il} × ${+s.iw} in`:'';
+const szOf=s=>s.tch?szTyped(s):s.osz||'';
+const szEd=s=>`<div class="szed" role="group" aria-labelledby="szh"><div class="head"><span class="lbl" id="szh">Size</span>${s.osz&&!readSize(s.osz)&&!s.tch?`<span class="small mute">Now: ${esc(s.osz)}</span>`:''}</div>
+ <div class="seg two"><button type="button" id="szmp" data-a="szm" data-m="p" aria-pressed="${s.sm==='p'}">Pieces per sheet</button><button type="button" id="szmi" data-a="szm" data-m="i" aria-pressed="${s.sm==='i'}">Inches</button></div>
+ ${s.sm==='p'?`<div class="pcs" id="szp">${[1,2,4,8,16,32].map(v=>`<button type="button" class="chip" id="sz${v}" data-a="szp" data-v="${v}" aria-pressed="${+s.pc===v}">${v===1?'Full':v}</button>`).join('')}</div><label class="f">Or any number of pieces<input type="text" inputmode="numeric" enterkeyhint="done" maxlength="4" id="szc" data-z="pc" value="${esc(s.pc)}" placeholder="e.g. 12" autocomplete="off"></label>`
+ :`<div class="fr two" id="szi"><label class="f">Length (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="szl" data-z="il" value="${esc(s.il)}" placeholder="e.g. 15" autocomplete="off"></label><label class="f">Width (in)<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="6" id="szw" data-z="iw" value="${esc(s.iw)}" placeholder="e.g. 11" autocomplete="off"></label></div>`}</div>`;
+/* q paintings of this size, taking the place of 'was' sheets already counted */
+function calc(s,q,was,one){
+ const f=frac(szOf(s)),m=money(),need=q*f-was,left=m.left-need;
+ if(!f)return `<p class="calc none" id="calc" aria-live="polite">${one||'Size'} abhi set nahi hai. Bina size ke paper aur price count nahi hoga.</p>`;
+ return `<p class="calc${left<-EPS?' low':''}" id="calc" aria-live="polite">${[`${one?'Yeh':'Har'} painting = <b>${part(f)} paper</b>`,one?'':`${plural(q)} = <b>${q2(q*f)} full paper</b>`,was?'':`Stock se <b>${q2(need)} sheet</b> minus hoga`,`Stock bachega: <b>${q2(left)} sheet</b>`].filter(Boolean).map(x=>`<span>${x}</span>`).join(' <i aria-hidden="true">•</i> ')}${f>1+EPS?' <span>Yeh size full sheet se bada hai.</span>':''}</p>`;
+}
 function drawSheet(){
  const s=sheet;if(!s)return;let h='';
  if(s.t==='add'){
   const n=nextNo(),D=s.date||today(),opts=k=>[...new Set(live().map(p=>p[k]).filter(Boolean))].slice(-30).map(v=>`<option value="${esc(v)}">`).join('');
   h=shead('Add paintings')+`<div class="upd" style="border:0;padding:0"><span class="nm">How many?</span>${stepper('aq',s.q,500,'paintings to add','q')}</div>
   <div class="chips">${[1,5,10,20].map(v=>`<button class="chip" id="aq${v}" data-a="setq" data-v="${v}" aria-pressed="${s.q===v}">${v}</button>`).join('')}</div>
+  ${szEd(s)}${calc(s,s.q,0)}
   <label class="f">Name or theme <input type="text" enterkeyhint="done" id="an" data-f1="name" maxlength="80" list="ln" value="${esc(s.name)}" placeholder="Optional, e.g. Fish pair" autocomplete="off"></label>
-  <label class="f">Size <input type="text" enterkeyhint="done" id="as" data-f1="size" maxlength="40" list="ls" value="${esc(s.size)}" placeholder="Optional, e.g. 11 x 15 in" autocomplete="off"></label><datalist id="ln">${opts('name')}</datalist><datalist id="ls">${opts('size')}</datalist>
+  <datalist id="ln">${opts('name')}</datalist>
   ${dateRow(D,'Start date')}<p class="err" role="alert">${esc(s.err||'')}</p>
   <div class="foot"><button class="btn pri" style="width:100%" id="ago" data-a="addGo"${s.q?'':' disabled'}>${s.q?`Add ${ID(n)}${s.q>1?' to '+ID(n+s.q-1):''}`:'Add'}</button></div>`;
  }
@@ -806,11 +926,26 @@ function drawSheet(){
   const p=S().items[s.n];if(!p||p.x)return closeSheet();const c=cnt(p),T=today();
   h=shead(ID(p.n))+`<div>${STAGE.map((g,i)=>`<div class="stg s${i}"><span class="m${i<c?' y':''}">${i<c?IC.ck:''}</span><span><b>${g}</b>${i===c-1?`<br><button class="link small" style="min-height:32px;padding:0" id="und" data-a="undo1">Undo ${g}</button>`:''}</span>${i<c?`<span><label class="sr" for="sg${i}">${g} date</label><input type="date" id="sg${i}" data-sg="${i}" value="${p.d[i]}" min="${i?p.d[i-1]:'2000-01-01'}" max="${p.d[i+1]||T}"></span>`:i===c?`<button class="go s${i}" id="o-go" data-a="mark1">${IC.ck}Done</button>`:'<span></span>'}</div>`).join('')}</div>
   <p class="err" role="alert" id="oerr">${esc(s.err||'')}</p>
-  <form id="ef" class="or" style="display:grid;gap:14px"><label class="f">Name or theme<input type="text" enterkeyhint="done" id="en" maxlength="80" value="${esc(s.name)}" data-f1="name" autocomplete="off"></label><div class="fr" style="grid-template-columns:1fr 1fr"><label class="f">Size<input type="text" enterkeyhint="done" id="es" maxlength="40" value="${esc(s.size)}" data-f1="size" autocomplete="off"></label><label class="f">Start date<input type="date" id="ed" value="${s.start}" data-f1="start" min="2000-01-01" max="${p.d[0]||T}"></label></div>
+  <form id="ef" class="or" style="display:grid;gap:14px"><label class="f">Name or theme<input type="text" enterkeyhint="done" id="en" maxlength="80" value="${esc(s.name)}" data-f1="name" autocomplete="off"></label>${szEd(s)}${calc(s,1,frac(p.size),'Is painting ka size')}<div><label class="f">Start date<input type="date" id="ed" value="${s.start}" data-f1="start" min="2000-01-01" max="${p.d[0]||T}"></label></div>
   <div class="btns foot"><button class="btn redl" type="button" id="odel" data-a="del1">Delete</button><button class="btn pri" style="flex:1" id="osv">Save details</button></div></form>`;
  }
+ if(s.t==='asg'){
+  const L=s.ns.map(n=>S().items[n]).filter(p=>p&&!p.x),was=L.reduce((a,p)=>a+frac(p.size),0),odd=[...new Set(L.filter(p=>p.size&&!frac(p.size)).map(p=>p.size))],t=szTyped(s),f=frac(t),left=money().left-L.length*f+was;
+  h=shead('Set size')+`<p><b>${plural(L.length)}</b> ka size ek saath set hoga. Stage aur dates nahi badlenge.${odd.length?` Abhi likha hai: ${esc(odd.slice(0,3).join(', '))}${odd.length>3?' …':''}.`:''}</p>${szEd({...s,osz:''})}
+  <p class="calc${f?left<-EPS?' low':'':' none'}" id="calc" aria-live="polite">${f?`<span>Har painting = <b>${part(f)} paper</b></span> <i aria-hidden="true">•</i> <span>${plural(L.length)} = <b>${q2(L.length*f)} full paper</b></span> <i aria-hidden="true">•</i> <span>Stock bachega: <b>${q2(left)} sheet</b></span>`:'Upar size chuno.'}</p>
+  ${s.all?`<button class="link" style="justify-self:start" id="asgp" data-a="asgPick">Choose paintings one by one</button>`:''}
+  <div class="foot"><button class="btn pri" style="width:100%" id="asgo" data-a="asgGo"${t?'':' disabled'}>${t?`Set ${t} for ${L.length}`:'Set size'}</button></div>`;
+ }
+ if(s.t==='stk'){
+  const D=s.date||today(),q=+s.sq||0,old=s.id?PP().log[s.id]?.q||0:0;
+  h=shead(s.id?'Edit stock':'Add stock')+`<label class="f">How many full sheets?<input type="text" inputmode="decimal" enterkeyhint="done" maxlength="8" id="sq" data-z="sq" value="${esc(s.sq)}" placeholder="e.g. 10" autocomplete="off"></label>
+  <div class="chips">${[1,5,10,20,50].map(v=>`<button class="chip" id="sq${v}" data-a="setsq" data-v="${v}" aria-pressed="${q===v}">${v}</button>`).join('')}</div>${dateRow(D,'Date')}
+  <label class="f">Note<input type="text" enterkeyhint="done" id="sn" data-f1="note" maxlength="80" value="${esc(s.note)}" placeholder="Optional" autocomplete="off"></label>
+  <p class="calc" id="calc" aria-live="polite">Stock ho jayega: <b>${q2(money().left+q-old)} sheet</b></p>
+  <div class="foot btns">${s.id?`<button class="btn redl" id="sdel" data-a="stkDel" data-id="${s.id}">Delete</button>`:''}<button class="btn pri" style="flex:1" id="sgo" data-a="stkGo"${q>0?'':' disabled'}>${s.id?'Save':q>0?`Add ${+q} sheet${q===1?'':'s'}`:'Add stock'}</button></div>`;
+ }
  if(s.t==='date')h=shead('Mark work done on')+dateRow(markD||today(),'Used for every stage you mark in this list')+`<button class="btn pri" id="ddone" data-a="close">Done</button>`;
- if(s.t==='ask')h=shead(s.h)+`<p>${s.b}</p><div class="btns">${s.alt?`<button class="btn pri" data-first id="aalt" data-a="exp">${s.alt}</button>`:''}<button class="btn" id="ano" data-a="close"${s.alt?'':' data-first'}>Cancel</button><button class="btn ${s.red?'red':'pri'}" id="ayes" data-a="yes">${s.y}</button></div>`;
+ if(s.t==='ask')h=shead(s.h)+`<p>${s.b}</p><div class="btns">${s.alt?`<button class="btn pri" data-first id="aalt" data-a="exp">${s.alt}</button>`:''}<button class="btn" id="ano" data-a="${s.back?'back':'close'}"${s.alt?'':' data-first'}>Cancel</button><button class="btn ${s.red?'red':'pri'}" id="ayes" data-a="yes">${s.y}</button></div>`;
  if(s.t==='text')h=shead(s.h)+`<p>${s.b}</p><textarea id="tx" readonly aria-label="File contents">${esc(s.data)}</textarea><button class="btn pri" id="cp" data-a="copy">Copy text</button>`;
  const el=$('sheet');if(dlg.open&&el.dataset.t===s.t){const t=document.createElement('div');t.innerHTML=h;keep(()=>morph(el,t))}else{el.innerHTML=h;el.dataset.t=s.t}
 }
@@ -854,6 +989,7 @@ function toast(m,undo){clearTimeout(tt);tfn=undo||null;$('toast').innerHTML=`<di
 
 /* ---------- backup ---------- */
 function backup(){return JSON.stringify({app:'mithila-painting-tracker',version:1,exportedAt:new Date().toISOString(),nextNumber:nextNo(),settings:{targets:{daily:real.set.t[0],weekly:real.set.t[1],monthly:real.set.t[2]}},
+ paper:{sheet:{length:paper.set.l,width:paper.set.w},pricePerSheet:paper.set.rate,stock:Object.values(paper.log).filter(e=>!e.x).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(e=>({id:e.id,sheets:e.q,date:e.date,note:e.note}))},
  paintings:live().sort((a,b)=>a.n-b.n).map(p=>({id:ID(p.n),name:p.name,size:p.size,start:p.start,sketch:p.d[0],color:p.d[1],border:p.d[2],finished:p.d[3]}))},null,1)}
 function parse(txt){
  let j;try{j=JSON.parse(txt)}catch{throw 'This is not a backup file. Choose the .json file you exported from here.'}
@@ -868,8 +1004,12 @@ function parse(txt){
   items[n]={n,name:String(r.name||''),size:String(r.size||''),start:r.start,d};max=Math.max(max,n);
  }
  const nx=Math.floor(+j.nextNumber||0)-1;if(nx>max&&nx<1e7)items[nx]={n:nx,x:1};
+ let pap=null;
+ if(j.paper){const z=j.paper.sheet||{},L=Array.isArray(j.paper.stock)?j.paper.stock:[];
+  if(!(+z.length>0&&+z.width>0)||L.some(e=>!(+e?.sheets>0)||!okDate(e.date)))throw 'The paper stock in the backup is damaged. Nothing was changed.';
+  pap={set:{l:+z.length,w:+z.width,rate:Math.max(0,+j.paper.pricePerSheet||0)},list:L.map(e=>({id:/^[\w-]{1,40}$/.test(e.id)?e.id:newEpoch(),q:+e.sheets,date:e.date,note:String(e.note||'').slice(0,80)}))}}
  const t=j.settings?.targets||{},num=v=>Math.max(0,Math.min(99999,Math.floor(+v||0)));
- return{items,set:{t:[num(t.daily),num(t.weekly),num(t.monthly)],bk:okDate(String(j.exportedAt).slice(0,10))?String(j.exportedAt).slice(0,10):''},count:j.paintings.length};
+ return{items,set:{t:[num(t.daily),num(t.weekly),num(t.monthly)],bk:okDate(String(j.exportedAt).slice(0,10))?String(j.exportedAt).slice(0,10):''},count:j.paintings.length,pap};
 }
 async function save(filename,data,what){
  if(dl){try{await dl.save({filename,data});toast(what+' saved');return true}catch(e){if(e?.code==='declined'){toast(what+' was not saved');return false}if(e?.code==='rate_limited'){toast('A save is already open. Try again in a moment.');return false}}}
@@ -882,12 +1022,20 @@ async function save(filename,data,what){
 function tryImport(txt){
  let r;try{r=parse(txt)}catch(e){toast(typeof e==='string'?e:'The backup could not be read');return}
  const n=live().length;
- ask({h:'Import this backup?',b:`It holds ${plural(r.count)}. ${n?`It replaces the ${plural(n)} you have now.`:'Your tracker is empty, so nothing is lost.'}`,y:'Import',fn(){const u=replaceAll(r.items,r.set);toast(plural(r.count)+' restored',()=>{u();draw()})}});
+ ask({h:'Import this backup?',b:`It holds ${plural(r.count)}. ${n?`It replaces the ${plural(n)} you have now.`:'Your tracker is empty, so nothing is lost.'} ${r.pap?`Paper stock and price are replaced too (${r.pap.list.length} stock ${r.pap.list.length===1?'entry':'entries'}).`:'It is an older backup without paper stock, so your stock and price stay as they are.'}`,y:'Import',fn(){const u=replaceAll(r.items,r.set),v=r.pap?replacePaper(r.pap.set,r.pap.list):()=>{};toast(plural(r.count)+' restored',()=>{u();v();draw()})}});
 }
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)tryImport(await f.text())});
 function csv(){
- const h=['Date','Sketch','Color','Border','Finished','Total sketched','Total colored','Total border done','Total finished','Pending for Sketch','Pending for Color','Pending for Border','Pending for Finishing','Total pending'];
- return '\ufeff'+[h,...[...series().rows].reverse().map(r=>[r.d,...r.c,...r.t,...r.w,r.p])].map(r=>r.join(',')).join('\r\n');
+ const h=['Date','Sketch','Color','Border','Finished','Total sketched','Total colored','Total border done','Total finished','Pending for Sketch','Pending for Color','Pending for Border','Pending for Finishing','Total pending','Finished sizes','Finished paper (full sheets)','Finished value (INR)'];
+ const by={};for(const p of live())if(p.d[3])((by[p.d[3]]??={})[p.size||'No size']??=[]).push(p);
+ const extra=d=>[Object.entries(by[d]||{}).map(([z,l])=>`${z}: ${l.length}`).join('; '),+(money().day[d]||0).toFixed(6),amt(money().day[d]||0)];
+ return '\ufeff'+[h,...[...series().rows].reverse().map(r=>[r.d,...r.c,...r.t,...r.w,r.p,...extra(r.d)])].map(r=>r.map(cell).join(',')).join('\r\n');
+}
+const amt=f=>PP().set.rate?Math.round(f*PP().set.rate*100+EPS)/100:'';
+/* quote text, and stop a typed name such as "=1+1" from running as a formula */
+const cell=v=>{if(typeof v==='number')return v;v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function csvList(){
+ return '\ufeff'+[['ID','Name','Size','Paper fraction','Paper (full sheets)','Stage','Start','Sketch','Color','Border','Finished','Finished value (INR)'],...live().sort((a,b)=>a.n-b.n).map(p=>{const f=frac(p.size);return[ID(p.n),p.name,p.size,f?part(f).replace(/^1\/(\d+)$/,'1 / $1'):'',f?+f.toFixed(6):'',DONE[cnt(p)],p.start,...p.d,p.d[3]&&f?amt(f):'']})].map(r=>r.map(cell).join(',')).join('\r\n');
 }
 
 /* ---------- demo ---------- */
@@ -903,6 +1051,12 @@ function makeDemo(){
  o.set.t=[3,12,50];return o;
 }
 
+/* sample stock and price that suit the sample paintings; never mixed with the real ones */
+function demoPaper(o){
+ const P=blankPaper(),T=today(),L=Object.values(o.items).filter(p=>!p.x),used=L.reduce((a,p)=>{const z=readSize(p.size);return a+(z?z.p?1/z.p:z.l*z.w/660:0)},0),a=Math.ceil(used*.6/5)*5,b=Math.ceil((used+7-a)/5)*5;
+ P.set={l:30,w:22,rate:1200,u:1};[[a,-72,'First lot'],[b,-20,'Second lot']].forEach(([q,d,note],i)=>P.log['demo'+i]={id:'demo'+i,q,date:add(T,d),note,x:0,u:1});return P;
+}
+
 /* ---------- actions ---------- */
 function goto(v){V=v;sel.clear();markD='';shown=60;hist=14;closeSheet();try{history.replaceState(null,'','#'+v)}catch{}render();scrollTo(0,0);const m=$('main');m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}
 let lag=0;const later=()=>{clearTimeout(lag);lag=setTimeout(draw,calm.matches?0:420)};
@@ -910,12 +1064,26 @@ const setSheetDate=d=>{if(sheet.t==='date'){markD=d&&d!==today()?d:'';plist()}el
 const A={
  view:e=>goto(e.dataset.v),close:closeSheet,
  go(e){goto('paintings');filter=e.dataset.f;q='';render()},
- add(){openSheet({t:'add',q:10,name:'',size:'',date:''})},
+ add(){const l=live().reduce((a,p)=>!a||p.n>a.n?p:a,null);openSheet({t:'add',q:10,name:'',date:'',...szInit(l&&frac(l.size)?l.size:'')})}, // starts on the size used last
+ back(){openSheet(sheet.back)},
+ szm(e){sheet.sm=e.dataset.m;sheet.tch=true;drawSheet()},szp(e){const v=e.dataset.v;sheet.pc=sheet.pc===v?'':v;sheet.tch=true;drawSheet()},
+ asgAll(){openSheet({t:'asg',all:true,ns:[...money().none],...szInit('')})},asgSel(){openSheet({t:'asg',ns:[...sel],...szInit('')})},
+ asgPick(){const ns=money().none;goto('paintings');filter='nos';q='';sel=new Set(ns);render()},
+ asgGo(){const z=szTyped(sheet);if(!z)return;const L=sheet.ns.map(n=>S().items[n]).filter(p=>p&&!p.x).map(p=>({...structuredClone(p),size:z}));closeSheet();const u=put(L);sel.clear();if(filter==='nos'&&!money().none.length)filter='all';draw();toast(`${z} set for ${plural(L.length)}`,()=>{u();draw()})},
+ noteHide(){PP().hid=true;lsSet(demo?PDKEY:PKEY,PP());draw()},
+ stk(){openSheet({t:'stk',sq:'',note:'',date:''})},stkEdit(e){const x=PP().log[e.dataset.id];openSheet({t:'stk',id:x.id,sq:String(x.q),note:x.note,date:x.date===today()?'':x.date})},
+ setsq(e){sheet.sq=e.dataset.v;drawSheet()},
+ stkGo(){const s=sheet,v=Math.round(+s.sq*1e4)/1e4;if(!(v>0))return;const u=putStock({id:s.id||newEpoch(),q:v,date:s.date||today(),note:s.note.trim()});closeSheet();draw();toast(s.id?'Stock entry saved':`${v} sheet${v===1?'':'s'} added to stock`,()=>{u();draw()})},
+ stkDel(e){const u=putStock({...PP().log[e.dataset.id],x:1});closeSheet();draw();toast('Stock entry deleted',()=>{u();draw()})},
+ histAll(){histAll=true;draw()},toRate(){goto('backup');const i=$('rate');i.scrollIntoView({block:'center'});i.focus()},
  upd(){openSheet({t:'upd',q:[0,0,0,0],date:''})},
  inc(e){const k=e.dataset.k,b=+e.dataset.by;if(k==='q')sheet.q=Math.max(0,Math.min(500,sheet.q+b));else sheet.q[k]=Math.max(0,sheet.q[k]+b);drawSheet()},
  setq(e){sheet.q=+e.dataset.v;drawSheet()},allq(e){sheet.q[e.dataset.k]=+e.dataset.v;drawSheet()},
  sd:e=>setSheetDate(e.dataset.d),
- addGo(){const s=sheet,n=nextNo(),D=s.date||today();if(!s.q)return;const u=put(Array.from({length:s.q},(_,i)=>({n:n+i,name:s.name.trim(),size:s.size.trim(),start:D,d:['','','','']})));closeSheet();draw();toast(plural(s.q)+' added',()=>{u();draw()})},
+ addGo(){const s=sheet;if(!s.q)return;const need=s.q*frac(szOf(s)),m=money();
+  if(need&&m.left-need<-EPS)return ask({h:'Stock kam hai',b:`Stock kam hai — is batch ke liye <b>${q2(need)} sheet</b> chahiye, stock mein <b>${q2(m.left)}</b> hai.<br>Phir bhi add karoge to stock ${q2(m.left-need)} dikhega, jab tak naya stock add na ho.`,y:'Add anyway',back:s,fn:()=>A.addNow(s)});
+  A.addNow(s)},
+ addNow(s){const n=nextNo(),D=s.date||today(),z=szOf(s);const u=put(Array.from({length:s.q},(_,i)=>({n:n+i,name:s.name.trim(),size:z,start:D,d:['','','','']})));closeSheet();draw();toast(plural(s.q)+' added',()=>{u();draw()})},
  updGo(){const D=sheet.date||today(),p=plan(sheet.q,D);if(!p.ch.length)return;const u=put(p.ch);closeSheet();draw();toast(p.out.map((o,i)=>o.k?`${STAGE[i]} ${o.k}`:'').filter(Boolean).join(', ')+' saved for '+(D===today()?'today':fmt(D)),()=>{u();draw()})},
  filt(e){filter=e.dataset.f;shown=60;sel.clear();plist()},showAll(){filter='all';q='';draw()},more(){shown+=60;plist()},
  sel(e){const n=+e.dataset.n1;sel.has(n)?sel.delete(n):sel.add(n);plist()},
@@ -924,7 +1092,7 @@ const A={
  mark(e){if(e.classList.contains('ok'))return;if(mark([+e.dataset.n1],markD||today())){e.classList.add('ok');later()}},
  bulk(){const ns=[...sel];if(mark(ns,markD||today())){sel.clear();draw()}},
  bulkDel(){const ns=[...sel];ask({h:`Delete ${plural(ns.length)}?`,b:`${ids(ns)}. Their stage dates also leave your reports.`,y:'Delete',red:1,fn(){const u=put(ns.map(n=>({n,x:1})));sel.clear();toast(plural(ns.length)+' deleted',()=>{u();draw()})}})},
- open(e){const p=S().items[+e.dataset.n1];openSheet({t:'one',n:p.n,name:p.name,size:p.size,start:p.start})},
+ open(e){const p=S().items[+e.dataset.n1];openSheet({t:'one',n:p.n,name:p.name,start:p.start,...szInit(p.size)})},
  mark1(){const n=sheet.n;mark([n],today());sheet.err='';sheet.start=S().items[n].start;drawSheet();draw()},
  undo1(){const p=structuredClone(S().items[sheet.n]),c=cnt(p);if(!c)return;p.d[c-1]='';const u=put([p]);sheet.err='';drawSheet();draw();toast(`${STAGE[c-1]} undone for ${ID(p.n)}`,()=>{u();draw()})},
  del1(e){const n=+e.dataset.n1||sheet.n;ask({h:`Delete ${ID(n)}?`,b:'Its stage dates also leave your reports.',y:'Delete',red:1,fn(){const u=put([{n,x:1}]);toast(ID(n)+' deleted',()=>{u();draw()})}})},
@@ -933,12 +1101,13 @@ const A={
  step(e){const d=add(repD||today(),+e.dataset.s);if(d<=today())repD=d===today()?'':d;draw()},hist(){hist+=30;draw()},
  async exp(){const back=sheet?.t==='ask'?sheet:null;const r=await save('mithila-backup-'+today()+'.json',backup(),'Backup');if(r!==false){saveSet({bk:today()});if(V==='backup'&&!sheet)draw()}if(back&&r&&sheet===back)drawSheet()},
  imp(){$('file').click()},paste(){const v=$('pt').value.trim();v?tryImport(v):toast('Paste the backup text first')},
+ csvList(){save('mithila-paintings-'+today()+'.csv',csvList(),'Painting list')},
  csv(){save('mithila-report-'+today()+'.csv',csv(),'Report')},
  copy(){const x=$('tx');x.select();navigator.clipboard.writeText(x.value).then(()=>$('cp').textContent='Copied',()=>$('cp').textContent='Press copy on your keyboard')},
- demoOn(){demo=makeDemo();demoHide=false;ver++;lsSet(DKEY,demo);goto('dashboard');toast('Demo data loaded')},
+ demoOn(){demo=makeDemo();dpaper=demoPaper(demo);lsSet(PDKEY,dpaper);demoHide=false;ver++;lsSet(DKEY,demo);goto('dashboard');toast('Demo data loaded')},
  demoHide(){demoHide=true;$('demo').innerHTML='';status();$('ttl').tabIndex=-1;$('ttl').focus({preventScroll:true})},
- demoOff(){demo=null;ver++;lsSet(DKEY,null);goto(V);toast('Demo data cleared. This is your own data.')},
- reset(){const n=live().length;ask({h:'Reset all data?',b:`This removes ${plural(n)} with all dates and targets. Export a backup first so you can bring it back.`,alt:'Export backup first',y:'Reset everything',red:1,fn(){const u=replaceAll({},{t:[0,0,0],bk:''});toast('Everything was reset',()=>{u();draw()})}})},
+ demoOff(){demo=null;dpaper=null;ver++;lsSet(DKEY,null);lsSet(PDKEY,null);goto(V);toast('Demo data cleared. This is your own data.')},
+ reset(){const n=live().length;ask({h:'Reset all data?',b:`This removes ${plural(n)} with all dates and targets, and your paper stock and price. Export a backup first so you can bring it back.`,alt:'Export backup first',y:'Reset everything',red:1,fn(){const had=paper.set.u||Object.keys(paper.log).length,u=replaceAll({},{t:[0,0,0],bk:''}),v=had?replacePaper(blankPaper().set,[]):()=>{};toast('Everything was reset',()=>{u();v();draw()})}})},
  tundo(){const f=tfn;clearTimeout(tt);$('toast').innerHTML='';tfn=null;f&&f()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b)});
@@ -946,6 +1115,8 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(t.id==='q'){q=t.value;shown=60;plist()}
  else if(t.id==='gq'){q=t.value;t.value='';filter='all';goto('paintings');const e=$('q');if(e){e.focus();e.setSelectionRange(q.length,q.length)}}
  else if(d.q!==undefined){const v=Math.min(9999,parseInt(t.value.replace(/\D/g,''))||0);if(d.q==='q')sheet.q=Math.min(500,v);else sheet.q[d.q]=v;drawSheet()}
+ else if(d.z&&sheet){sheet[d.z]=d.z==='pc'?t.value.replace(/\D/g,''):t.value.replace(',','.').replace(/[^\d.]/g,'');if(d.z!=='sq')sheet.tch=true;drawSheet()}
+ else if(d.pp)t.value=t.value.replace(/,/g,'').replace(/[^\d.]/g,'');
  else if(d.f1&&sheet)sheet[d.f1]=t.value;
  else if(d.t1!==undefined)t.value=t.value.replace(/\D/g,'');
 });
@@ -953,20 +1124,21 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(t.id==='sdate'){if(okDate(t.value)&&t.value<=today())setSheetDate(t.value);else if(t.value)drawSheet()}
  else if(t.id==='rd'){if(okDate(t.value)&&t.value<=today())repD=t.value===today()?'':t.value;draw()}
  else if(d.t1!==undefined){const v=[...S().set.t];v[d.t1]=+t.value||0;saveSet({t:v});toast(v[d.t1]?'Target saved':'Target turned off')}
+ else if(d.pp){const v=Math.round((+t.value||0)*100)/100,ok=d.pp==='rate'?v>=0:v>0;if(!ok||v===PP().set[d.pp]){t.value=PP().set[d.pp]||'';if(!ok)toast('Sheet size must be more than zero');return}const u=putPrice({[d.pp]:v});draw();toast(d.pp==='rate'?v?`Price set to ${rs(v)} per full sheet`:'Price removed':`Full sheet is now ${PP().set.l} × ${PP().set.w} in`,()=>{u();draw()})}
  else if(d.sg!==undefined){const i=+d.sg,p=structuredClone(S().items[sheet.n]),v=t.value,lo=i?p.d[i-1]:'2000-01-01',hi=p.d[i+1]||today();
   if(!okDate(v)||v<lo||v>hi){sheet.err=`${STAGE[i]} date must be ${i?'between '+fmt(lo)+' and '+fmt(hi):'on or before '+fmt(hi)}.`;drawSheet();return}
   p.d[i]=v;if(!i&&p.start>v){p.start=v;sheet.start=v}sheet.err='';const u=put([p]);drawSheet();draw();toast(`${STAGE[i]} date changed to ${fmt(v)}`,()=>{u();draw()})}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const p=structuredClone(S().items[sheet.n]),hi=p.d[0]||today(),st=sheet.start||p.start;
  if(!okDate(st)||st>hi){sheet.err='Start date must be on or before '+fmt(hi)+'.';drawSheet();return}
- Object.assign(p,{name:sheet.name.trim(),size:sheet.size.trim(),start:st});const u=put([p]);closeSheet();draw();toast(ID(p.n)+' saved',()=>{u();draw()})});
+ Object.assign(p,{name:sheet.name.trim(),size:szOf(sheet),start:st});const u=put([p]);closeSheet();draw();toast(ID(p.n)+' saved',()=>{u();draw()})});
 document.addEventListener('keydown',e=>{
- if(e.key==='Enter'&&(e.target.type==='search'||e.target.dataset?.t1!==undefined))e.target.blur(); // puts the phone keyboard away
- if(e.key==='Enter'&&e.target.closest?.('#sheet')&&e.target.matches('input[type=text]')&&sheet?.t!=='one'){e.preventDefault();({add:A.addGo,upd:A.updGo}[sheet?.t]||(()=>{}))()}
+ if(e.key==='Enter'&&(e.target.type==='search'||e.target.dataset?.t1!==undefined||e.target.dataset?.pp))e.target.blur(); // puts the phone keyboard away
+ if(e.key==='Enter'&&e.target.closest?.('#sheet')&&e.target.matches('input[type=text]')&&sheet?.t!=='one'){e.preventDefault();({add:A.addGo,upd:A.updGo,asg:A.asgGo,stk:A.stkGo}[sheet?.t]||(()=>{}))()}
  if(e.target.getAttribute?.('role')==='tab'&&/Arrow(Left|Right)/.test(e.key)){const k=['d','w','m'],i=(k.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3;tab=k[i];draw();$('tab-'+tab).focus()}
 });
 /* other tabs, and the day changing while the page stays open */
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;const o=lsGet(KEY);if(!o?.items)return;
+addEventListener('storage',e=>{if(e.key===PKEY&&e.newValue){const o=lsGet(PKEY);if(okPaper(o)&&mergePaper(o))soft();return}if(e.key!==KEY||!e.newValue)return;const o=lsGet(KEY);if(!o?.items)return;
  if(o.epoch!==real.epoch){if(o.set.u>=real.set.u)real=o}else{for(const n in o.items)if(!real.items[n]||o.items[n].u>real.items[n].u){real.items[n]=o.items[n];if(o.dirty[n])real.dirty[n]=1}if(o.set.u>real.set.u){real.set=o.set;real.md=o.md}}
  ver++;soft()});
 let seen=today();const roll=()=>{if(today()!==seen){seen=today();draw();if(sheet)drawSheet()}};
@@ -982,7 +1154,7 @@ function start(s){
  if(s.sheet)openSheet(s.sheet);
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({V,filter,q,tab,repD,markD,sel:[...sel],sheet:sheet&&['add','upd'].includes(sheet.t)?{...sheet}:null}));
+hot?.snapshot?.(()=>({V,filter,q,tab,repD,markD,sel:[...sel],sheet:sheet&&['add','upd','stk','asg'].includes(sheet.t)?{...sheet}:null}));
 hot?.ready?hot.ready(start):start(hot?.data);
 /* opens without internet once visited; only on the website, not inside Claude */
 if(!window.claude&&top===self&&location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});

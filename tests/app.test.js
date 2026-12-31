@@ -66,6 +66,9 @@ await p.click('#nav-backup');await p.setInputFiles('#file',{name:'b.json',mimeTy
 const strip=s=>{const j=JSON.parse(s);delete j.exportedAt;return j};eq('import restores exactly',strip(db.saved[1]),strip(bak));
 await p.setInputFiles('#file',{name:'b.json',mimeType:'application/json',buffer:Buffer.from('{"a":1}')});await p.waitForTimeout(100);eq('bad file refused',/not a backup/.test(await p.textContent('#toast')),true);
 await p.waitForTimeout(1200);const w0=db.w;await p.waitForTimeout(1200);eq('no idle write loop',db.w,w0);
+// paper stock and price reach the other device
+await p.click('#s-stk');await p.fill('#sq','12.5');await p.click('#sgo');await p.fill('#rate','1200');await p.locator('#rate').blur();await p.waitForTimeout(1200);await p2.click('#nav-backup');
+eq('stock and price sync',[await p2.textContent('#sfed'),await p2.inputValue('#rate')],['12.50','1200']);await p2.click('.hist .x >> nth=1');await p2.waitForTimeout(1200);eq('stock delete syncs back',await p.textContent('#sfed'),'0.00');const w1=db.w;await p.waitForTimeout(900);eq('no stock write loop',db.w,w1);
 // demo
 const before=JSON.stringify(db.d);await p.click('#do');await p.waitForTimeout(600);await p.screenshot({path:S+'/demo.png',fullPage:true});await p.click('#nav-paintings');await p.waitForTimeout(6000);await p.screenshot({path:S+'/list.png'});await p.click('#nav-reports');await p.screenshot({path:S+'/demorep.png',fullPage:true});await p.reload();await p.waitForTimeout(300);eq('demo survives reload',await p.locator('#cd').count(),1);await p.click('#cd');eq('demo left real alone',JSON.stringify(db.d),before);await p.click('#nav-dashboard');eq('real back',(await dash(p)).n,15);
 await p.click('#nav-paintings');eq('name shown as text',await p.locator('#pl em b').count(),0);await p.fill('#q','fish');eq('search',await p.textContent('#f-all'),'All 5');

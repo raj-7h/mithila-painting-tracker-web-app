@@ -27,12 +27,12 @@ for(const [name,safe] of [['safari',{top:0,bottom:34,left:0,right:0}],['installe
  const sheet=async(what,field,btn,off)=>{await p.focus(field);await key(1,off);const s=await box(p,'#sheet'),f=await box(p,field),g=await box(p,btn),lo=top+off;
   ok(`${name} ${what} sheet sits above keyboard`,Math.abs(s.b-lo)<2&&s.t>=off,s);ok(`${name} ${what} field visible`,f.t>=s.t&&f.b<=lo&&await seen(p,field),[f,s]);if(btn)ok(`${name} ${what} button reachable`,g.b<=lo&&await seen(p,btn),g);ok(`${name} ${what} no zoom`,!(await small()).length)};
  await p.click('#fab');await shot('add');
- for(const [f,o] of [['#aq',0],['#an',0],['#as',120]]){await sheet('add '+f,f,'#ago',o)}await key(1);await paint(1);await shot('add-kb');await paint(0);
+ for(const [f,o] of [['#aq',0],['#an',0],['#szl',120]]){await sheet('add '+f,f,'#ago',o)}await key(1);await paint(1);await shot('add-kb');await paint(0);
  await p.evaluate(()=>{window.__f=document.querySelector('#aq')});await p.fill('#aq','');await p.focus('#aq');await p.keyboard.type('25');ok(name+' field survives typing',await p.evaluate(()=>__f===document.activeElement&&__f.value==='25'&&document.querySelector('#ago').textContent.includes('129')));await key(0);await p.click('#sx');
  await p.click('#tb-upd');await shot('upd');for(const i of [1,2,3])await sheet('update '+i,'#u'+i,'#usv',0);await p.evaluate(()=>{window.__f=document.activeElement});await p.keyboard.type('3');ok(name+' count survives typing',await p.evaluate(()=>__f===document.activeElement&&__f.value==='3'));await paint(1);await shot('upd-kb');await paint(0);await key(0);
  ok(name+' sheet returns to the bottom',Math.abs((await box(p,'#sheet')).b-H)<1);await p.mouse.click(200,safe.top+4);
  ok(name+' tap outside closes',!(await p.evaluate(()=>document.querySelector('#dlg').open)));
- await p.click('.row .info');await shot('one');await sheet('edit name','#en','#osv',0);await sheet('edit size','#es','#osv',0);await paint(1);await shot('one-kb');await paint(0);await key(0);await p.click('#sx');
+ await p.click('.row .info');await shot('one');await sheet('edit name','#en','#osv',0);await sheet('edit size','#szl','#osv',0);await paint(1);await shot('one-kb');await paint(0);await key(0);await p.click('#sx');
  await p.click('#nav-backup');await p.click('#cd');await p.click('details summary');ok(name+' no zoom, settings',!(await small()).length,await small());await p.context().close()}
 // on its side
 {const p=await open(874,402,{top:0,bottom:21,left:62,right:62});await p.click('#e-demo');for(const v of ['dashboard','paintings','reports','backup']){await p.click('#nav-'+v);ok('sideways '+v,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)&&(await box(p,'main')).l>=62&&(await box(p,'main')).r<=812);SHOT&&await p.screenshot({path:`${SHOT}/ph-side-${v}.png`})}
